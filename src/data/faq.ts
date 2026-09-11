@@ -12,12 +12,12 @@ export const FAQS = [
   {
     category: 'Primera sesión',
     question: '¿Qué ocurre en la primera sesión?',
-    answer: 'Revisamos el motivo de consulta, desde cuándo ocurre, cómo afecta a tu vida y qué esperas de la terapia. También resolvemos dudas, valoramos qué enfoque puede encajar mejor y definimos un primer objetivo. Todas las sesiones duran 60 minutos.',
+    answer: 'Revisamos el motivo de consulta, desde cuándo ocurre, cómo afecta a tu vida y qué esperas de la terapia. También resolvemos dudas, valoramos qué enfoque puede encajar mejor y definimos un primer objetivo.',
   },
   {
     category: 'Enfoque',
     question: '¿Siempre se trabaja con la misma terapia?',
-    answer: 'No. Integro TCC, ACT, TFE, IFS y EMDR según tu problemática, tus recursos y el momento del proceso. La idea es adaptar la intervención a ti, no encajarte en una técnica cerrada.',
+    answer: 'No. Integro terapia cognitivo conductual (TCC), terapia de aceptación y compromiso (ACT), terapia focalizada en emociones (TFE), sistema de familia interna (IFS) y EMDR según tu problemática, tus recursos y el momento del proceso. La idea es adaptar la intervención a ti, no encajarte en una técnica cerrada.',
   },
   {
     category: 'EMDR',
@@ -33,5 +33,10 @@ export const FAQS = [
     category: 'Contacto',
     question: '¿Cómo puedo pedir cita?',
     answer: 'Puedes escribir desde el formulario de contacto, por email o por teléfono. Te respondo para orientarte, resolver dudas iniciales y valorar un primer hueco.',
+  },
+  {
+    category: 'Urgencias',
+    question: '¿Qué hago si necesito atención urgente?',
+    answer: 'La consulta no es un servicio de urgencias. Si tú o alguien cercano se encuentra en una situación de riesgo inmediato, llama al 112 o acude al servicio de urgencias más cercano.',
   },
 ] as const;

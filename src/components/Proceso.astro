@@ -49,9 +49,9 @@ const steps = [
         <div class="process-line" aria-hidden="true">
           <span class="process-line__bar"></span>
         </div>
-        <div class="process-steps stagger-children">
-          {steps.map((step, index) => (
-            <article class="process-step reveal-up" style={`transition-delay: ${160 + index * 90}ms`}>
+        <div class="process-steps stagger-children" role="list" aria-label="Pasos del proceso terapéutico">
+          {steps.map((step) => (
+            <article class="process-step" role="listitem">
               <div class="process-step__node">
                 <span class="process-step__circle">{step.num}</span>
               </div>
@@ -85,6 +85,7 @@ const steps = [
     isolation: isolate;
     overflow: hidden;
     padding: var(--section-py) 0 calc(var(--section-py) + 0.5rem);
+    scroll-margin-top: clamp(4rem, 8vh, 6rem);
   }
 
   .section--warm {
@@ -237,7 +238,8 @@ const steps = [
     font-size: var(--type-card-title);
 
     font-weight: 400;
-    color: rgba(184, 168, 138, 0.92);
+    color: var(--color-ink-soft);
+    color: color-mix(in srgb, var(--color-gold) 50%, var(--color-ink));
     line-height: 1;
     transition:
       transform 0.45s var(--ease-out-expo),
@@ -249,7 +251,7 @@ const steps = [
   .process-step:hover .process-step__circle {
     transform: scale(1.08);
     border-color: rgba(111, 125, 103, 0.42);
-    color: rgba(111, 125, 103, 0.92);
+    color: var(--color-accent-deep);
     box-shadow: 0 1rem 2rem rgba(57, 54, 48, 0.12);
   }
 
@@ -381,11 +383,16 @@ const steps = [
     transform: translateX(2px);
   }
 
+  .process-link:focus-visible {
+    outline: 2px solid var(--color-accent-deep);
+    outline-offset: 3px;
+  }
+
   @media (max-width: 960px) {
     .process-line {
       top: 0;
       bottom: 0;
-      left: 1.8rem;
+      left: calc(2.3rem - 1px);
       right: auto;
       width: 2px;
       height: auto;
@@ -463,7 +470,11 @@ const steps = [
     }
 
     .process-line {
-      left: 1.4rem;
+      left: calc(1.6rem - 1px);
+    }
+
+    .process-step__node::after {
+      width: 0.7rem;
     }
 
     .process-step {
@@ -512,11 +523,25 @@ const steps = [
 
   @media (prefers-reduced-motion: reduce) {
     .process-step__circle,
+    .process-step__circle::after,
+    .process-step__body,
     .process-link,
     .process-link svg,
     .process-line__bar::before {
       transition: none !important;
       animation: none !important;
+    }
+
+    .process-line__bar::before,
+    .process-step:hover .process-step__circle,
+    .process-step:hover .process-step__body {
+      transform: none;
+    }
+  }
+
+  @media (hover: none) {
+    .process-step__circle::after {
+      animation: none;
     }
   }
 </style>

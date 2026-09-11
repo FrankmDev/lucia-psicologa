@@ -9,12 +9,22 @@ import { SITE } from '../data/site';
 const mailtoHref = `mailto:${SITE.email}`;
 const telHref = `tel:${SITE.phoneHref}`;
 
-const contactRoutes = [
+// Mensaje inicial predefinido para WhatsApp: breve, profesional y sin datos clínicos.
+const whatsappHref = `${SITE.whatsappHref}?text=${encodeURIComponent(
+  'Hola Lucía, me gustaría consultar disponibilidad para una primera sesión. Gracias.',
+)}`;
+
+// Endpoint público de recepción del formulario (URL pública definida en .env). Nunca secretos.
+const formEndpoint = String(import.meta.env.PUBLIC_CONTACT_FORM_ENDPOINT ?? '').trim();
+const hasEndpoint = formEndpoint.length > 0;
+
+const contactRoutes: Array<{ label: string; value: string; href: string; icon: string; filled?: boolean }> = [
   {
-    label: 'Email',
-    value: SITE.email,
-    href: mailtoHref,
-    icon: 'M3 8l2.8 2.8c1.4 1.4 3.6 1.4 5 0l2.8-2.8M3 8V6a2 2 0 012-2h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V8z',
+    label: 'WhatsApp',
+    value: 'Escríbeme directamente',
+    href: whatsappHref,
+    filled: true,
+    icon: 'M12 2C6.48 2 2 6.48 2 12c0 1.82.49 3.53 1.35 5L2 22l5.09-1.33A9.96 9.96 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18c-1.64 0-3.17-.48-4.46-1.3l-.32-.2-3.02.79.8-2.94-.2-.33A8.01 8.01 0 014 12c0-4.41 3.59-8 8-8s8 3.59 8 8-3.59 8-8 8zm4.24-5.52c-.23-.12-1.37-.68-1.58-.75-.21-.08-.36-.12-.51.12-.15.23-.59.75-.72.9-.13.15-.27.17-.5.06-.23-.12-.97-.36-1.85-1.14-.68-.6-1.14-1.35-1.27-1.58-.13-.23-.01-.36.1-.48.1-.1.23-.27.34-.4.11-.13.15-.23.23-.38.08-.15.04-.28-.02-.4-.06-.12-.51-1.23-.7-1.68-.18-.44-.37-.38-.51-.39l-.43-.01c-.15 0-.4.06-.61.28-.21.23-.8.78-.8 1.9s.82 2.2.93 2.35c.12.15 1.62 2.47 3.92 3.46.55.24.97.38 1.31.49.55.17 1.05.15 1.44.09.44-.06 1.37-.56 1.56-1.1.2-.54.2-1 .14-1.1-.06-.1-.23-.16-.46-.27z',
   },
   {
     label: 'Teléfono',
@@ -22,7 +32,12 @@ const contactRoutes = [
     href: telHref,
     icon: 'M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z',
   },
-
+  {
+    label: 'Email',
+    value: SITE.email,
+    href: mailtoHref,
+    icon: 'M3 8l2.8 2.8c1.4 1.4 3.6 1.4 5 0l2.8-2.8M3 8V6a2 2 0 012-2h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V8z',
+  },
   {
     label: 'Dirección',
     value: SITE.address.display,
@@ -54,7 +69,7 @@ const contactRoutes = [
             <span class="info-kicker">A tu disposición</span>
             <h3 class="contact-info__title">Datos de contacto</h3>
             <p class="contact-info__lead">
-              Respondo en un plazo de 24–48 horas. Si prefieres una vía más directa, también puedes llamar o escribir por WhatsApp.
+              Respondo en un plazo de 24–48 horas. Para una respuesta más rápida, la vía más directa es WhatsApp.
             </p>
 
             <div class="contact-routes">
@@ -62,7 +77,7 @@ const contactRoutes = [
                 route.href ? (
                   <a class="contact-route" href={route.href} {...(route.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
                     <span class="contact-route__icon" aria-hidden="true">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill={route.filled ? 'currentColor' : 'none'} stroke={route.filled ? 'none' : 'currentColor'} stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
                         <path d={route.icon} />
                       </svg>
                     </span>
@@ -74,7 +89,7 @@ const contactRoutes = [
                 ) : (
                   <div class="contact-route">
                     <span class="contact-route__icon" aria-hidden="true">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill={route.filled ? 'currentColor' : 'none'} stroke={route.filled ? 'none' : 'currentColor'} stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
                         <path d={route.icon} />
                       </svg>
                     </span>
@@ -97,13 +112,17 @@ const contactRoutes = [
         <form
           id="contactForm"
           class="contact-form-card"
-          action={mailtoHref}
+          action={hasEndpoint ? formEndpoint : mailtoHref}
           method="POST"
-          enctype="text/plain"
+          {...(!hasEndpoint ? { enctype: 'text/plain' } : {})}
+          data-endpoint={hasEndpoint ? formEndpoint : undefined}
+          data-mailto={mailtoHref}
         >
           <noscript>
             <div class="form-noscript">
-              <p>Puedes escribirme directamente a <a href={mailtoHref}>{SITE.email}</a> o llamar al <a href={telHref}>{SITE.phoneDisplay}</a>.</p>
+              <p>
+                Para escribirme sin JavaScript: usa <a href={whatsappHref}>WhatsApp</a>, llama al <a href={telHref}>{SITE.phoneDisplay}</a> o envía un email a <a href={mailtoHref}>{SITE.email}</a>.
+              </p>
             </div>
           </noscript>
 
@@ -121,11 +140,12 @@ const contactRoutes = [
                 name="nombre"
                 placeholder="Tu nombre"
                 autocomplete="name"
+                maxlength="80"
                 required
                 aria-required="true"
                 aria-describedby="nombre-hint"
               />
-              <span id="nombre-hint" class="field-hint" role="alert">Indica tu nombre.</span>
+              <span id="nombre-hint" class="field-hint">Indica tu nombre para poder dirigirme a ti.</span>
             </div>
 
             <div class="contact-field">
@@ -136,11 +156,13 @@ const contactRoutes = [
                 name="email"
                 placeholder="tu@email.com"
                 autocomplete="email"
+                inputmode="email"
+                maxlength="120"
                 required
                 aria-required="true"
                 aria-describedby="email-hint"
               />
-              <span id="email-hint" class="field-hint" role="alert">Necesito un email para responderte.</span>
+              <span id="email-hint" class="field-hint">Introduce un email válido para poder responderte.</span>
             </div>
 
             <div class="contact-field contact-field--full">
@@ -150,40 +172,58 @@ const contactRoutes = [
                 name="mensaje"
                 placeholder="Cuéntame qué te preocupa..."
                 rows="5"
+                maxlength="1200"
                 required
                 aria-required="true"
                 aria-describedby="mensaje-hint"
               ></textarea>
-              <span id="mensaje-hint" class="field-hint" role="alert">Cuéntame brevemente qué te preocupa.</span>
+              <span id="mensaje-hint" class="field-hint">Cuéntame brevemente qué te preocupa. Evita detalles clínicos en este primer mensaje.</span>
+            </div>
+
+            <div class="contact-field contact-field--consent" id="consentField">
+              <input
+                type="checkbox"
+                id="consent"
+                name="consent"
+                required
+                aria-required="true"
+                aria-describedby="consent-hint"
+              />
+              <label for="consent">He leído y acepto la <a href="/privacidad">política de privacidad</a>.</label>
+              <span id="consent-hint" class="field-hint">Necesito tu aceptación para poder tratar tu consulta y responderte.</span>
             </div>
           </div>
 
           <div class="form-actions">
-            <p class="form-disclaimer">Tus datos se tratan con confidencialidad profesional. Evita incluir información muy sensible sobre tu salud en el primer mensaje.</p>
+            <p class="form-disclaimer">Usaré tus datos únicamente para responder a tu consulta, con confidencialidad profesional. Evita incluir información sensible sobre tu salud en el primer mensaje.</p>
             <button type="submit" class="contact-submit" id="contactSubmit">
               <span class="submit-text">Enviar mensaje inicial</span>
-              <span class="submit-loading" aria-hidden="true">Abriendo correo...</span>
-              <span class="submit-success" aria-hidden="true">Mensaje preparado</span>
+              <span class="submit-loading" aria-hidden="true">{hasEndpoint ? 'Enviando...' : 'Abriendo correo...'}</span>
+              <span class="submit-success" aria-hidden="true">{hasEndpoint ? 'Mensaje enviado' : 'Mensaje preparado'}</span>
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </button>
           </div>
 
-          <div id="formFeedback" class="form-feedback" role="status" aria-live="polite">
+          <div id="formFeedback" class="form-feedback" role="status" aria-live="polite" tabindex="-1">
             <p class="feedback-success">
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.2"/>
                 <path d="M5 8l2.5 2.5L11 6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
-              El navegador abrirá tu cliente de correo. Si no se abre, escríbeme a <a href={mailtoHref}>{SITE.email}</a>.
+              {hasEndpoint ? (
+                <>Tu mensaje se ha enviado correctamente. Te responderé en un plazo de 24–48 horas.</>
+              ) : (
+                <>Se abrirá tu aplicación de correo con el mensaje rellenado para que solo tengas que enviarlo. Si no se abre, escríbeme por <a href={whatsappHref} target="_blank" rel="noopener noreferrer">WhatsApp</a> o a <a href={mailtoHref}>{SITE.email}</a>.</>
+              )}
             </p>
             <p class="feedback-error">
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.2"/>
                 <path d="M8 5v3M8 10.5v.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
               </svg>
-              Algo no ha funcionado. Escríbeme directamente a <a href={mailtoHref}>{SITE.email}</a>.
+              Algo no ha funcionado y tu mensaje no se ha enviado. Vuelve a intentarlo o escríbeme por <a href={whatsappHref} target="_blank" rel="noopener noreferrer">WhatsApp</a> o a <a href={mailtoHref}>{SITE.email}</a>. También puedes llamar al <a href={telHref}>{SITE.phoneDisplay}</a>.
             </p>
           </div>
         </form>
@@ -195,50 +235,133 @@ const contactRoutes = [
 </section>
 
 <script>
-  (function() {
-    const form = document.querySelector<HTMLFormElement>('#contactForm');
-    const submitBtn = document.querySelector<HTMLButtonElement>('#contactSubmit');
-    const feedback = document.querySelector<HTMLElement>('#formFeedback');
-    if (!form || !submitBtn || !feedback) return;
+  (function () {
+    const formEl = document.querySelector<HTMLFormElement>('#contactForm');
+    const btnEl = document.querySelector<HTMLButtonElement>('#contactSubmit');
+    const fbEl = document.querySelector<HTMLElement>('#formFeedback');
+    if (!formEl || !btnEl || !fbEl) return;
+    const form = formEl as HTMLFormElement;
+    const submitBtn = btnEl as HTMLButtonElement;
+    const feedback = fbEl as HTMLElement;
 
-    const action = form.getAttribute('action') || '';
-    const isMailto = action.startsWith('mailto:');
+    const endpoint = (form.dataset.endpoint || '').trim();
+    const mailtoBase = form.dataset.mailto || '';
 
-    form.addEventListener('submit', function(e) {
-      if (isMailto) {
-        submitBtn.classList.add('is-success');
-        feedback.classList.add('show-success');
+    const nombreEl = form.elements.namedItem('nombre') as HTMLInputElement;
+    const emailEl = form.elements.namedItem('email') as HTMLInputElement;
+    const mensajeEl = form.elements.namedItem('mensaje') as HTMLTextAreaElement;
+    const consentEl = form.elements.namedItem('consent') as HTMLInputElement;
+
+    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+    const validators: Array<{ el: HTMLElement; check: () => boolean }> = [
+      { el: nombreEl, check: () => nombreEl.value.trim().length >= 2 },
+      { el: emailEl, check: () => emailRe.test(emailEl.value.trim()) },
+      { el: mensajeEl, check: () => mensajeEl.value.trim().length >= 10 },
+      { el: consentEl, check: () => consentEl.checked },
+    ];
+
+    // Con JS activo asumimos la validación de forma accesible; sin JS queda la nativa.
+    form.noValidate = true;
+
+    let busy = false;
+
+    function markError(el: HTMLElement, hasError: boolean) {
+      const field = el.closest('.contact-field');
+      if (field) field.classList.toggle('has-error', hasError);
+      el.setAttribute('aria-invalid', hasError ? 'true' : 'false');
+    }
+
+    function validateAll(): boolean {
+      let firstInvalid: HTMLElement | null = null;
+      for (const v of validators) {
+        const ok = v.check();
+        markError(v.el, !ok);
+        if (!ok && !firstInvalid) firstInvalid = v.el;
+      }
+      return !firstInvalid;
+    }
+
+    // Al corregir, el error desaparece en cuanto el valor vuelve a ser válido.
+    function onCorrect(e: Event) {
+      if (!busy) submitBtn.classList.remove('is-success');
+      const target = e.target as HTMLElement;
+      const v = validators.find((item) => item.el === target);
+      if (!v) return;
+      const field = v.el.closest('.contact-field');
+      if (field && field.classList.contains('has-error') && v.check()) markError(v.el, false);
+    }
+    form.addEventListener('input', onCorrect);
+    form.addEventListener('change', onCorrect);
+
+    const showFeedback = (kind: 'success' | 'error') => {
+      feedback.classList.remove('show-success', 'show-error');
+      feedback.classList.add(kind === 'success' ? 'show-success' : 'show-error');
+    };
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (busy) return;
+
+      if (!validateAll()) {
+        const invalid = form.querySelector<HTMLElement>('.contact-field.has-error input, .contact-field.has-error textarea');
+        invalid?.focus();
         return;
       }
 
-      e.preventDefault();
-      submitBtn.classList.add('is-loading');
+      if (!endpoint) {
+        // Fallback honesto: se abre el cliente de correo con el mensaje ya escrito.
+        const subject = 'Consulta desde la web: primer mensaje';
+        const body = [
+          'Nombre: ' + nombreEl.value.trim(),
+          'Email: ' + emailEl.value.trim(),
+          '',
+          mensajeEl.value.trim(),
+        ].join('\n');
+        window.location.href = mailtoBase + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        submitBtn.classList.add('is-success');
+        showFeedback('success');
+        return;
+      }
+
+      // Envío real al endpoint configurado.
+      busy = true;
       submitBtn.disabled = true;
+      submitBtn.setAttribute('aria-busy', 'true');
+      submitBtn.classList.remove('is-success');
+      submitBtn.classList.add('is-loading');
       feedback.classList.remove('show-success', 'show-error');
 
-      const formData = new FormData(form);
+      const payload = JSON.stringify({
+        nombre: nombreEl.value.trim(),
+        email: emailEl.value.trim(),
+        mensaje: mensajeEl.value.trim(),
+        privacidad: true,
+      });
 
-      fetch(action, {
+      fetch(endpoint, {
         method: 'POST',
-        body: formData,
-        headers: { 'Accept': 'application/json' }
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: payload,
       })
-      .then(response => {
-        if (response.ok) {
+        .then((response) => {
+          if (!response.ok) throw new Error('HTTP ' + response.status);
           submitBtn.classList.remove('is-loading');
           submitBtn.classList.add('is-success');
-          feedback.classList.add('show-success');
           form.reset();
-        } else {
-          throw new Error('Response not OK');
-        }
-      })
-      .catch(() => {
-        submitBtn.classList.remove('is-loading');
-        submitBtn.classList.add('is-error');
-        feedback.classList.add('show-error');
-        submitBtn.disabled = false;
-      });
+          for (const v of validators) markError(v.el, false);
+          showFeedback('success');
+        })
+        .catch(() => {
+          // Volver al estado normal para permitir reintentar; el feedback explica la salida alternativa.
+          submitBtn.classList.remove('is-loading');
+          showFeedback('error');
+        })
+        .finally(() => {
+          busy = false;
+          submitBtn.disabled = false;
+          submitBtn.removeAttribute('aria-busy');
+        });
     });
   })();
 </script>
@@ -655,12 +778,76 @@ const contactRoutes = [
       transform 0.25s ease;
   }
 
-  .contact-form-card .contact-field input:invalid:not(:placeholder-shown) ~ .field-hint,
-  .contact-form-card .contact-field textarea:invalid:not(:placeholder-shown) ~ .field-hint {
-    max-height: 2.8rem;
+  .contact-form-card .contact-field.has-error .field-hint {
+    max-height: 4.2rem;
     margin-top: -0.15rem;
     opacity: 1;
     transform: translateY(0);
+  }
+
+  .contact-form-card .contact-field.has-error input,
+  .contact-form-card .contact-field.has-error textarea {
+    border-color: rgba(163, 74, 74, 0.5);
+    background: rgba(255, 255, 255, 0.92);
+  }
+
+  .contact-form-card .contact-field.has-error input:focus,
+  .contact-form-card .contact-field.has-error textarea:focus {
+    border-color: rgba(163, 74, 74, 0.6);
+    box-shadow: 0 0 0 4px rgba(163, 74, 74, 0.09);
+  }
+
+  /* ── Consent field ──────────────────────────────────────── */
+  .contact-form-card .contact-field--consent {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: start;
+    gap: 0.2rem 0.65rem;
+    padding: 0.15rem 0;
+  }
+
+  .contact-form-card .contact-field--consent input[type='checkbox'] {
+    width: 1.2rem;
+    height: 1.2rem;
+    min-height: 1.2rem;
+    margin-top: 0.22rem;
+    padding: 0;
+    border: 1px solid rgba(111, 125, 103, 0.35);
+    border-radius: 0.3rem;
+    background: rgba(255, 255, 255, 0.85);
+    accent-color: var(--color-accent);
+    cursor: pointer;
+    justify-self: start;
+  }
+
+  .contact-form-card .contact-field--consent label {
+    text-transform: none;
+    letter-spacing: normal;
+    font-size: var(--type-body-sm);
+    font-weight: 400;
+    line-height: 1.55;
+    color: var(--color-text-secondary);
+    padding: 0.15rem 0;
+    margin: -0.15rem 0;
+    cursor: pointer;
+  }
+
+  .contact-form-card .contact-field--consent label a {
+    color: var(--color-accent-deep);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .contact-form-card .contact-field--consent .field-hint,
+  .contact-form-card .contact-field--consent.has-error .field-hint {
+    grid-column: 2;
+    margin-top: 0;
+    max-height: 0;
+  }
+
+  .contact-form-card .contact-field--consent.has-error .field-hint {
+    max-height: 4.2rem;
   }
 
   .form-actions {
@@ -716,8 +903,7 @@ const contactRoutes = [
   }
 
   .contact-submit.is-loading .submit-text,
-  .contact-submit.is-success .submit-text,
-  .contact-submit.is-error .submit-text {
+  .contact-submit.is-success .submit-text {
     opacity: 0;
     position: absolute;
   }

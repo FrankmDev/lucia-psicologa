@@ -7,6 +7,7 @@ import GrainOverlay from './ui/GrainOverlay.astro';
 import AmbientLight from './ui/AmbientLight.astro';
 import FloatOrb from './ui/FloatOrb.astro';
 
+import { SITE } from '../data/site';
 import portraitImage from '../assets/about.avif';
 
 const credentials = [
@@ -31,13 +32,13 @@ const emdrPoints = [
   },
   {
     title: 'Alivio de síntomas',
-    text: 'Menos carga emocional asociada a recuerdos, imágenes y sensaciones.',
+    text: 'Reducir la carga emocional asociada a recuerdos, imágenes y sensaciones.',
     icon: 'M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z',
     badges: ['Ansiedad', 'Fobias'],
   },
   {
     title: 'Reestructuración cognitiva',
-    text: 'Nuevas perspectivas sobre lo vivido, con menor culpa o vergüenza.',
+    text: 'Reinterpretar lo vivido desde nuevas perspectivas, con menor culpa o vergüenza.',
     icon: 'M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15',
     badges: ['Integración', 'Perspectiva'],
   },
@@ -57,7 +58,7 @@ const emdrPoints = [
         <span class="sm-eyebrow">Sobre mí</span>
         <h2>Un espacio tranquilo para procesar lo que aún pesa.</h2>
         <p>
-          Acompañamiento psicológico cercano y respetuoso, con formación especializada en trauma y EMDR. Un espacio para explorar lo que te ocurre con calma, sin prisas ni juicios.
+           Acompañamiento psicológico cercano y respetuoso, con formación en EMDR Nivel I. Un espacio para explorar lo que te ocurre con calma, sin prisas ni juicios.
         </p>
       </header>
 
@@ -75,18 +76,19 @@ const emdrPoints = [
             />
             <figcaption>
               <span>Lucía Millán Jiménez</span>
+              <small>Psicóloga general sanitaria · Colegiada {SITE.license}</small>
             </figcaption>
           </figure>
         </div>
 
         <div class="sm-panel__content">
-          <span class="sm-label">Conoce a Lucía</span>
+           <h3 class="sm-label">Conoce a Lucía</h3>
           <p class="sm-lead">
             Soy <strong>Lucía Millán Jiménez</strong>, psicóloga general sanitaria colegiada. Tengo el <strong>Grado de Psicología</strong> en la Universidad de Educación a Distancia (<strong>UNED</strong>) y el <strong>Máster de Psicología General Sanitaria</strong> en la Universidad Internacional de La Rioja (<strong>UNIR</strong>). Atiendo en Ciudad Real y también de forma online.
           </p>
 
           <p>
-            A lo largo de estos años he ido formándome en diferentes enfoques psicológicos porque creo que es importante, ya que no existen dos procesos iguales y cada persona o situación pueden requerir herramientas diferentes, y eso hace que me pueda adaptar a la problemática de cada persona de forma individualizada. Mi objetivo es que encuentres un espacio seguro donde poder hablar de lo que te preocupa y avanzar a tu ritmo.
+             A lo largo de estos años me he ido formando en diferentes enfoques psicológicos porque no existen dos procesos iguales: cada persona y cada situación requieren herramientas distintas, y eso me permite adaptar la intervención a cada problemática de forma individualizada. Mi objetivo es que encuentres un espacio seguro donde hablar de lo que te preocupa y avanzar a tu ritmo.
           </p>
 
           <ul class="sm-credentials" aria-label="Credenciales y modalidad">
@@ -339,8 +341,10 @@ const emdrPoints = [
     right: clamp(0.85rem, 1.8vw, 1.1rem);
     bottom: clamp(0.85rem, 1.8vw, 1.1rem);
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
+    gap: 0.16rem;
     padding: 0.72rem 0.84rem;
     border: 1px solid rgba(255, 253, 248, 0.32);
     border-radius: 999px;
@@ -358,6 +362,19 @@ const emdrPoints = [
     color: rgba(47, 45, 40, 0.9);
   }
 
+  .sm-portrait figcaption small {
+    display: block;
+    width: 100%;
+    text-align: center;
+    font-family: var(--font-body);
+    font-size: var(--type-micro);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    line-height: 1.35;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
   .sm-panel__content {
     max-width: 45rem;
     padding: var(--card-pd-lg) var(--card-pd-md);
@@ -366,6 +383,7 @@ const emdrPoints = [
 
   .sm-label {
     justify-content: flex-start;
+    margin-top: 0;
     margin-bottom: 1.08rem;
   }
 

@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { articles } from '../data/blog';
-import { SITE, SITE_ROUTES } from '../data/site';
+import { SITE_ROUTES } from '../data/site';
+import { absoluteUrl } from '../lib/seo';
 
 function escapeXml(value: string): string {
   return value
@@ -12,7 +13,7 @@ function escapeXml(value: string): string {
 }
 
 function urlEntry(path: string, lastmod: string) {
-  const loc = new URL(path, SITE.url).href;
+  const loc = absoluteUrl(path);
 
   return `  <url>
     <loc>${escapeXml(loc)}</loc>

@@ -12,11 +12,13 @@ import Contacto from '../components/Contacto.astro';
 import Footer from '../components/Footer.astro';
 import SectionDivider from '../components/SectionDivider.astro';
 import { FAQS } from '../data/faq';
+import { SITE } from '../data/site';
+import { SCHEMA_IDS } from '../lib/seo';
 
 const homeSchema = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    '@id': 'https://luciamillanpsicologia.es/#preguntas-frecuentes',
+    '@id': `${SITE.url}/#preguntas-frecuentes`,
     mainEntity: FAQS.map((faq) => ({
         '@type': 'Question',
         name: faq.question,
@@ -29,11 +31,11 @@ const homeSchema = {
 ---
 
 <Layout
-  title="Psicóloga en Ciudad Real y online | Lucía Millán"
-  description="Psicóloga general sanitaria en Ciudad Real y online. Terapia individual para ansiedad, trauma, duelo y autoestima. Solicita una primera sesión."
+  title={SITE.title}
+  description={SITE.description}
   pageSchema={{
-    about: { '@id': 'https://luciamillanpsicologia.es/#lucia-millan-jimenez' },
-    mainEntity: { '@id': 'https://luciamillanpsicologia.es/#preguntas-frecuentes' },
+    about: { '@id': SCHEMA_IDS.practice },
+    mainEntity: { '@id': `${SITE.url}/#preguntas-frecuentes` },
   }}
   schema={homeSchema}
   preconnectUnsplash

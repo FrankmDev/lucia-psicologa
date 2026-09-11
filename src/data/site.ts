@@ -2,9 +2,9 @@ export const SITE = {
   url: 'https://luciamillanpsicologia.es',
   name: 'Lucía Millán Jiménez',
   businessName: 'Lucía Millán Psicología',
-  title: 'Psicóloga en Ciudad Real y online | Lucía Millán',
+  title: 'Psicóloga en Ciudad Real | Psicología online | Lucía Millán',
   description:
-    'Psicóloga general sanitaria en Ciudad Real y online. Terapia individual para ansiedad, trauma, duelo y autoestima. Solicita una primera sesión.',
+    'Psicóloga general sanitaria en Ciudad Real. Psicología online para adultos en España y terapia individual para ansiedad, trauma, duelo y autoestima.',
   locale: 'es-ES',
   email: 'luciamillanpsico@gmail.com',
   phone: '+34 722535914',
@@ -61,8 +61,8 @@ export const SITE = {
 };
 
 export const SITE_ROUTES = [
-  { path: '/', lastmod: '2026-08-01' },
-  { path: '/blog', lastmod: '2026-08-01' },
+  { path: '/', lastmod: '2026-09-11' },
+  { path: '/blog', lastmod: '2026-09-11' },
   { path: '/aviso-legal', lastmod: '2026-08-01' },
   { path: '/privacidad', lastmod: '2026-08-01' },
   { path: '/cookies', lastmod: '2026-08-01' },

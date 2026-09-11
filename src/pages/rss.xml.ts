@@ -11,8 +11,13 @@ function escapeXml(value: string): string {
     .replaceAll("'", '&apos;');
 }
 
+function toRssDate(dateISO: string): string {
+  return new Date(`${dateISO}T00:00:00Z`).toUTCString();
+}
+
 export const GET: APIRoute = () => {
-  const items = getSortedArticles().map((article) => {
+  const sortedArticles = getSortedArticles();
+  const items = sortedArticles.map((article) => {
     const url = `${SITE.url}/blog/${article.slug}`;
 
     return `    <item>
@@ -22,19 +27,27 @@ export const GET: APIRoute = () => {
       <description>${escapeXml(article.excerpt)}</description>
       <category>${escapeXml(article.categoryLabel)}</category>
       <dc:creator>${escapeXml(SITE.name)}</dc:creator>
-      <pubDate>${new Date(`${article.dateISO}T09:00:00+02:00`).toUTCString()}</pubDate>
+      <pubDate>${toRssDate(article.dateISO)}</pubDate>
     </item>`;
   });
+  const latestModifiedISO = sortedArticles.reduce(
+    (latest, article) => (article.modifiedISO > latest ? article.modifiedISO : latest),
+    sortedArticles[0]?.modifiedISO || '',
+  );
+  const lastBuildDate = latestModifiedISO
+    ? `    <lastBuildDate>${toRssDate(latestModifiedISO)}</lastBuildDate>`
+    : '';
 
   return new Response(
     `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
     <title>${escapeXml(`Blog de ${SITE.businessName}`)}</title>
     <link>${SITE.url}/blog</link>
+    <atom:link href="${SITE.url}/rss.xml" rel="self" type="application/rss+xml" />
     <description>${escapeXml('Artículos de psicología sobre ansiedad, trauma, EMDR, duelo, autoestima y regulación emocional.')}</description>
     <language>es-ES</language>
-    <lastBuildDate>${new Date('2026-08-01T09:00:00+02:00').toUTCString()}</lastBuildDate>
+${lastBuildDate}
 ${items.join('\n')}
   </channel>
 </rss>

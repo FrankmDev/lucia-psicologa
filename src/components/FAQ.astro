@@ -13,6 +13,7 @@ const categoryColors: Record<string, string> = {
   'EMDR': '184, 168, 138',
   'Frecuencia': '138, 145, 130',
   'Contacto': '108, 128, 128',
+  'Urgencias': '146, 124, 110',
 };
 ---
 
@@ -31,7 +32,7 @@ const categoryColors: Record<string, string> = {
       </header>
 
       <div class="faq-panel reveal-scale" data-delay="180">
-        <div class="faq-list" aria-label="Preguntas frecuentes">
+        <div class="faq-list">
           {FAQS.map((faq, i) => (
             <article class="faq-item reveal-up" data-faq-item style={`--category-hue: ${categoryColors[faq.category] || '111, 125, 103'}; transition-delay: ${220 + i * 55}ms`}>
               <h3>
@@ -52,7 +53,7 @@ const categoryColors: Record<string, string> = {
                 </button>
               </h3>
 
-              <div id={`faq-answer-${i}`} class="faq-answer">
+              <div id={`faq-answer-${i}`} class="faq-answer" inert>
                 <div class="faq-answer__inner">
                   <div class="faq-answer__body">
                     <p>{faq.answer}</p>
@@ -224,7 +225,7 @@ const categoryColors: Record<string, string> = {
     border-radius: 999px;
     background: rgba(var(--category-hue), 0.08);
     border: 1px solid rgba(var(--category-hue), 0.16);
-    color: rgba(var(--category-hue), 0.92);
+    color: var(--color-accent-deep);
     font-size: var(--type-micro);
     font-weight: 500;
     letter-spacing: 0.13em;
@@ -236,7 +237,6 @@ const categoryColors: Record<string, string> = {
   .faq-item.open .faq-chip {
     background: rgba(var(--category-hue), 0.14);
     border-color: rgba(var(--category-hue), 0.28);
-    color: rgba(var(--category-hue), 1);
   }
 
   .faq-question {
@@ -408,26 +408,50 @@ const categoryColors: Record<string, string> = {
       height: 1.7rem;
     }
   }
+
+  @media (max-width: 360px) {
+    .faq-question {
+      font-size: var(--type-card-title-sm);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .faq-item,
+    .faq-item::before,
+    .faq-chip,
+    .faq-icon,
+    .faq-icon-v,
+    .faq-answer,
+    .faq-answer__body {
+      transition: none;
+    }
+
+    .faq-item.open {
+      transform: none;
+    }
+  }
 </style>
 
 <script>
   document.querySelectorAll('.faq-trigger').forEach((trigger) => {
     trigger.addEventListener('click', () => {
       const item = trigger.closest('.faq-item');
-      const answer = item?.querySelector('.faq-answer');
+      const answer = item?.querySelector<HTMLElement>('.faq-answer');
       const isOpen = answer?.classList.contains('open');
 
       document.querySelectorAll('.faq-item').forEach((sibling) => {
         if (sibling !== item) {
           sibling.classList.remove('open');
-          const siblingAnswer = sibling.querySelector('.faq-answer');
+          const siblingAnswer = sibling.querySelector<HTMLElement>('.faq-answer');
           siblingAnswer?.classList.remove('open');
+          if (siblingAnswer) siblingAnswer.inert = true;
           const siblingTrigger = sibling.querySelector('.faq-trigger');
           siblingTrigger?.setAttribute('aria-expanded', 'false');
         }
       });
 
       answer?.classList.toggle('open');
+      if (answer) answer.inert = Boolean(isOpen);
       item?.classList.toggle('open', !isOpen);
       trigger.setAttribute('aria-expanded', String(!isOpen));
     });

@@ -22,7 +22,7 @@ const rightColumn = therapyAspects.slice(3);
         <span class="section-eyebrow">En terapia</span>
         <h2 id="que-trabajar-title">¿Qué podemos trabajar juntos?</h2>
         <p>
-          La terapia no consiste en darte consejos, sino en ayudarte a comprender el origen de tu malestar y trabajar para que deje de condicionar tu día a día.
+          Poner nombre a lo que te ocurre, comprender de dónde viene y trabajar cambios reales para que el malestar deje de condicionar tu día a día.
         </p>
       </header>
 
@@ -64,12 +64,15 @@ const rightColumn = therapyAspects.slice(3);
             Empezamos a trabajar en tu bienestar a tu propio ritmo, con una dirección clara y revisando lo que necesitas en cada momento.
           </p>
         </blockquote>
-        <a href="#proceso" class="que-trabajar__cta">
-          <span>Ver cómo empezamos</span>
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </a>
+        <div class="que-trabajar__actions">
+          <a href="#proceso" class="que-trabajar__cta">
+            <span>Ver cómo empezamos</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a href="#contacto" class="que-trabajar__alt">Solicitar primera sesión</a>
+        </div>
       </footer>
     </div>
   </Container>
@@ -81,6 +84,7 @@ const rightColumn = therapyAspects.slice(3);
     isolation: isolate;
     overflow: hidden;
     padding: var(--section-py) 0 calc(var(--section-py) + 0.5rem);
+    scroll-margin-top: clamp(4rem, 8vh, 6rem);
     background:
       radial-gradient(circle at 18% 6%, rgba(255, 255, 255, 0.82), transparent 28%),
       radial-gradient(circle at 82% 10%, rgba(223, 228, 216, 0.45), transparent 30%),
@@ -223,6 +227,14 @@ const rightColumn = therapyAspects.slice(3);
     flex-wrap: wrap;
   }
 
+  .que-trabajar__actions {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
   .que-trabajar__quote {
     margin: 0;
     flex: 1 1 20rem;
@@ -270,6 +282,39 @@ const rightColumn = therapyAspects.slice(3);
     box-shadow: 0 1rem 1.8rem rgba(47, 45, 40, 0.15);
   }
 
+  .que-trabajar__cta:focus-visible,
+  .que-trabajar__alt:focus-visible {
+    outline: 2px solid var(--color-accent-deep);
+    outline-offset: 3px;
+  }
+
+  .que-trabajar__alt {
+    position: relative;
+    color: rgba(47, 45, 40, 0.72);
+    font-size: var(--type-caption);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-bottom: 1px solid rgba(111, 125, 103, 0.2);
+    padding-bottom: 0.12rem;
+  }
+
+  .que-trabajar__alt::after {
+    content: '';
+    position: absolute;
+    inset: -0.7rem -0.3rem;
+  }
+
+  .que-trabajar__alt:hover {
+    color: var(--color-accent-deep);
+    border-color: rgba(111, 125, 103, 0.4);
+  }
+
+  .que-trabajar :global(.qt-card__label),
+  .que-trabajar :global(.qt-card__num) {
+    color: var(--color-ink-soft);
+    color: color-mix(in srgb, rgb(var(--card-hue)) 50%, var(--color-ink));
+  }
+
   .que-trabajar__cta svg {
     transition: transform 0.45s var(--ease-out-expo);
   }
@@ -289,9 +334,9 @@ const rightColumn = therapyAspects.slice(3);
       display: none;
     }
 
-    .que-trabajar__column + .que-trabajar__column {
-      margin-top: 0.85rem;
-      padding-top: 0.85rem;
+    .que-trabajar__divider + .que-trabajar__column {
+      margin-top: 1.1rem;
+      padding-top: 1.1rem;
       border-top: 1px solid rgba(111, 125, 103, 0.1);
     }
   }
@@ -346,6 +391,10 @@ const rightColumn = therapyAspects.slice(3);
       min-height: 2.8rem;
       font-size: var(--type-meta);
       letter-spacing: 0.14em;
+    }
+
+    .que-trabajar__actions {
+      width: 100%;
     }
   }
 

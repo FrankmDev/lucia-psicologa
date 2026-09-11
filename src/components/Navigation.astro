@@ -17,7 +17,7 @@ const links = [
 const resolveHref = (href: string) => href.startsWith('/') ? href : (isHome ? href : `/${href}`);
 ---
 
-<header class="nav-root" id="navRoot">
+<header class:list={['nav-root', { 'is-visible nav-root--light-page': !isHome }]} id="navRoot">
   <div class="nav-island" id="navIsland">
     <!-- Warm ambient glow behind scrolled island -->
     <div class="island-glow" aria-hidden="true"></div>
@@ -49,7 +49,7 @@ const resolveHref = (href: string) => href.startsWith('/') ? href : (isHome ? hr
     </a>
 
     <!-- Mobile Trigger -->
-    <button type="button" class="nav-trigger" id="menuTrigger" aria-label="Abrir menú" aria-expanded="false" data-nav-reveal>
+    <button type="button" class="nav-trigger" id="menuTrigger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menuOverlay" aria-haspopup="dialog" data-nav-reveal>
       <span class="trigger-line"></span>
       <span class="trigger-line"></span>
       <span class="trigger-line"></span>
@@ -150,125 +150,295 @@ const resolveHref = (href: string) => href.startsWith('/') ? href : (isHome ? hr
 </header>
 
 <script>
-  const trigger = document.querySelector<HTMLButtonElement>('#menuTrigger')!;
-  const overlay = document.querySelector<HTMLElement>('#menuOverlay')!;
-  const navLinks = overlay.querySelectorAll<HTMLAnchorElement>('.overlay-link');
-  const navRoot = document.querySelector<HTMLElement>('#navRoot')!;
-  const navDesktopLinks = document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]');
-  const hairlineFill = document.querySelector<HTMLElement>('#hairlineFill');
+  // Each feature is guarded independently: a DOM change on a page never breaks
+  // the rest of the component.
 
-  // Menu toggle
-  function openMenu() {
-    overlay.removeAttribute('inert');
-    overlay.classList.add('open');
-    trigger.classList.add('open');
-    trigger.setAttribute('aria-expanded', 'true');
-    trigger.setAttribute('aria-label', 'Cerrar menú');
-    overlay.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-    navRoot.classList.add('menu-open');
-    requestAnimationFrame(() => navLinks[0]?.focus());
-  }
-  function closeMenu(restoreFocus = false) {
-    overlay.classList.remove('open');
-    trigger.classList.remove('open');
-    trigger.setAttribute('aria-expanded', 'false');
-    trigger.setAttribute('aria-label', 'Abrir menú');
-    overlay.setAttribute('aria-hidden', 'true');
-    overlay.setAttribute('inert', '');
-    document.body.style.overflow = '';
-    navRoot.classList.remove('menu-open');
-    if (restoreFocus) trigger.focus();
-  }
-  trigger.addEventListener('click', () => {
-    overlay.classList.contains('open') ? closeMenu() : openMenu();
-  });
-  navLinks.forEach(l => l.addEventListener('click', () => closeMenu()));
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && overlay.classList.contains('open')) closeMenu(true);
-  });
-  overlay.addEventListener('click', (e) => {
-    if (e.target === overlay || (e.target instanceof Element && e.target.classList.contains('overlay-backdrop'))) closeMenu();
-  });
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  // ── Smart hide / show on scroll direction ──────────────────
-  let lastScrollY = window.scrollY;
-  let ticking = false;
-  const topThreshold = 80;
-  const hideThreshold = 140;
+  const navRoot = document.getElementById('navRoot');
+  const trigger = document.getElementById('menuTrigger') as HTMLButtonElement | null;
+  const overlay = document.getElementById('menuOverlay');
+  const hairlineFill = document.getElementById('hairlineFill');
 
-  function handleScroll() {
-    const currentScrollY = window.scrollY;
-    const scrollingDown = currentScrollY > lastScrollY;
-    const scrollingUp = currentScrollY < lastScrollY;
-    const pastTop = currentScrollY > topThreshold;
+  // ══ Mobile menu — accessible modal dialog ════════════════════════════════
+  if (navRoot && trigger && overlay) {
+    let isOpen = false;
+    let lastFocused: HTMLElement | null = null;
+    let prevBodyOverflow = '';
+    let prevBodyPaddingRight = '';
+    let prevMenuScrollbar = '';
+    const inertBackground = new Set<HTMLElement>();
 
-    if (!pastTop) {
-      navRoot.classList.remove('is-hidden', 'is-visible');
-    } else {
-      if (scrollingDown && currentScrollY > hideThreshold) {
-        navRoot.classList.add('is-hidden');
-        navRoot.classList.remove('is-visible');
+    const FOCUSABLE =
+      'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex]:not([tabindex="-1"])';
+
+    const isVisibleEl = (el: HTMLElement) =>
+      typeof el.checkVisibility === 'function'
+        ? el.checkVisibility()
+        : el.getClientRects().length > 0;
+
+    // The island trigger stays outside the dialog (it is the close button),
+    // so the focus trap cycles over the whole header, not just the overlay.
+    const focusablesInHeader = () =>
+      Array.from(navRoot.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(isVisibleEl);
+
+    // Inert everything behind the dialog. On browsers without `inert` the
+    // attribute is a no-op and the Tab trap + full-screen backdrop still
+    // contain interaction.
+    const setBackgroundInert = (inertState: boolean) => {
+      for (const el of Array.from(document.body.children)) {
+        if (el instanceof HTMLElement && el !== navRoot) {
+          if (inertState) {
+            if (!el.hasAttribute('inert')) inertBackground.add(el);
+            el.setAttribute('inert', '');
+          } else if (inertBackground.delete(el)) {
+            el.removeAttribute('inert');
+          }
+        }
       }
-      if (scrollingUp) {
-        navRoot.classList.add('is-visible');
-        navRoot.classList.remove('is-hidden');
+    };
+
+    // Lock body scroll without clobbering any pre-existing inline styles,
+    // compensating the scrollbar width to avoid a layout shift.
+    const lockBodyScroll = (lock: boolean) => {
+      if (lock) {
+        prevBodyOverflow = document.body.style.overflow;
+        prevBodyPaddingRight = document.body.style.paddingRight;
+        prevMenuScrollbar = document.body.style.getPropertyValue('--menu-scrollbar');
+        document.body.style.overflow = 'hidden';
+        const scrollbar = window.innerWidth - document.documentElement.clientWidth;
+        if (scrollbar > 0) {
+          document.body.style.paddingRight = `${scrollbar}px`;
+          document.body.style.setProperty('--menu-scrollbar', `${scrollbar}px`);
+        }
+      } else {
+        document.body.style.overflow = prevBodyOverflow;
+        document.body.style.paddingRight = prevBodyPaddingRight;
+        if (prevMenuScrollbar) document.body.style.setProperty('--menu-scrollbar', prevMenuScrollbar);
+        else document.body.style.removeProperty('--menu-scrollbar');
       }
-    }
+    };
 
-    // Hairline progress
-    if (hairlineFill) {
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = docHeight > 0 ? (currentScrollY / docHeight) * 100 : 0;
-      hairlineFill.style.transform = 'scaleX(' + (progress / 100) + ')';
-    }
+    const openMenu = () => {
+      if (isOpen) return;
+      isOpen = true;
+      lastFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      overlay.removeAttribute('inert');
+      overlay.setAttribute('aria-hidden', 'false');
+      overlay.classList.add('open');
+      trigger.classList.add('open');
+      trigger.setAttribute('aria-expanded', 'true');
+      trigger.setAttribute('aria-label', 'Cerrar menú');
+      navRoot.classList.add('menu-open');
+      setBackgroundInert(true);
+      lockBodyScroll(true);
+      // Move initial focus inside the dialog once it is visible.
+      requestAnimationFrame(() => {
+        overlay.querySelector<HTMLElement>('.overlay-link')?.focus();
+      });
+    };
 
-    lastScrollY = currentScrollY;
-    ticking = false;
-  }
+    const closeMenu = (restoreFocus: boolean) => {
+      if (!isOpen) return;
+      isOpen = false;
+      overlay.classList.remove('open');
+      overlay.setAttribute('aria-hidden', 'true');
+      overlay.setAttribute('inert', '');
+      trigger.classList.remove('open');
+      trigger.setAttribute('aria-expanded', 'false');
+      trigger.setAttribute('aria-label', 'Abrir menú');
+      navRoot.classList.remove('menu-open');
+      setBackgroundInert(false);
+      lockBodyScroll(false);
+      if (restoreFocus) {
+        const focusTarget = lastFocused && isVisibleEl(lastFocused) ? lastFocused : trigger;
+        focusTarget.focus({ preventScroll: true });
+      }
+    };
 
-  window.addEventListener('scroll', () => {
-    if (!ticking) {
-      requestAnimationFrame(handleScroll);
-      ticking = true;
-    }
-  }, { passive: true });
-  handleScroll();
+    // Direct anchor listeners (not delegation) so the unlock runs before the
+    // global smooth-scroll handler on the same element. When the link stays on
+    // the same document, focus moves to the target section; otherwise the
+    // browser is navigating away and focus must not be stolen.
+    const handleActivate = (link: HTMLAnchorElement) => {
+      const href = link.getAttribute('href') ?? '';
+      closeMenu(false);
+      if (href.startsWith('#') && href.length > 1) {
+        const target = document.getElementById(href.slice(1));
+        if (target) {
+          target.setAttribute('tabindex', '-1');
+          target.addEventListener('blur', () => target.removeAttribute('tabindex'), { once: true });
+          target.focus({ preventScroll: true });
+        }
+      }
+    };
 
-  // Active section tracking
-  const sections = ['#inicio', '#sobre-mi', '#servicios', '#proceso', '#blog', '#contacto'];
-  const sectionElements = sections
-    .map((selector) => document.querySelector<HTMLElement>(selector))
-    .filter((section): section is HTMLElement => section !== null);
+    trigger.addEventListener('click', () => (isOpen ? closeMenu(true) : openMenu()));
 
-  function updateActiveLink() {
-    const scrollPos = window.scrollY + 200;
-    let activeSection = '#inicio';
-    sectionElements.forEach(section => {
-      if (section.offsetTop <= scrollPos) {
-        activeSection = '#' + section.id;
+    overlay.querySelectorAll<HTMLAnchorElement>('a[href]').forEach((link) => {
+      link.addEventListener('click', () => handleActivate(link));
+    });
+
+    overlay.addEventListener('click', (e) => {
+      if (
+        e.target === overlay ||
+        (e.target instanceof Element && e.target.classList.contains('overlay-backdrop'))
+      ) {
+        closeMenu(true);
       }
     });
-    navDesktopLinks.forEach(link => {
-      const href = link.getAttribute('href');
-      link.classList.toggle('active', href === activeSection);
-    });
-  }
-  window.addEventListener('scroll', updateActiveLink, { passive: true });
-  updateActiveLink();
 
-  // Entrance reveal
+    document.addEventListener('keydown', (e) => {
+      if (!isOpen) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeMenu(true);
+        return;
+      }
+      if (e.key !== 'Tab') return;
+      // Focus trap with Tab / Shift+Tab wrapping.
+      const items = focusablesInHeader();
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      const active = document.activeElement as HTMLElement | null;
+      const inside = active !== null && navRoot.contains(active);
+      if (e.shiftKey && (!inside || active === first)) {
+        e.preventDefault();
+        last.focus({ preventScroll: true });
+      } else if (!e.shiftKey && (!inside || active === last)) {
+        e.preventDefault();
+        first.focus({ preventScroll: true });
+      }
+    });
+
+    // The menu is a mobile pattern: close it when the viewport leaves the
+    // mobile breakpoint instead of leaving a stale overlay on screen.
+    const desktopViewport = window.matchMedia('(min-width: 1025px)');
+    if (typeof desktopViewport.addEventListener === 'function') {
+      desktopViewport.addEventListener('change', (e) => {
+        if (e.matches) closeMenu(false);
+      });
+    }
+  }
+
+  // ══ Scroll: smart hide/show + progress hairline + active section ═════════
+  // One rAF-coordinated pipeline: one scroll listener, reads batched first,
+  // DOM writes only when the resulting state actually changes.
+  if (navRoot) {
+    const topThreshold = 80;
+    const hideThreshold = 140;
+    const directionDeadZone = 4; // avoids direction flip on sub-pixel jitter
+
+    const desktopLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]'));
+    const sections = ['#inicio', '#sobre-mi', '#servicios', '#proceso', '#blog', '#contacto']
+      .map((selector) => document.querySelector<HTMLElement>(selector))
+      .filter((el): el is HTMLElement => el !== null);
+
+    let lastY = window.scrollY;
+    let direction: 'up' | 'down' = 'down';
+    const usesLightPageStyle = navRoot.classList.contains('nav-root--light-page');
+    let navState: 'top' | 'hidden' | 'visible' = usesLightPageStyle ? 'visible' : 'top';
+    let frameScheduled = false;
+    let metricsDirty = true;
+    let scrollableHeight = 1;
+    let sectionTops: Array<{ id: string; top: number }> = [];
+    let lastProgress = -1;
+
+    // Cached measurements — no layout reads per scroll frame.
+    const measure = () => {
+      metricsDirty = false;
+      scrollableHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      // Sort by document position, not by the hard-coded array order, so a
+      // reordered page never marks the wrong section.
+      sectionTops = sections
+        .map((el) => ({ id: el.id, top: el.getBoundingClientRect().top + window.scrollY }))
+        .sort((a, b) => a.top - b.top);
+    };
+
+    const setNavState = (next: 'top' | 'hidden' | 'visible') => {
+      if (next === navState) return;
+      navState = next;
+      navRoot.classList.toggle('is-hidden', next === 'hidden');
+      navRoot.classList.toggle('is-visible', next === 'visible');
+    };
+
+    const updateActiveLink = (y: number) => {
+      if (!desktopLinks.length) return;
+      const line = y + 200;
+      let activeHref = '';
+      for (const s of sectionTops) {
+        if (s.top <= line) activeHref = `#${s.id}`;
+      }
+      for (const link of desktopLinks) {
+        const isActive = activeHref !== '' && link.getAttribute('href') === activeHref;
+        link.classList.toggle('active', isActive);
+        if (isActive) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
+    };
+
+    const frame = () => {
+      frameScheduled = false;
+      const y = window.scrollY;
+      if (!metricsDirty && y === lastY) return;
+      if (metricsDirty) measure();
+
+      const delta = y - lastY;
+      if (Math.abs(delta) >= directionDeadZone) direction = delta > 0 ? 'down' : 'up';
+      lastY = y;
+
+      if (y <= topThreshold) setNavState(usesLightPageStyle ? 'visible' : 'top');
+      else if (direction === 'down' && y > hideThreshold) setNavState('hidden');
+      else if (direction === 'up') setNavState('visible');
+
+      if (hairlineFill) {
+        const progress = Math.min(1, Math.max(0, y / scrollableHeight));
+        if (Math.abs(progress - lastProgress) > 0.0005) {
+          lastProgress = progress;
+          hairlineFill.style.transform = `scaleX(${progress})`;
+        }
+      }
+
+      updateActiveLink(y);
+    };
+
+    const schedule = () => {
+      if (!frameScheduled) {
+        frameScheduled = true;
+        requestAnimationFrame(frame);
+      }
+    };
+
+    const invalidate = () => {
+      metricsDirty = true;
+      schedule();
+    };
+
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', invalidate, { passive: true });
+    if ('ResizeObserver' in window) {
+      // Re-measure when the document itself changes size (accordions, late
+      // images, dynamic content), not only on window resize.
+      const ro = new ResizeObserver(invalidate);
+      ro.observe(document.body);
+    }
+    document.fonts?.ready.then(invalidate).catch(() => {});
+
+    frame();
+  }
+
+  // ══ Entrance reveal ══════════════════════════════════════════════════════
   const revealEls = document.querySelectorAll<HTMLElement>('[data-nav-reveal]');
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   revealEls.forEach((el, i) => {
-    if (reduceMotion) {
+    if (reduceMotion.matches) {
       el.style.opacity = '1';
       el.style.transform = 'none';
       return;
     }
     el.style.opacity = '0';
     el.style.transform = 'translateY(12px)';
-    const delay = parseFloat(el.style.transitionDelay) || (i * 60);
+    const delay = parseFloat(el.style.transitionDelay) || i * 60;
     setTimeout(() => {
       el.style.transition = 'opacity 0.9s var(--ease-out-expo), transform 0.9s var(--ease-out-expo), color 0.6s ease';
       el.style.opacity = '1';
@@ -307,6 +477,23 @@ const resolveHref = (href: string) => href.startsWith('/') ? href : (isHome ? hr
     padding: clamp(14px, 2vw, 22px) 3vw;
     pointer-events: none;
     transition: transform 0.6s var(--ease-out-expo);
+  }
+
+  /* Keyboard focus remains visible against both sides of the chameleon island. */
+  .nav-root :focus-visible {
+    outline: 2px solid var(--nav-cream);
+    outline-offset: 3px;
+  }
+  .nav-root.is-visible :focus-visible,
+  .nav-root.menu-open :focus-visible {
+    outline-color: var(--nav-ink);
+  }
+  .nav-overlay :focus-visible {
+    outline-color: var(--nav-sage);
+    outline-offset: 4px;
+  }
+  .nav-root :focus:not(:focus-visible) {
+    outline: none;
   }
 
   .nav-root.is-hidden {
@@ -1195,7 +1382,7 @@ const resolveHref = (href: string) => href.startsWith('/') ? href : (isHome ? hr
       border-radius: 18px;
     }
     .nav-root.is-visible .nav-island {
-      width: clamp(320px, 68vw, 560px);
+      width: min(clamp(320px, 68vw, 560px), 100%);
       min-height: 0;
       padding: 0.5rem 1rem;
       gap: 1.2rem;
@@ -1255,7 +1442,7 @@ const resolveHref = (href: string) => href.startsWith('/') ? href : (isHome ? hr
     }
     .overlay-divider { margin: 0.1rem 0 0.35rem; max-width: 80px; }
     .overlay-nav { gap: 0.1rem; margin-bottom: 0.4rem; }
-    .overlay-link { padding: 0.3rem 0.35rem; }
+    .overlay-link { padding: 0.45rem 0.35rem; }
     .link-label { font-size: clamp(1.7rem, 5.5vw, 2rem); }
     .link-number { font-size: 0.55rem; }
     .link-arrow { display: none; }
@@ -1302,14 +1489,21 @@ const resolveHref = (href: string) => href.startsWith('/') ? href : (isHome ? hr
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .nav-root,
     .nav-island,
+    .nav-links,
     .nav-link,
     .nav-cta,
+    .nav-cta svg,
     .mark-logo,
     .trigger-line,
     .island-glow,
+    .link-track,
+    .link-fill,
+    .hairline-fill,
     .overlay-link,
     .overlay-card,
+    .overlay-card::before,
     .overlay-backdrop,
     .overlay-footer,
     .overlay-divider,
@@ -1323,6 +1517,59 @@ const resolveHref = (href: string) => href.startsWith('/') ? href : (isHome ? hr
     .nav-cta::after,
     .overlay-cta::after {
       animation: none !important;
+    }
+  }
+
+  /* Hover is intentionally unavailable on touch: avoid sticky tap states. */
+  @media (hover: none), (pointer: coarse) {
+    .nav-mark:hover { opacity: 1; }
+    .nav-mark:hover .mark-logo { transform: none; }
+    .nav-link:hover:not(.active) { transform: none; }
+    .nav-root.is-visible .nav-link:hover:not(.active) {
+      color: rgba(47, 45, 40, 0.6);
+      transform: none;
+    }
+    .nav-link:hover:not(.active) .link-track { opacity: 0; }
+    .nav-link:hover:not(.active) .link-fill { transform: translateX(-101%); }
+    .nav-cta:hover { transform: none; }
+    .nav-root.is-visible .nav-trigger:hover { background: rgba(47, 45, 40, 0.04); }
+    .nav-root.is-visible .nav-trigger:hover .trigger-line { background: rgba(47, 45, 40, 0.5); }
+    .nav-trigger:hover .trigger-line:nth-child(2) { width: 14px; }
+    .nav-trigger:hover .trigger-line:nth-child(1),
+    .nav-trigger:hover .trigger-line:nth-child(3) { transform: none; }
+    .overlay-link:hover {
+      background: transparent;
+      box-shadow: none;
+    }
+    .overlay-link:hover .link-number { color: rgba(184, 168, 138, 0.55); }
+    .overlay-link:hover .link-label { color: #2f2d28; }
+    .overlay-link:hover .link-arrow {
+      opacity: 0;
+      transform: translateX(-4px);
+    }
+    .service-chip:hover {
+      border-color: rgba(184, 168, 138, 0.18);
+      background: rgba(255, 255, 255, 0.7);
+      transform: none;
+      box-shadow: 0 1px 2px rgba(47, 45, 40, 0.04);
+    }
+    .service-chip:hover .service-icon { color: rgba(111, 125, 103, 0.5); }
+    .overlay-cta:hover { transform: none; box-shadow: 0 4px 18px rgba(86, 100, 90, 0.2); }
+    .overlay-cta:hover svg { transform: none; }
+    .meta-item:hover { color: rgba(47, 45, 40, 0.45); }
+  }
+
+  /* Preserve the island's breathing room while compensating a desktop scrollbar
+     during the modal lock. The custom property is normally unset. */
+  .nav-root {
+    padding-inline-end: calc(3vw + var(--menu-scrollbar, 0px));
+  }
+
+  @media (orientation: landscape) and (max-width: 1024px) {
+    .nav-root {
+      padding-top: max(12px, env(safe-area-inset-top, 0px));
+      padding-left: max(3vw, env(safe-area-inset-left, 0px));
+      padding-right: max(calc(3vw + var(--menu-scrollbar, 0px)), env(safe-area-inset-right, 0px));
     }
   }
 </style>

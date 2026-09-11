@@ -1,5 +1,5 @@
 ---
-import { Image, getImage } from 'astro:assets';
+import { Image } from 'astro:assets';
 import Eyebrow from './ui/Eyebrow.astro';
 import Button from './ui/Button.astro';
 import AmbientLight from './ui/AmbientLight.astro';
@@ -18,29 +18,12 @@ const badges = [
   { label: 'Trauma y EMDR', icon: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z' },
 ];
 
-const heroPoster = await getImage({
-  src: heroImage,
-  width: 1280,
-  format: 'webp',
-  quality: 80,
-});
 ---
 
 <section id="inicio" class="hero" data-hero>
   <div class="hero-bg">
-    <video
-      class="hero-bg-media hero-bg-video"
-      autoplay
-      muted
-      loop
-      playsinline
-      preload="metadata"
-      poster={heroPoster.src}
-      aria-hidden="true"
-      data-hero-video
-    >
-      <source src={heroVideo} type="video/mp4" />
-    </video>
+    <!-- LCP element: eager, high-priority static image (also the baseline
+         shown on mobile, reduced-motion, Save-Data or if the video fails). -->
     <Image
       src={heroImage}
       alt=""
@@ -48,10 +31,26 @@ const heroPoster = await getImage({
       widths={[640, 960, 1280, 1600, 1920]}
       sizes="100vw"
       format="avif"
-      loading="lazy"
+      loading="eager"
       decoding="async"
+      fetchpriority="high"
       aria-hidden="true"
     />
+    <!-- Progressive enhancement: no src/source in markup so the MP4 is only
+         requested when the inline script decides it is safe (desktop viewport,
+         fine pointer, no reduced-motion, no Save-Data). No poster: the image
+         above already covers first paint. It comes after the image in DOM so
+         the crossfade reveals the video without needing extra z-index. -->
+    <video
+      class="hero-bg-media hero-bg-video"
+      muted
+      loop
+      playsinline
+      preload="none"
+      aria-hidden="true"
+      data-hero-video
+      data-video-src={heroVideo}
+    ></video>
     <div class="hero-overlay"></div>
     <div class="hero-header-shade" aria-hidden="true"></div>
     <div class="hero-vignette" aria-hidden="true"></div>
@@ -93,9 +92,9 @@ const heroPoster = await getImage({
       Integro TCC, ACT, TFE, IFS y EMDR según tu caso.
     </p>
 
-    <div class="hero-badges" aria-label="Modalidades de terapia">
+    <div class="hero-badges" role="list" aria-label="Modalidades de terapia">
       {badges.map((badge) => (
-        <span class="hero-badge">
+        <span class="hero-badge" role="listitem">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d={badge.icon} />
           </svg>
@@ -146,6 +145,9 @@ const heroPoster = await getImage({
 
     position: relative;
     width: 100%;
+    /* Progressive stack: vh for legacy engines, svh/dvh to avoid mobile-URL-bar overflow */
+    min-height: 100vh;
+    min-height: 100svh;
     min-height: 100dvh;
     height: auto;
     padding-top: var(--site-header-height, 0px);
@@ -175,12 +177,15 @@ const heroPoster = await getImage({
     object-position: center 55%;
     filter: brightness(0.76) saturate(0.94) contrast(1.02);
   }
+  /* Hidden until the script starts it; then a single compositor-only opacity
+     crossfade over the static image. No permanent layer, no transform hint. */
   .hero-bg-video {
-    will-change: transform;
-    transition: transform 0.1s linear;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.8s var(--ease-out-expo);
   }
-  .hero-bg-fallback {
-    display: none;
+  .hero-bg-video.is-playing {
+    opacity: 1;
   }
 
   .hero-overlay {
@@ -254,7 +259,12 @@ const heroPoster = await getImage({
     align-items: center;
     gap: 0;
     text-align: center;
-    will-change: transform;
+  }
+  /* Only promote to its own layer where the pointer parallax actually runs */
+  @media (hover: hover) and (pointer: fine) {
+    .hero-content {
+      will-change: transform;
+    }
   }
   .hero :global(.eyebrow-text) {
     color: #fbf8f2;
@@ -285,7 +295,6 @@ const heroPoster = await getImage({
     color: #fbf8f2;
     letter-spacing: -0.028em;
     text-shadow: 0 2px 28px rgba(0,0,0,0.42);
-    will-change: transform;
     opacity: 0;
     transform: translateY(110%);
     animation: title-rise 1.4s var(--ease-out-expo) forwards;
@@ -554,6 +563,7 @@ const heroPoster = await getImage({
     left: 50%;
     transform: translateX(-50%);
     z-index: 3;
+    pointer-events: none;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -612,27 +622,18 @@ const heroPoster = await getImage({
     }
   }
 
-  @media (max-width: 768px) and (min-height: 641px) {
-    .hero {
-      min-height: 100svh;
-      min-height: 100dvh;
-    }
-  }
-
   @media (max-width: 768px) {
     .hero {
       --hero-edge: clamp(1rem, 5vw, 1.4rem);
-      --hero-scroll-reserve: 0px;
+      /* Keep the CTAs clear of the scroll hint and the iOS home indicator */
+      --hero-scroll-reserve: calc(3.25rem + env(safe-area-inset-bottom, 0px));
 
       height: auto;
       overflow-x: clip;
       overflow-y: visible;
     }
-    .hero-bg-video {
+    .hero-bg-media {
       object-position: 58% center;
-      animation: none;
-      will-change: auto;
-      transform: none;
     }
     .hero-overlay {
       background:
@@ -741,7 +742,7 @@ const heroPoster = await getImage({
     .hero {
       --hero-edge: clamp(1rem, 5vw, 1.25rem);
     }
-    .hero-bg-video {
+    .hero-bg-media {
       object-position: 62% center;
     }
     .hero :global(.eyebrow) {
@@ -816,7 +817,17 @@ const heroPoster = await getImage({
     }
   }
 
-  @media (max-height: 640px) and (max-width: 900px) {
+  /* Touch devices have no hover: freeze decorative layers that only exist to
+     react to a pointer, avoiding 60fps repaints of blurred/animated elements. */
+  @media (pointer: coarse) {
+    .hero :global(.ambient-light),
+    .hero :global(.ink-blob) {
+      animation: none;
+      will-change: auto;
+    }
+  }
+
+  @media (max-height: 640px) {
     .hero {
       --hero-edge: clamp(0.75rem, 4vw, 1.25rem);
       min-height: auto;
@@ -854,11 +865,10 @@ const heroPoster = await getImage({
   }
 
   @media (prefers-reduced-motion: reduce) {
+    /* The script never loads the video here; just drop residual layer hints. */
+    .hero-content,
     .hero-bg-video {
-      display: none;
-    }
-    .hero-bg-fallback {
-      display: block;
+      will-change: auto;
     }
     .title-inner,
     .underline-path,
@@ -880,38 +890,90 @@ const heroPoster = await getImage({
 </style>
 
 <script>
-  const hero = document.querySelector('[data-hero]');
-  const content = document.querySelector('[data-parallax-content]');
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  const content = document.querySelector<HTMLElement>('[data-parallax-content]');
   const video = document.querySelector<HTMLVideoElement>('[data-hero-video]');
-  const fallback = document.querySelector<HTMLElement>('.hero-bg-fallback');
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  const mq = (query: string) => window.matchMedia(query);
+  const reducedMotion = mq('(prefers-reduced-motion: reduce)');
+  const desktopVideo = mq('(min-width: 769px) and (pointer: fine)');
   const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
 
-  const showFallback = () => {
-    if (video) video.style.display = 'none';
-    if (fallback) fallback.style.display = 'block';
-  };
+  // The video is progressive enhancement: the eager fallback image is the
+  // baseline. Since the markup ships no src, the MP4 is never requested on
+  // mobile, tablets, reduced-motion, Save-Data or when JS is disabled/broken.
+  if (video && !saveData) {
+    let started = false;
 
-  if (video) {
-    if (reducedMotion.matches || saveData) {
+    const startVideo = () => {
+      if (started || reducedMotion.matches || !desktopVideo.matches) return;
+      started = true;
+      if (!video.src) video.src = video.dataset.videoSrc || '';
+
+      // Reveal on the media event, not only on play()'s Promise: this also
+      // works in older WebKit and avoids leaving the video permanently hidden.
+      const revealVideo = () => video.classList.add('is-playing');
+      video.addEventListener('canplay', revealVideo, { once: true });
+      video.load();
+
+      const playing = video.play();
+      if (playing && typeof playing.catch === 'function') {
+        playing.catch(() => {
+          started = false; // Autoplay blocked: keep the static image
+        });
+      }
+    };
+
+    const stopVideo = () => {
+      video.classList.remove('is-playing');
       video.pause();
-      video.removeAttribute('autoplay');
-      showFallback();
-    } else {
-      video.play().catch(showFallback);
-    }
+    };
+
+    const evaluate = () => {
+      if (reducedMotion.matches || !desktopVideo.matches) stopVideo();
+      else startVideo();
+    };
+
+    [reducedMotion, desktopVideo].forEach((list) => {
+      if (typeof list.addEventListener === 'function') list.addEventListener('change', evaluate);
+      else (list as unknown as { addListener?: (cb: () => void) => void }).addListener?.(evaluate);
+    });
+    video.addEventListener('error', stopVideo);
+
+    // Start after the first paint opportunity so the eager image establishes
+    // the layout before the optional MP4 begins buffering.
+    if ('requestAnimationFrame' in window) requestAnimationFrame(startVideo);
+    else startVideo();
   }
 
-  if (content && hero && !window.matchMedia('(pointer: coarse)').matches && !reducedMotion.matches) {
-    hero.addEventListener('mousemove', (e) => {
-      const pointer = e as MouseEvent;
-      const rect = hero.getBoundingClientRect();
-      const x = (pointer.clientX - rect.left - rect.width / 2) / rect.width;
-      const y = (pointer.clientY - rect.top - rect.height / 2) / rect.height;
-      (content as HTMLElement).style.transform = `translate(${x * -8}px, ${y * -6}px)`;
-    });
+  // Pointer parallax: desktop-only, rAF-throttled to one layout read and one
+  // style write per frame at most.
+  if (hero && content && !mq('(pointer: coarse)').matches && !reducedMotion.matches) {
+    let frame = 0;
+    let x = 0;
+    let y = 0;
+
+    const apply = () => {
+      frame = 0;
+      content.style.transform = `translate(${x}px, ${y}px)`;
+    };
+
+    hero.addEventListener(
+      'mousemove',
+      (event) => {
+        const pointer = event as MouseEvent;
+        const rect = hero.getBoundingClientRect();
+        x = ((pointer.clientX - rect.left - rect.width / 2) / rect.width) * -8;
+        y = ((pointer.clientY - rect.top - rect.height / 2) / rect.height) * -6;
+        if (!frame) frame = requestAnimationFrame(apply);
+      },
+      { passive: true },
+    );
+
     hero.addEventListener('mouseleave', () => {
-      (content as HTMLElement).style.transform = 'translate(0, 0)';
+      x = 0;
+      y = 0;
+      if (!frame) frame = requestAnimationFrame(apply);
     });
   }
 </script>

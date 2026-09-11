@@ -150,12 +150,14 @@ const servicesImageSrcSet = [640, 960, 1200, 1800]
             Cada enfoque aporta una perspectiva única para comprender tu experiencia y construir cambios sostenibles.
           </p>
         </header>
-        <div class="enfoques-list" aria-label="Enfoques terapéuticos">
+        <div class="enfoques-list" role="list" aria-label="Enfoques terapéuticos">
           {enfoques.map((enfoque, index) => (
             <article
               class="enfoque-item reveal-up"
+              role="listitem"
               data-enfoque-item
-              style={`--category-hue: ${enfoque.color}; transition-delay: ${240 + index * 60}ms`}
+              data-delay={240 + index * 60}
+              style={`--category-hue: ${enfoque.color}`}
             >
               <h4 class="enfoque-item__heading">
                 <button
@@ -220,6 +222,7 @@ const servicesImageSrcSet = [640, 960, 1200, 1800]
     isolation: isolate;
     overflow: hidden;
     padding: var(--section-py) 0 calc(var(--section-py) + 0.5rem);
+    scroll-margin-top: clamp(4rem, 8vh, 6rem);
   }
 
   .section--cream {
@@ -269,7 +272,7 @@ const servicesImageSrcSet = [640, 960, 1200, 1800]
     align-items: center;
     justify-content: flex-start;
     gap: 0.78rem;
-    color: var(--color-accent);
+    color: var(--color-accent-deep);
     font-size: var(--type-meta);
     font-weight: 500;
     letter-spacing: 0.24em;
@@ -309,7 +312,7 @@ const servicesImageSrcSet = [640, 960, 1200, 1800]
     align-items: center;
     justify-content: center;
     gap: 0.78rem;
-    color: var(--color-accent);
+    color: var(--color-accent-deep);
     font-size: var(--type-meta);
     font-weight: 500;
     letter-spacing: 0.24em;
@@ -353,7 +356,6 @@ const servicesImageSrcSet = [640, 960, 1200, 1800]
     filter: grayscale(10%) saturate(0.82) contrast(1.02) brightness(0.72);
     transform: scale(1.03);
     animation: services-image-breathe 18s ease-in-out infinite alternate;
-    will-change: transform;
   }
 
   .services-hero__veil {
@@ -481,7 +483,8 @@ const servicesImageSrcSet = [640, 960, 1200, 1800]
   }
 
   .services-hero__nav a {
-    color: rgba(47, 45, 40, 0.58);
+    position: relative;
+    color: rgba(47, 45, 40, 0.72);
     text-decoration: none;
     border-bottom: 1px solid rgba(111, 125, 103, 0.16);
     padding-bottom: 0.08rem;
@@ -491,6 +494,19 @@ const servicesImageSrcSet = [640, 960, 1200, 1800]
   .services-hero__nav a:hover {
     color: var(--color-accent-deep);
     border-color: rgba(111, 125, 103, 0.38);
+  }
+
+  .services-hero__nav a::after,
+  .services-outro__cta::after {
+    content: '';
+    position: absolute;
+    inset: -0.7rem -0.2rem;
+  }
+
+  .services-hero__nav a:focus-visible,
+  .services-outro__cta:focus-visible {
+    outline: 2px solid var(--color-accent-deep);
+    outline-offset: 3px;
   }
 
   .services-hero__nav-sep {
@@ -540,7 +556,7 @@ const servicesImageSrcSet = [640, 960, 1200, 1800]
     padding: 0.18rem 0.52rem;
     border: 1px solid rgba(111, 125, 103, 0.12);
     border-radius: 999px;
-    color: rgba(47, 45, 40, 0.58);
+    color: rgba(47, 45, 40, 0.72);
     background: rgba(255, 255, 255, 0.45);
     font-size: var(--type-caption);
     font-weight: 400;
@@ -682,7 +698,8 @@ const servicesImageSrcSet = [640, 960, 1200, 1800]
     border-radius: 999px;
     background: rgba(var(--category-hue), 0.08);
     border: 1px solid rgba(var(--category-hue), 0.16);
-    color: rgba(var(--category-hue), 0.92);
+    color: var(--color-ink-soft);
+    color: color-mix(in srgb, rgb(var(--category-hue)) 50%, var(--color-ink));
     font-size: var(--type-caption);
     font-weight: 600;
     letter-spacing: 0.12em;
@@ -738,7 +755,8 @@ const servicesImageSrcSet = [640, 960, 1200, 1800]
   }
 
   .enfoque-tagline strong {
-    color: rgba(var(--category-hue), 0.95);
+    color: var(--color-ink-soft);
+    color: color-mix(in srgb, rgb(var(--category-hue)) 50%, var(--color-ink));
     font-weight: 600;
   }
 
@@ -791,11 +809,18 @@ const servicesImageSrcSet = [640, 960, 1200, 1800]
   .enfoque-answer {
     display: grid;
     grid-template-rows: 0fr;
-    transition: grid-template-rows 0.55s var(--ease-out-expo);
+    visibility: hidden;
+    transition:
+      grid-template-rows 0.55s var(--ease-out-expo),
+      visibility 0s linear 0.55s;
   }
 
   .enfoque-answer.open {
     grid-template-rows: 1fr;
+    visibility: visible;
+    transition:
+      grid-template-rows 0.55s var(--ease-out-expo),
+      visibility 0s;
   }
 
   .enfoque-answer__inner {
@@ -857,6 +882,7 @@ const servicesImageSrcSet = [640, 960, 1200, 1800]
   }
 
   .services-outro__cta {
+    position: relative;
     display: inline-flex;
     align-items: center;
     gap: 0.65rem;
@@ -892,6 +918,11 @@ const servicesImageSrcSet = [640, 960, 1200, 1800]
   }
 
   @media (max-width: 768px) {
+    .services-hero__image img,
+    .services-hero__panel::after {
+      animation: none;
+    }
+
     .enfoque-trigger {
       grid-template-columns: minmax(0, 1fr) auto;
       gap: 0.65rem 0.75rem;
@@ -923,7 +954,7 @@ const servicesImageSrcSet = [640, 960, 1200, 1800]
     }
 
     .enfoque-answer__body {
-      padding: 0 1rem 1.2rem;
+      padding: 0 clamp(0.9rem, 3vw, 1.2rem) 1.2rem;
     }
   }
 
@@ -939,7 +970,7 @@ const servicesImageSrcSet = [640, 960, 1200, 1800]
 
     .services-header h2 {
       font-size: var(--type-section-title-sm);
-      line-height: 0.96;
+      line-height: 1.02;
       letter-spacing: -0.03em;
     }
 
@@ -971,7 +1002,7 @@ const servicesImageSrcSet = [640, 960, 1200, 1800]
     }
 
     .services-hero__panel {
-      padding: var(--card-pd-sm) 1.7rem;
+      padding: var(--card-pd-sm) clamp(1.15rem, 4.5vw, 1.5rem);
       border-radius: var(--card-radius-sm);
       gap: 1.15rem;
     }
@@ -1037,7 +1068,9 @@ const servicesImageSrcSet = [640, 960, 1200, 1800]
 
   @media (prefers-reduced-motion: reduce) {
     .services-hero__image img,
-    .services-hero__panel::after {
+    .services-hero__panel::after,
+    .services-hero__panel h3,
+    .services-hero__panel p {
       animation: none;
     }
 
@@ -1046,7 +1079,11 @@ const servicesImageSrcSet = [640, 960, 1200, 1800]
     .services-outro__cta,
     .services-outro__arrow,
     .enfoque-item,
-    .enfoque-icon {
+    .enfoque-icon,
+    .enfoque-item::before,
+    .enfoque-icon-v,
+    .enfoque-answer,
+    .enfoque-answer__body {
       transition: none;
     }
 

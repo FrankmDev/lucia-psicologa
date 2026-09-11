@@ -31,13 +31,13 @@ const socialLinks = [
 
 const extraLinks = [
   { label: 'Doctoralia', href: SITE.social[2] },
-  { label: 'Google', href: 'https://www.google.com/maps/search/?api=1&query=Luc%C3%ADa+Mill%C3%A1n+Jim%C3%A9nez+Psic%C3%B3loga+Ciudad+Real' },
+  { label: 'Google Maps', href: 'https://www.google.com/maps/search/?api=1&query=Luc%C3%ADa+Mill%C3%A1n+Jim%C3%A9nez+Psic%C3%B3loga+Ciudad+Real' },
 ];
 
 const contactItems = [
   { label: 'Email', value: SITE.email, href: `mailto:${SITE.email}` },
   { label: 'Teléfono', value: SITE.phoneDisplay, href: `tel:${SITE.phoneHref}` },
-  { label: 'Dirección', value: SITE.address.streetAddress, href: SITE.mapsHref },
+  { label: 'Dirección', value: SITE.address.display, href: SITE.mapsHref },
   { label: 'Horario', value: 'Lun — Vie, 9:00 — 20:00' },
 ];
 
@@ -81,9 +81,9 @@ const navLinks = [
 
     <!-- Top: identity + tagline -->
     <div class="footer-identity reveal-up" data-delay="100">
-      <a href={isHomePath ? '#inicio' : '/'} class="footer-mark" aria-label="Inicio">
+      <a href={isHomePath ? '#inicio' : '/'} class="footer-mark" aria-label="Lucía Millán Jiménez, inicio">
         <span class="footer-mark__name">Lucía Millán Jiménez</span>
-        <span class="footer-mark__role">Psicología general sanitaria · Ciudad Real</span>
+        <span class="footer-mark__role">Psicología general sanitaria · Colegiada {SITE.license} · Ciudad Real</span>
       </a>
       <p class="footer-tagline">Acompañamiento psicológico para entender lo que te ocurre y trabajarlo con un enfoque adaptado a tu caso.</p>
     </div>
@@ -112,7 +112,7 @@ const navLinks = [
         </div>
       </nav>
 
-      <div class="footer-col" aria-label="Contacto">
+      <nav class="footer-col" aria-label="Contacto">
         <span class="footer-col__title">Contacto</span>
         <div class="footer-col__links">
           {contactItems.map((item) => (
@@ -130,9 +130,9 @@ const navLinks = [
             )
           ))}
         </div>
-      </div>
+      </nav>
 
-      <div class="footer-col" aria-label="Redes y directorios">
+      <nav class="footer-col" aria-label="Sígueme">
         <span class="footer-col__title">Sígueme</span>
         <div class="footer-social">
           {socialLinks.map(link => (
@@ -148,7 +148,7 @@ const navLinks = [
             <a href={link.href} class="directory-link" target="_blank" rel="noopener noreferrer">{link.label}</a>
           ))}
         </div>
-      </div>
+      </nav>
     </div>
 
     <div class="footer-divider reveal-scale-x" data-delay="450" aria-hidden="true">
@@ -221,17 +221,22 @@ const navLinks = [
     if (progressRing) {
       const ring = progressRing;
       const circumference = 2 * Math.PI * 20;
+      let progressFrame = 0;
       ring.style.strokeDasharray = String(circumference);
       ring.style.strokeDashoffset = String(circumference);
 
       function setProgress() {
+        progressFrame = 0;
         const scrollTop = window.scrollY;
         const docHeight = document.documentElement.scrollHeight - window.innerHeight;
         const progress = docHeight > 0 ? scrollTop / docHeight : 0;
         const offset = circumference - (progress * circumference);
         ring.style.strokeDashoffset = String(offset);
       }
-      window.addEventListener('scroll', setProgress, { passive: true });
+      function scheduleProgress() {
+        if (!progressFrame) progressFrame = requestAnimationFrame(setProgress);
+      }
+      window.addEventListener('scroll', scheduleProgress, { passive: true });
       setProgress();
     }
   })();
@@ -349,7 +354,7 @@ const navLinks = [
     font-weight: 500;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: rgba(245, 240, 232, 0.45);
+    color: rgba(245, 240, 232, 0.6);
   }
 
   .footer-tagline {
@@ -357,7 +362,7 @@ const navLinks = [
     margin: 0;
     font-size: var(--type-body-sm);
     line-height: 1.65;
-    color: rgba(245, 240, 232, 0.38);
+    color: rgba(245, 240, 232, 0.55);
     text-wrap: pretty;
     text-align: right;
   }
@@ -413,7 +418,7 @@ const navLinks = [
     font-weight: 500;
     letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: rgba(184, 168, 138, 0.65);
+    color: rgba(184, 168, 138, 0.78);
   }
 
   .footer-col__links {
@@ -528,16 +533,16 @@ const navLinks = [
   }
   .directory-link {
     font-size: var(--type-caption);
-    color: rgba(245, 240, 232, 0.42);
+    color: rgba(245, 240, 232, 0.6);
     text-decoration: none;
     transition: color 0.35s ease;
     position: relative;
-    padding: 2px 0;
+    padding: 0.45rem 0.2rem;
   }
   .directory-link::after {
     content: '';
     position: absolute;
-    bottom: 0;
+    bottom: 0.45rem;
     left: 0;
     width: 100%;
     height: 1px;
@@ -564,7 +569,7 @@ const navLinks = [
     padding-top: clamp(1.2rem, 2vw, 1.5rem);
     font-size: var(--type-caption);
     font-weight: 400;
-    color: rgba(245, 240, 232, 0.4);
+    color: rgba(245, 240, 232, 0.55);
   }
   .copy-text {
     letter-spacing: 0.04em;
@@ -578,6 +583,17 @@ const navLinks = [
   .developer-link:focus-visible {
     color: rgba(245, 240, 232, 0.78);
   }
+
+  .footer-mark:focus-visible,
+  .footer-link:focus-visible,
+  .social-link:focus-visible,
+  .directory-link:focus-visible,
+  .legal-link:focus-visible,
+  .back-top:focus-visible {
+    outline: 2px solid rgba(196, 170, 148, 0.82);
+    outline-offset: 3px;
+  }
+
   .legal-row {
     display: flex;
     align-items: center;
@@ -588,13 +604,13 @@ const navLinks = [
     text-decoration: none;
     position: relative;
     transition: color 0.35s ease;
-    padding: 2px 0;
+    padding: 0.45rem 0.2rem;
     letter-spacing: 0.08em;
   }
   .legal-link::after {
     content: '';
     position: absolute;
-    bottom: 0;
+    bottom: 0.45rem;
     left: 0;
     width: 100%;
     height: 1px;

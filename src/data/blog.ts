@@ -66,18 +66,18 @@ export const articles: BlogArticle[] = [
   // ════════════════════════════════════════════════════
   {
     slug: 'emdr-ciudad-real',
-    title: 'EMDR y trauma: cómo se trabaja en terapia',
-    metaTitle: 'Terapia EMDR en Ciudad Real | Trauma y regulación emocional',
-    metaDescription: 'Qué es la terapia EMDR, cuándo puede estar indicada y cómo se integra en un proceso psicológico para trauma y malestar asociado.',
+    title: 'EMDR y trauma: qué es y cómo se trabaja en terapia',
+    metaTitle: 'EMDR y trauma en Ciudad Real | Cómo se trabaja',
+    metaDescription: 'Qué es el EMDR, para qué se utiliza en trauma, cómo se organiza el proceso y por qué la valoración profesional es importante.',
     category: 'trauma',
     categoryLabel: 'Trauma',
     date: '11 de mayo de 2025',
     dateISO: '2025-05-11',
-    modifiedISO: '2026-08-01',
-    readTime: '12 min',
+    modifiedISO: '2026-09-11',
+    readTime: '7 min',
     excerpt: 'Una explicación profesional y accesible sobre EMDR, trauma, regulación emocional y preparación antes de iniciar el procesamiento.',
     imageAlt: 'Bosque iluminado entre la niebla, imagen asociada al procesamiento del trauma',
-    keywords: ['terapia EMDR Ciudad Real', 'psicóloga EMDR Ciudad Real', 'tratamiento trauma Ciudad Real', 'EMDR psicología'],
+    keywords: ['EMDR y trauma', 'terapia EMDR en Ciudad Real', 'trastorno de estrés postraumático', 'reprocesamiento de recuerdos'],
     sources: [
       {
         title: 'Trastorno de estrés postraumático: tratamiento y EMDR',
@@ -92,185 +92,108 @@ export const articles: BlogArticle[] = [
     ],
     content: `
 <p class="lead">
-  A veces una experiencia del pasado sigue activándose en el presente: una imagen, una sensación corporal, una reacción intensa o una evitación que limita la vida diaria. No siempre se vive como un recuerdo claro. A veces aparece como ansiedad, hipervigilancia, bloqueo o dificultad para confiar.
+  La terapia EMDR es un abordaje estructurado que puede ser útil, especialmente, cuando una experiencia traumática sigue asociándose a miedo, culpa, indefensión, imágenes intrusivas o una fuerte activación corporal. No todas las personas que viven un acontecimiento difícil desarrollan un trastorno de estrés postraumático (TEPT), y una valoración profesional es necesaria para decidir qué tratamiento encaja.
 </p>
 
 <p>
-  El <strong>EMDR</strong> puede ser una herramienta útil cuando existe trauma o recuerdos con una carga emocional elevada. No borra lo vivido ni garantiza un cambio inmediato; ayuda a reprocesar información que quedó asociada a miedo, culpa, indefensión o alerta corporal.
+  El EMDR no borra recuerdos ni garantiza un resultado concreto. Su objetivo terapéutico habitual es que la persona pueda recordar lo ocurrido con menos malestar y más sensación de seguridad y control, dentro de un proceso adaptado a su historia y a su situación actual.
 </p>
 
 <p>
-  Si sospechas que algo de tu historia sigue condicionando tu presente, aquí encontrarás una explicación sobre qué es el EMDR, cuándo puede estar indicado, cómo se prepara una sesión y qué límites conviene tener en cuenta.
+  En este artículo encontrarás una explicación clara de qué es el EMDR, para qué se utiliza con más respaldo, cómo se organiza el proceso y qué conviene tener en cuenta antes de comenzar.
 </p>
 
-<h2>¿Qué es exactamente la terapia EMDR?</h2>
+<h2>¿Qué es la terapia EMDR?</h2>
 
 <p>
-  EMDR son las siglas de <em>Eye Movement Desensitization and Reprocessing</em>, que en español se traduce como Desensibilización y Reprocesamiento por Movimientos Oculares. Fue desarrollada en 1987 por la psicóloga estadounidense Francine Shapiro, quien descubrió —casi por accidente— que ciertos movimientos oculares rápidos reducían la intensidad emocional de los recuerdos perturbadores.
-</p>
-
-<p>
-  Desde entonces, el EMDR ha sido investigado en numerosos estudios y cuenta con respaldo en guías internacionales para el abordaje del trauma. La <strong>Organización Mundial de la Salud (OMS)</strong> lo contempla para el tratamiento de las secuelas psicológicas del trauma y del trastorno de estrés postraumático (TEPT) cuando lo aplica un profesional formado.
-</p>
-
-<blockquote>
-  <p>El EMDR no busca borrar lo ocurrido. Busca que el recuerdo pueda integrarse con menos carga emocional y más sensación de presente.</p>
-  <cite>— Enfoque terapéutico del reprocesamiento</cite>
-</blockquote>
-
-<h2>¿Cómo funciona el EMDR en el cerebro? Una explicación sin jerga</h2>
-
-<p>
-  Tu cerebro tiene un sistema natural para procesar experiencias. Cuando algo ocurre, normalmente lo digieres, aprendes lo que hay que aprender, y el recuerdo se almacena como un episodio más de tu vida. Pero cuando una experiencia es demasiado intensa, abrumadora o amenazante, ese sistema de procesamiento se bloquea. El recuerdo queda congelado en el tiempo, con toda la carga emocional, física y sensorial del momento en que ocurrió.
+  EMDR son las siglas de <em>Eye Movement Desensitization and Reprocessing</em>, que suele traducirse como desensibilización y reprocesamiento por movimientos oculares. Es una psicoterapia con un protocolo estructurado, desarrollada por Francine Shapiro, que combina la atención a un recuerdo o situación objetivo con estimulación bilateral —por ejemplo, movimientos oculares guiados, sonidos alternos o toques alternos—.
 </p>
 
 <p>
-  Es como si tu cerebro guardara un archivo corrupto. Cada vez que algo lo activa —un olor, un sonido, una situación parecida— el archivo se abre y te devuelve al momento del trauma. No es que lo recuerdes. Es que <strong>lo revives</strong>. Tu cuerpo reacciona como si el peligro estuviera aquí y ahora, aunque han pasado años.
+  La estimulación bilateral forma parte del procedimiento, pero su mecanismo exacto sigue siendo objeto de investigación. No es adecuado presentar el EMDR como una técnica que "repara" el cerebro ni atribuirle cambios cerebrales concretos como explicación necesaria de sus efectos.
 </p>
 
-<h3>La clave: el movimiento bilateral</h3>
+<h3>El modelo PAI: qué significa</h3>
 
 <p>
-  La terapia EMDR se apoya en el modelo PISA, Procesamiento de la Información a Sistemas Adaptativos, y utiliza estimulación bilateral: movimientos oculares guiados, sonidos alternos o golpecitos técnicos conocidos como tapping. Esta estimulación se aplica de forma controlada para favorecer que el sistema de procesamiento pueda integrar la experiencia con menos carga emocional.
+  El modelo de <strong>Procesamiento Adaptativo de la Información (PAI)</strong> es el marco teórico propio del EMDR. Propone que algunas experiencias pueden quedar almacenadas de una manera que mantiene asociadas emociones, sensaciones, creencias y recuerdos perturbadores. Es un modelo clínico que orienta la intervención; no equivale a una prueba de que exista un "recuerdo congelado" literalmente en el cerebro.
 </p>
 
+<h2>¿Para qué se utiliza el EMDR?</h2>
+
 <p>
-  Estudios de neuroimagen han demostrado que durante el EMDR se producen cambios mensurables en la actividad cerebral:
+  La evidencia y las guías clínicas respaldan el uso de intervenciones psicológicas específicas, entre ellas el EMDR, para el TEPT en determinadas personas. También puede considerarse para trabajar recuerdos traumáticos o síntomas relacionados con experiencias adversas, siempre después de valorar el caso y la idoneidad del enfoque. Tener un recuerdo doloroso no implica por sí mismo tener TEPT.
 </p>
 
 <ul>
-  <li><strong>Disminución de la actividad en la amígdala</strong>, el centro de alarma del cerebro responsable del miedo y la ansiedad.</li>
-  <li><strong>Aumento de la actividad en la corteza prefrontal</strong>, la zona que nos permite pensar con claridad, tomar decisiones y regular emociones.</li>
-  <li><strong>Reorganización de las redes de memoria</strong>, de modo que el recuerdo pasa de ser una experiencia vivida a ser un episodio recordado.</li>
+  <li>Recuerdos intrusivos, pesadillas o sensación de revivir un acontecimiento.</li>
+  <li>Evitación de lugares, conversaciones o situaciones asociadas a lo ocurrido.</li>
+  <li>Alerta, sobresalto, culpa o miedo persistentes después de una experiencia difícil.</li>
+  <li>Malestar vinculado a una pérdida traumática u otra experiencia que necesita un abordaje específico.</li>
 </ul>
 
 <p>
-  En términos prácticos: el recuerdo sigue existiendo, pero puede perder parte de su intensidad y dejar de activar el sistema de alarma con la misma fuerza.
+  El EMDR no es una respuesta universal para la ansiedad, el pánico, las fobias, el duelo o la autoestima. En algunos casos puede formar parte del plan terapéutico; en otros, pueden ser más adecuados la TCC, la ACT, la TFE, el IFS u otros tratamientos. La elección debe partir de una evaluación, no solo del nombre de la técnica.
 </p>
 
-<h2>¿Para qué problemas sirve el EMDR? Más de lo que imaginas</h2>
+<h2>¿Cómo se organiza un proceso de EMDR?</h2>
 
 <p>
-  Muchas personas asocian el EMDR exclusivamente con traumas graves: accidentes, agresiones, desastres naturales. También puede ser útil en otras experiencias estresantes o relacionales cuando la evaluación profesional indica que el recuerdo sigue activando malestar en el presente:
+  El protocolo EMDR se describe habitualmente en ocho fases. No significa que cada fase corresponda a una sesión ni que exista un número fijo de citas. El ritmo depende de la historia, los recursos, la estabilidad y los objetivos de cada persona.
 </p>
 
-<ul>
-  <li><strong>Traumas simples y complejos:</strong> accidentes de tráfico en la A-4, caídas, agresiones, experiencias médicas difíciles, situaciones de violencia.</li>
-  <li><strong>Trastorno de estrés postraumático (TEPT):</strong> flashbacks, pesadillas, hipervigilancia, evitación de lugares o situaciones.</li>
-  <li><strong>Ansiedad crónica y ataques de pánico:</strong> especialmente cuando hay un origen identificable o sospechado.</li>
-  <li><strong>Fobias:</strong> miedo a conducir tras un accidente, fobia a espacios cerrados, fobias sociales con raíz traumática.</li>
-  <li><strong>Duelo complicado:</strong> cuando la pérdida de un ser querido deja una herida que no cierra y bloquea la vida.</li>
-  <li><strong>Recuerdos de infancia:</strong> experiencias de abandono, humillación, rechazo o negligencia que siguen condicionando la autoestima y las relaciones.</li>
-  <li><strong>Síndrome del impostor y perfeccionismo:</strong> a menudo enraizados en experiencias tempranas de crítica o comparación.</li>
-</ul>
+<h3>1. Historia, evaluación y planificación</h3>
 
 <p>
-  El estrés acumulado —exámenes, oposiciones, precariedad laboral, rupturas sentimentales— puede desencadenar o reactivar recuerdos que parecían superados. El EMDR ofrece una vía estructurada para abordar esas activaciones cuando la evaluación profesional indica que es adecuado.
+  Se explora el motivo de consulta, la historia relevante, los síntomas actuales, los recursos disponibles y las condiciones que podrían influir en el tratamiento. También se acuerdan objetivos y se valora si el EMDR es la mejor opción en ese momento.
 </p>
 
-<h2>¿Cómo es una sesión de EMDR en mi consulta?</h2>
+<h3>2. Preparación y estabilización</h3>
 
 <p>
-  Una de las preguntas más frecuentes es: "¿Qué hacemos exactamente en la sesión?". Voy a explicártelo paso a paso, porque la transparencia elimina el miedo a lo desconocido.
+  Antes de trabajar recuerdos difíciles, se explican el procedimiento y las señales a las que prestar atención. Pueden practicarse recursos de orientación, regulación y cierre. Si existe una situación de peligro actual, una inestabilidad importante o faltan recursos suficientes, puede ser necesario priorizar la seguridad y la estabilización antes del reprocesamiento.
 </p>
 
-<h3>Fase 1: Evaluación y preparación (1-2 sesiones)</h3>
+<h3>3–8. Recuerdo objetivo, reprocesamiento, instalación, escaneo, cierre y reevaluación</h3>
 
 <p>
-  Antes de iniciar el procesamiento, dedico tiempo a conocerte, entender tu historia y evaluar si el EMDR es adecuado para ti. También te enseño técnicas de regulación emocional —respiración, anclaje, contención— para que puedas gestionar cualquier emoción intensa que surja durante el proceso. No empezamos hasta que te sientas seguro.
-</p>
-
-<h3>Fase 2: Procesamiento EMDR (3-8 sesiones, según el caso)</h3>
-
-<p>
-  En la sesión de procesamiento, identificamos juntos el recuerdo objetivo, la creencia negativa asociada ("soy inseguro", "no puedo confiar en nadie", "soy culpable") y la emoción corporal que acompaña al recuerdo. Luego iniciamos la estimulación bilateral mientras mantienes el recuerdo en tu mente.
+  Cuando procede, se selecciona un objetivo y se atiende a los aspectos que lo acompañan —imagen, pensamientos, emociones y sensaciones corporales— mientras se aplica la estimulación bilateral. Pueden aparecer asociaciones espontáneas, pero no es necesario interpretar cada imagen ni forzar una narración detallada. El terapeuta acompaña el proceso, comprueba el nivel de activación y ayuda a cerrar la sesión de forma segura.
 </p>
 
 <p>
-  Durante la estimulación, tu cerebro comienza a asociar libremente. Pueden surgir imágenes, sensaciones, emociones, pensamientos. Mi trabajo es guiarte sin interferir en ese proceso natural. No interpreto. No analizo. Guío y estabilizo. Lo que ocurre es que tu propio sistema nervioso está reorganizando la información.
+  En sesiones posteriores se reevalúa lo trabajado y, cuando corresponde, se fortalece una perspectiva más adaptativa. El objetivo no es sustituir un pensamiento por una frase positiva de manera automática, sino favorecer una valoración de la experiencia que resulte más realista y útil para la persona.
+</p>
+
+<h2>¿El EMDR es seguro para todo el mundo?</h2>
+
+<p>
+  Ninguna psicoterapia es idéntica para todas las personas. Durante el procesamiento pueden aparecer emociones, recuerdos o sensaciones intensas; por eso el profesional debe observar el ritmo, ofrecer pausas y cerrar la sesión con recursos suficientes. También conviene revisar qué ocurre entre sesiones y ajustar el plan si aparece un aumento relevante del malestar.
 </p>
 
 <p>
-  Al final de la sesión, evaluamos juntos el cambio. En muchos procesos, el objetivo es que la intensidad emocional del recuerdo disminuya y que la persona pueda relacionarse con lo vivido con más distancia, menos activación corporal y mayor sensación de control.
+  La formación específica del profesional es importante, pero no sustituye la evaluación clínica, la supervisión ni el consentimiento informado. Si hay violencia o amenaza en curso, consumo problemático, síntomas disociativos intensos, riesgo para la propia seguridad u otra dificultad relevante, es necesario abordarlo de forma prioritaria y decidir con cuidado el momento y el formato de la intervención.
 </p>
 
-<h3>Fase 3: Instalación y cierre (1-2 sesiones)</h3>
+<h2>¿Cómo saber si conviene pedir una valoración?</h2>
 
 <p>
-  Una vez que el recuerdo ha perdido su carga negativa, trabajamos en instalar una creencia positiva y adaptiva: "soy capaz", "puedo confiar en mi juicio", "no fue mi culpa". Esto no es autoengaño. Es la verdad que tu sistema nervioso puede ahora integrar porque el trauma ya no bloquea la visión clara.
-</p>
-
-<blockquote>
-  <p>Un objetivo habitual del trabajo con EMDR es que la persona pueda recordar o exponerse a estímulos asociados al trauma con menos activación física y más sensación de control.</p>
-  <cite>— Objetivo terapéutico frecuente en trauma</cite>
-</blockquote>
-
-<h2>¿Es seguro? ¿Duele? ¿Puedo empeorar?</h2>
-
-<p>
-  Estas preguntas son completamente válidas. El EMDR es seguro cuando es aplicado por un profesional formado y acreditado. No es una técnica que se aprende en un fin de semana. Requiere formación específica, supervisión profesional y compromiso ético.
+  Puede ser útil consultar si, después de una experiencia difícil, notas recuerdos intrusivos, evitación, sobresaltos, pesadillas, desconexión, culpa intensa o una activación que interfiere con el sueño, las relaciones o el trabajo. No necesitas llegar con un diagnóstico ni decidir de antemano que quieres EMDR.
 </p>
 
 <p>
-  Durante el procesamiento pueden surgir emociones intensas. Es normal y es parte del proceso. Pero nunca te dejo solo con ellas. Cada sesión termina con una técnica de estabilización para que salgas con recursos concretos. Además, entre sesiones, te doy herramientas para gestionar lo que pueda aparecer.
+  Una primera conversación permite comprender qué está ocurriendo, explicar las alternativas y acordar un objetivo inicial. Si el EMDR no es adecuado en ese momento, se puede plantear otro enfoque o preparar mejor el proceso.
 </p>
 
 <p>
-  Respecto a empeorar: antes de iniciar EMDR valoramos estabilidad, recursos y momento vital. A veces, entre sesiones pueden surgir recuerdos o emociones relacionadas; por eso el proceso se prepara, se revisa y se acompaña con herramientas de regulación.
-</p>
-
-<h2>EMDR: por qué cada vez más personas lo eligen</h2>
-
-<p>
-  En los últimos años, el EMDR ha ganado visibilidad. Universidades y equipos sanitarios han incluido formaciones en terapias basadas en la evidencia, y cada vez más profesionales de la salud mental se especializan en este enfoque. Los motivos de esta tendencia son claros:
-</p>
-
-<ul>
-  <li><strong>Trabajo focalizado:</strong> permite abordar recuerdos o escenas concretas dentro de un plan terapéutico más amplio.</li>
-  <li><strong>Evidencia científica:</strong> cuenta con investigación y guías internacionales que respaldan su uso en trauma cuando lo aplica un profesional formado.</li>
-  <li><strong>No requiere verbalización detallada:</strong> no es necesario contar cada detalle del trauma. El cerebro procesa la información sin necesidad de revivirla en voz alta.</li>
-  <li><strong>Abordaje integral:</strong> trabaja simultáneamente con la mente, el cuerpo y las emociones.</li>
-  <li><strong>Durabilidad:</strong> los cambios suelen mantenerse en el tiempo porque el recuerdo se ha reprocesado, no solo gestionado.</li>
-</ul>
-
-<p>
-  En mi consulta, combino el EMDR con otras herramientas según las necesidades de cada persona. No es un protocolo rígido. Es un marco flexible que adapto a tu historia, tus síntomas y tus objetivos.
-</p>
-
-<h2>Cómo saber si el EMDR es para ti</h2>
-
-<p>
-  No todo el mundo necesita EMDR, y no todo el mundo está listo para recibirlo. Es adecuado para ti si reconoces alguna de estas situaciones:
-</p>
-
-<ul>
-  <li>Tienes un recuerdo específico que sigue activando emociones intensas años después.</li>
-  <li>Experimentas flashbacks, pesadillas o sensaciones de revivir el pasado.</li>
-  <li>Evitas lugares, personas o situaciones por miedo a sentirte mal.</li>
-  <li>Sientes que una parte de tu vida quedó "congelada" tras un acontecimiento.</li>
-  <li>Has probado otras terapias y sientes que no avanzas en lo más profundo.</li>
-  <li>Tu cuerpo reacciona de forma desproporcionada ante estímulos cotidianos.</li>
-</ul>
-
-<p>
-  Si estás en duda, la primera sesión sirve para evaluar tu caso y explicar si el EMDR es adecuado para ti. Si no lo es, valoramos otro enfoque terapéutico.
-</p>
-
-<h2>El primer paso: una conversación honesta</h2>
-
-<p>
-  Cuando el trauma se mantiene en el tiempo, la persona suele organizar su vida alrededor de lo que evita, teme o no puede nombrar. El trabajo terapéutico busca reducir esa interferencia y ampliar recursos de regulación.
-</p>
-
-<p>
-  Si sientes que algo del pasado sigue afectando a tu presente, puedes solicitar una primera sesión. No necesitas llevar un diagnóstico cerrado: basta con explicar qué ocurre y desde cuándo.
+  Si buscas orientación psicológica en Ciudad Real y sientes que una experiencia pasada sigue condicionando tu presente, puedes solicitar una primera sesión para valorar tu caso con calma.
 </p>
 
 <p>
   <a href="/blog/duelo-perdida-ciudad-real">
-    Si lo que estás viviendo es una pérdida reciente, en este artículo explico cómo se trabaja el duelo desde la terapia.
+    Cuando la experiencia difícil está relacionada con una pérdida, puedes leer también cómo se aborda el duelo y cuándo conviene pedir ayuda.
   </a>
 </p>
+    
     `
   },
 
@@ -279,18 +202,18 @@ export const articles: BlogArticle[] = [
   // ════════════════════════════════════════════════════
   {
     slug: 'duelo-perdida-ciudad-real',
-    title: 'Afrontar el duelo cuando el dolor no pasa',
+    title: 'Duelo: cuándo pedir ayuda psicológica',
     metaTitle: 'Duelo en Ciudad Real | Cuándo pedir ayuda psicológica',
-    metaDescription: 'Señales de duelo complicado, cuándo pedir ayuda psicológica y cómo puede trabajarse una pérdida en terapia individual.',
+    metaDescription: 'Cómo puede manifestarse el duelo, cuándo conviene consultar y qué puede trabajarse en terapia sin imponer un calendario.',
     category: 'duelo',
     categoryLabel: 'Duelo',
     date: '11 de mayo de 2025',
     dateISO: '2025-05-11',
-    modifiedISO: '2026-08-01',
-    readTime: '14 min',
-    excerpt: 'No todo duelo sigue el mismo recorrido. Revisamos señales de bloqueo, duelo complicado y formas de trabajarlo en terapia.',
+    modifiedISO: '2026-09-11',
+    readTime: '7 min',
+    excerpt: 'No todo duelo sigue el mismo recorrido. Revisamos señales de sufrimiento persistente y formas de trabajarlo en terapia.',
     imageAlt: 'Paisaje de montaña junto a un lago, imagen asociada al proceso de duelo',
-    keywords: ['psicóloga duelo Ciudad Real', 'ayuda duelo Ciudad Real', 'terapia pérdida Ciudad Real', 'duelo complicado tratamiento'],
+    keywords: ['duelo y pérdida', 'terapia de duelo en Ciudad Real', 'duelo prolongado', 'ayuda psicológica por duelo'],
     sources: [
       {
         title: 'Descripciones clínicas y requisitos diagnósticos de la CIE-11',
@@ -305,165 +228,107 @@ export const articles: BlogArticle[] = [
     ],
     content: `
 <p class="lead">
-  Muchas personas llegan a terapia con una sensación difícil de explicar: ha pasado tiempo desde la pérdida, el entorno espera que estén mejor, pero por dentro el dolor sigue ocupando demasiado. Puede aparecer insomnio, irritabilidad, vacío, culpa o una sensación persistente de bloqueo.
+  El duelo es una respuesta humana a una pérdida significativa. Puede incluir tristeza, rabia, culpa, alivio, confusión, cambios en el sueño o dificultad para concentrarse, y no sigue un calendario idéntico para todas las personas. Cuando el dolor interfiere de forma persistente en la vida diaria, pedir una valoración puede ayudar.
 </p>
 
 <p>
-  Si algo de esto resuena contigo, quiero que sepas algo antes de seguir leyendo: <strong>no hay una forma correcta de vivir el duelo</strong>. No hay un calendario. No hay etapas que cumplir en orden. Y lo que la sociedad espera de ti —"ya deberías superarlo", "tenías que ser fuerte", "piensa en lo que quedaría ella"— a menudo es más dañino que el propio duelo.
+  No existe una manera única ni una secuencia obligatoria de etapas. El objetivo de la terapia no es olvidar a quien ha muerto ni "superar" la pérdida rápidamente, sino acompañar lo que está ocurriendo, recuperar recursos y encontrar una forma posible de seguir viviendo con la ausencia.
 </p>
 
 <p>
-  Como <strong>psicóloga especialista en duelo</strong>, trabajo con personas que han perdido a un padre, una madre, un hijo, una pareja o un amigo. También con pérdidas no reconocidas socialmente: la muerte de una mascota, el aborto, la ruptura de una relación significativa, la pérdida de salud o el abandono forzoso de un país. Todas son pérdidas reales y pueden necesitar atención psicológica.
+  Esta guía explica cómo puede manifestarse el duelo, cuándo conviene consultar y qué puede trabajarse en terapia. La información es general y no permite determinar por sí sola si existe un trastorno.
 </p>
 
-<h2>El mito de las "fases del duelo": por qué Kübler-Ross no dijo lo que crees</h2>
+<h2>¿Qué es el duelo?</h2>
 
 <p>
-  Es probable que hayas oído hablar de las "cinco fases del duelo": negación, ira, negociación, depresión y aceptación. Lo que pocos saben es que Elisabeth Kübler-Ross desarrolló este modelo a partir de su trabajo con personas <em>moribundas</em>, no con personas que estaban de luto. El modelo fue posteriormente adaptado al duelo, pero de forma simplificada y distorsionada.
+  El duelo puede afectar a las emociones, el cuerpo, la atención, las relaciones y la imagen de futuro. Algunas personas lloran mucho; otras sienten bloqueo o no pueden llorar. También puede haber momentos de alivio, enfado o normalidad sin que eso invalide el vínculo ni la pérdida.
 </p>
 
 <p>
-  La realidad del duelo es mucho más compleja y mucho menos lineal. No es un ascensor que sube por plantas ordenadas. Es más bien un laberinto en el que das pasos hacia adelante, retrocedes, giras, te pierdes, encuentras salidas inesperadas y vuelves a entrar por otra puerta. Y eso es completamente normal.
+  Además de la muerte de una persona, puede haber duelo tras una pérdida gestacional, la ruptura de una relación, un cambio importante de salud, una migración forzada, la pérdida de un proyecto o la muerte de un animal de compañía. La intensidad depende de muchos factores: el vínculo, las circunstancias, el apoyo disponible, pérdidas anteriores y la situación actual.
 </p>
 
-<blockquote>
-  <p>"El duelo no es una enfermedad que hay que curar. Es una respuesta natural al amor. Cuanto más has amado, más dolerá la pérdida. Y eso no está mal. Eso es humano."</p>
-  <cite>— Dr. Colin Murray Parkes, psiquiatra y pionero en el estudio del duelo</cite>
-</blockquote>
-
-<h2>¿Qué es realmente el duelo? Más allá de las lágrimas</h2>
+<h2>Las fases del duelo no son un recorrido obligatorio</h2>
 
 <p>
-  El duelo no es solo tristeza. Es una reorganización completa de tu mundo interior y exterior. Cuando pierdes a alguien significativo, pierdes mucho más que una persona. Pierdes:
+  El modelo de negación, ira, negociación, depresión y aceptación se asocia a Elisabeth Kübler-Ross, que lo desarrolló originalmente a partir de su trabajo con personas al final de la vida. No describía una secuencia universal para quienes están de duelo. Aplicarlo como un calendario puede hacer que alguien piense que está haciéndolo mal.
 </p>
 
-<ul>
-  <li><strong>Una identidad:</strong> dejas de ser hija, pareja, padre, hermano. Tu lugar en el mundo cambia.</li>
-  <li><strong>Un proyecto de futuro:</strong> los planes, los sueños compartidos, las expectativas de envejecer juntos se desvanecen.</li>
-  <li><strong>Un sistema de apoyo:</strong> esa persona que siempre entendía, que te protegía, que era tu refugio.</li>
-  <li><strong>Una rutina:</strong> las llamadas diarias, las comidas del domingo, los mensajes de buenas noches.</li>
-  <li><strong>Un marco de sentido:</strong> la creencia de que el mundo es justo, predecible o seguro se resquebraja.</li>
-</ul>
-
 <p>
-  Por eso el duelo se manifiesta de formas tan diversas. Algunas personas lloran sin parar. Otras no pueden llorar. Algunas se sienten iracundas. Otras, apáticas. Algunas se lanzan a la actividad frenética. Otras se paralizan. Todas estas respuestas son válidas. El duelo es tan individual como una huella dactilar.
+  En la práctica, el duelo suele fluctuar. Una fecha, una conversación o un lugar pueden reactivar el dolor incluso después de periodos de mayor estabilidad. Estas variaciones no permiten diagnosticar ni descartar nada por sí solas; importa el conjunto de la experiencia y su impacto.
 </p>
 
-<h2>Señales de que tu duelo puede necesitar ayuda psicológica</h2>
+<h2>¿Cuándo conviene pedir ayuda psicológica?</h2>
 
 <p>
-  No todo duelo requiere terapia. Muchas personas atraviesan la pérdida con el apoyo de su entorno y, con el tiempo, integran la ausencia en su vida de forma natural. Pero hay señales de alarma que indican que el duelo se ha complicado y que necesita intervención profesional:
-</p>
-
-<h3>1. Ha pasado más de un año y sientes que empeoras</h3>
-
-<p>
-  El tiempo por sí solo no cura. Si después de doce meses sigues sintiendo el mismo dolor intenso, o si has desarrollado síntomas nuevos —insomnio crónico, aislamiento, pensamientos de muerte— es momento de consultar.
-</p>
-
-<h3>2. Evitas todo lo que te recuerda a la persona</h3>
-
-<p>
-  Es normal sentir dolor al recordar. Pero si has llegado a eliminar fotos, evitar lugares, cambiar de ciudad o romper con amigos comunes para no sentir, estás evitando el duelo, no procesándolo. La evitación alivia temporalmente, pero perpetúa el sufrimiento.
-</p>
-
-<h3>3. Sientes culpa persistente o pensamientos obsesivos</h3>
-
-<p>
-  "Debería haber estado allí". "Si hubiera insistido en que fuera al médico...". "La última vez discutimos". Estos pensamientos son comunes, pero cuando se repiten en bucle durante meses, bloquean el proceso de duelo. La culpa no resuelta es uno de los principales factores que complican la adaptación a la pérdida.
-</p>
-
-<h3>4. Has desarrollado síntomas físicos sin explicación médica</h3>
-
-<p>
-  Dolores de cabeza crónicos, problemas digestivos, taquicardias, fatiga persistente. El duelo no procesado puede expresarse en el cuerpo. En estos casos conviene descartar causas médicas y valorar también el impacto emocional de la pérdida.
-</p>
-
-<h3>5. No puedes hablar de la persona sin sentir angustia extrema</h3>
-
-<p>
-  Es doloroso recordar a alguien querido. Pero si el solo hecho de escuchar su nombre, ver una foto o contar una anécdota te genera una angustia insoportable, significa que el recuerdo sigue cargado de dolor no procesado.
-</p>
-
-<h3>6. Te identificas con el "duelo prolongado"</h3>
-
-<p>
-  La OMS y la APA han reconocido recientemente el <strong>trastorno de duelo prolongado</strong> como una condición reconocida. Se caracteriza por una intensa nostalgia y preocupación por la persona fallecida, junto con una dificultad severa para aceptar la muerte y reinvertirse en la vida, durante más de seis meses. No es debilidad. Es una condición tratable.
-</p>
-
-<h2>Cómo se trabaja el duelo desde la terapia</h2>
-
-<p>
-  Mi enfoque no busca que "olvides" a la persona ni que "superes" la pérdida como si nada hubiera pasado. El objetivo es que puedas construir una relación sana con la ausencia: recordar sin que destroce, sentir la pérdida sin que paralice, y seguir viviendo sin que sea una traición.
-</p>
-
-<h3>Un encuadre terapéutico para el dolor</h3>
-
-<p>
-  En consulta puedes hablar de tristeza, rabia, culpa, alivio o bloqueo sin tener que justificarlo. La terapia ayuda a nombrar lo que ocurre, regular la intensidad emocional y recuperar funcionamiento diario sin invalidar la pérdida.
-</p>
-
-<h3>Elaboración del significado de la pérdida</h3>
-
-<p>
-  Una de las tareas importantes del duelo es dar sentido a lo ocurrido de forma personal. ¿Qué significa esta pérdida para tu historia? ¿Cómo redefine tus prioridades? ¿Qué necesitas reconstruir ahora? Estas preguntas se trabajan de forma gradual.
-</p>
-
-<h3>Integración del recuerdo con técnicas especializadas</h3>
-
-<p>
-  Cuando el duelo está bloqueado por un trauma —una muerte repentina, un accidente, una enfermedad agresiva, una despedida abrupta— técnicas como el <strong>EMDR</strong> pueden ayudar a trabajar la imagen dolorosa para que el recuerdo se integre de forma más adaptativa. Esto no borra a la persona ni lo vivido; busca reducir la carga traumática asociada.
-</p>
-
-<h3>Reconstrucción de identidad y proyecto vital</h3>
-
-<p>
-  La pérdida deja un vacío, pero también una posibilidad: reconstruir quién eres ahora. Eso implica redefinir roles, descubrir nuevas fuentes de sentido, recuperar actividades abandonadas, y aprender a relacionarte con el mundo desde tu nueva realidad. Es un proceso lento, pero transformador.
-</p>
-
-<blockquote>
-  <p>En duelo, el objetivo no es borrar la ausencia, sino poder recordar, sentir y reorganizar la vida sin que el dolor paralice todas las áreas importantes.</p>
-  <cite>— Objetivo terapéutico frecuente en duelo</cite>
-</blockquote>
-
-<h2>Pérdidas no reconocidas: cuando el duelo es invisible</h2>
-
-<p>
-  Existen duelos que la sociedad no valida. Duelos silenciados que duelen tanto o más porque apenas encuentran reconocimiento social:
+  No hace falta esperar un número concreto de meses. Puede ser razonable consultar cuando el malestar es muy intenso, no disminuye o aumenta, impide atender necesidades básicas, deteriora las relaciones o mantiene una evitación que limita mucho la vida. También si la persona no cuenta con apoyo, la pérdida fue especialmente traumática o aparecen consumo problemático, desesperanza o pensamientos de muerte.
 </p>
 
 <ul>
-  <li><strong>Aborto y pérdida gestacional:</strong> una de cada cuatro personas experimenta una pérdida de embarazo, pero raramente se habla del duelo que conlleva.</li>
-  <li><strong>Muerte de una mascota:</strong> para muchas personas, su perro o su gato era su compañero principal. La pérdida es real y profunda.</li>
-  <li><strong>Ruptura de pareja:</strong> especialmente cuando duró años o cuando hubo hijos de por medio. Es una pérdida de familia, de proyecto, de identidad.</li>
-  <li><strong>Pérdida de salud:</strong> un diagnóstico crónico, una discapacidad, una enfermedad que cambia tu vida para siempre.</li>
-  <li><strong>Emigración forzada:</strong> dejar tu país, tu idioma, tu cultura, tu red de apoyo. Es una pérdida múltiple que muchos subestiman.</li>
-  <li><strong>Pérdida de empleo o proyecto vital:</strong> cuando tu carrera o vocación se desmorona, también duelen.</li>
+  <li>Dificultad persistente para realizar tareas cotidianas, trabajar, estudiar o cuidar de ti.</li>
+  <li>Preocupación o añoranza muy intensas, sensación de no poder aceptar la muerte o desconexión sostenida de la vida.</li>
+  <li>Culpa, rabia, imágenes de la muerte o recuerdos de las circunstancias que resultan difíciles de manejar.</li>
+  <li>Aislamiento, consumo de alcohol u otras sustancias, insomnio mantenido o empeoramiento del estado de ánimo.</li>
+  <li>Ideas de hacerte daño o de no querer seguir viviendo.</li>
 </ul>
 
 <p>
-  Si estás atravesando alguna de estas pérdidas, no necesitas que otras personas la validen para pedir ayuda. Si interfiere en tu vida, merece atención.
+  Algunos síntomas físicos pueden estar relacionados con el estrés, pero no conviene atribuirlos automáticamente al duelo. Si hay dolor nuevo, palpitaciones, pérdida de peso, fatiga intensa u otro síntoma persistente, también es aconsejable consultar con un profesional sanitario.
 </p>
 
-<h2>Cómo pedir ayuda: el primer paso hacia la elaboración</h2>
+<h3>Duelo prolongado: un diagnóstico que requiere valoración</h3>
 
 <p>
-  Pedir ayuda para el duelo no significa debilidad. Significa reconocer que una pérdida importante puede necesitar un encuadre profesional. Es como pedir ayuda médica tras una fractura: a veces el cuerpo sana solo, pero una buena intervención reduce complicaciones.
-</p>
-
-<p>
-  Si has perdido a alguien —hace meses o hace años— y sientes que el dolor no cede, puedes solicitar una primera sesión para valorar qué está ocurriendo y qué tipo de apoyo psicológico necesitas.
+  La CIE-11 de la OMS y el DSM-5-TR de la APA incluyen el duelo prolongado, aunque sus criterios y umbrales temporales no son idénticos. En términos generales, se considera cuando existe una añoranza o preocupación persistente e intensa por la persona fallecida, junto con un deterioro significativo, más allá de lo esperable según el contexto cultural y el tiempo transcurrido. No se diagnostica solo porque haya pasado seis meses o un año.
 </p>
 
 <p>
-  La terapia no promete borrar la ausencia. Busca que el recuerdo pueda integrarse con menos sufrimiento, que recuperes recursos y que la pérdida tenga un lugar dentro de una vida que sigue necesitando atención.
+  Una etiqueta diagnóstica no debe utilizarse para juzgar el duelo ni para que el lector se autodiagnostique. Una evaluación profesional tiene en cuenta el contexto, la historia, la intensidad, el funcionamiento y la seguridad de la persona.
+</p>
+
+<h2>¿Cómo se trabaja el duelo en terapia?</h2>
+
+<h3>Un espacio para comprender lo que está pasando</h3>
+
+<p>
+  La terapia puede ayudar a poner palabras a la tristeza, la rabia, la culpa, el alivio o el vacío sin imponer una emoción correcta. También permite observar qué momentos son más difíciles y qué apoyos, rutinas y decisiones pueden sostenerte.
+</p>
+
+<h3>Adaptación a una vida que ha cambiado</h3>
+
+<p>
+  Elaborar una pérdida puede implicar reorganizar rutinas, roles, relaciones y planes. No se trata de reemplazar a la persona ni de dejarla atrás, sino de construir un modo de vincularte con el recuerdo mientras recuperas actividades y fuentes de sentido que ahora pueden necesitar otra forma.
+</p>
+
+<h3>Cuando hay circunstancias traumáticas</h3>
+
+<p>
+  Si la muerte o la pérdida estuvo acompañada de imágenes intrusivas, miedo intenso o sensación de peligro, puede valorarse un abordaje centrado en el trauma, incluido EMDR cuando está indicado. No toda pérdida necesita esta intervención y no se debe aplicar como respuesta automática al dolor.
+</p>
+
+<h2>Pérdidas que reciben poco reconocimiento</h2>
+
+<p>
+  Algunas pérdidas no son reconocidas por el entorno o no permiten rituales compartidos: una pérdida gestacional, la muerte de un animal, una ruptura, la pérdida de salud, la migración o el final de un proyecto. Que otras personas no comprendan su impacto no significa que no sea legítimo pedir apoyo.
+</p>
+
+<h2>Cuándo buscar apoyo urgente</h2>
+
+<p>
+  Si tienes intención de hacerte daño, no puedes mantenerte a salvo o existe una emergencia, contacta con el 112 o acude a urgencias. Si no hay peligro inmediato pero aparecen pensamientos de muerte, coméntalo cuanto antes con un profesional de salud mental y con alguien de confianza.
 </p>
 
 <p>
-  <a href="/blog/mindfulness-regulacion-ciudad-real">
-    Si necesitas herramientas para gestionar la intensidad emocional del duelo, en este artículo explico técnicas de mindfulness y regulación emocional que pueden ayudarte.
+  Si el duelo está interfiriendo en tu vida, puedes solicitar una primera sesión de orientación psicológica en Ciudad Real. Una valoración permite decidir si necesitas acompañamiento, qué objetivos serían realistas y qué enfoque puede ajustarse mejor a ti.
+</p>
+
+<p>
+  <a href="/blog/emdr-ciudad-real">
+    Si la pérdida estuvo acompañada de una experiencia traumática, puedes leer también qué es el EMDR y cómo se valora su uso.
   </a>
 </p>
+    
     `
   },
 
@@ -472,18 +337,18 @@ export const articles: BlogArticle[] = [
   // ════════════════════════════════════════════════════
   {
     slug: 'mindfulness-regulacion-ciudad-real',
-    title: 'Mindfulness y regulación emocional',
-    metaTitle: 'Mindfulness en Ciudad Real | Regulación emocional',
-    metaDescription: 'Qué aporta el mindfulness a la regulación emocional, cuándo puede ayudar y cuándo conviene integrarlo dentro de un proceso terapéutico.',
+    title: 'Mindfulness y regulación emocional: usos y límites',
+    metaTitle: 'Mindfulness en Ciudad Real | Usos y límites',
+    metaDescription: 'Qué es el mindfulness, cómo puede apoyar la regulación emocional y qué precauciones conviene tener en cuenta.',
     category: 'bienestar',
     categoryLabel: 'Bienestar',
     date: '11 de mayo de 2025',
     dateISO: '2025-05-11',
-    modifiedISO: '2026-08-01',
-    readTime: '11 min',
+    modifiedISO: '2026-09-11',
+    readTime: '6 min',
     excerpt: 'Una mirada profesional al mindfulness como herramienta de regulación emocional, con límites, usos y ejemplos prácticos.',
     imageAlt: 'Mar en calma visto desde la orilla, imagen asociada a la atención plena',
-    keywords: ['mindfulness Ciudad Real', 'regulación emocional Ciudad Real', 'psicóloga mindfulness Ciudad Real', 'técnicas regulación emocional'],
+    keywords: ['mindfulness y regulación emocional', 'atención plena', 'ejercicios de regulación emocional', 'mindfulness en Ciudad Real'],
     sources: [
       {
         title: 'Meditación y mindfulness: eficacia y seguridad',
@@ -493,196 +358,99 @@ export const articles: BlogArticle[] = [
     ],
     content: `
 <p class="lead">
-  Muchas personas buscan mindfulness cuando sienten que viven desbordadas: taquicardias antes de exámenes o reuniones, insomnio, irritabilidad o dificultad para desconectar. A veces han probado aplicaciones de meditación o ejercicios sueltos, pero necesitan una guía más ajustada a su situación emocional.
+  El mindfulness, o atención plena, puede ayudar a observar pensamientos, emociones y sensaciones con más claridad y menos reacción automática. No consiste en dejar la mente en blanco ni sirve igual para todo el mundo. Es una herramienta que puede complementar, pero no sustituir, una valoración y un tratamiento psicológico cuando existe un problema clínico.
 </p>
 
 <p>
-  Lo que le propuse no fue un curso rápido de relajación. Fue un entrenamiento sistemático en <strong>regulación emocional basada en mindfulness</strong>, adaptado a su contexto, su personalidad y sus objetivos específicos. Con práctica, desarrolló herramientas para gestionar la ansiedad académica y responder con más margen ante situaciones estresantes.
+  En este artículo encontrarás una explicación práctica de la relación entre mindfulness y regulación emocional, qué se puede esperar de sus ejercicios y qué precauciones conviene tener.
+</p>
+
+<h2>¿Qué es el mindfulness?</h2>
+
+<p>
+  El mindfulness es una forma de prestar atención al momento presente de manera intencionada y con una actitud abierta, sin convertir cada pensamiento en un hecho ni juzgar automáticamente la experiencia. Puede entrenarse mediante meditación formal, pero también mediante prácticas breves mientras caminas, comes o realizas una tarea cotidiana.
 </p>
 
 <p>
-  Si sientes que tus emociones condicionan demasiado tu día a día, este artículo explica qué es el mindfulness, qué técnicas de regulación emocional pueden ayudar y cuándo conviene trabajarlas dentro de una terapia.
+  La atención plena no pretende eliminar las emociones. Busca ampliar la capacidad de reconocerlas y responder a ellas con algo más de elección. A veces eso reduce el malestar; otras veces permite comprender mejor una necesidad, un límite o una conducta que conviene revisar.
 </p>
 
-<h2>¿Qué es el mindfulness? Mucho más que sentarse a meditar</h2>
+<h2>¿Qué relación tiene con la regulación emocional?</h2>
 
 <p>
-  El mindfulness —o atención plena— es la capacidad de prestar atención al momento presente de forma intencionada, sin juzgar. No es un estado místico. No requiere años de reclusión en un monasterio. Es una habilidad entrenable, como aprender a tocar un instrumento o a conducir.
+  Regular una emoción no significa suprimirla ni mantener siempre la calma. Puede implicar identificar qué está ocurriendo, tolerar cierta activación, modificar el contexto, pedir apoyo y elegir una conducta que no empeore la situación. El mindfulness puede contribuir a detectar antes las señales internas y a separar una emoción de la acción inmediata, pero no reemplaza el aprendizaje de otras habilidades.
 </p>
 
+<h3>Lo que sabemos y lo que no</h3>
+
 <p>
-  La confusión surge porque muchas personas identifican el mindfulness exclusivamente con la meditación formal: sentarse en silencio, cerrar los ojos, respirar. Pero la meditación es solo <strong>una</strong> de las formas de entrenar el mindfulness. Existen decenas de prácticas informales que puedes integrar en tu día a día: comer con atención, caminar conscientemente, escuchar activamente, observar tus pensamientos sin engancharte en ellos.
+  La investigación sobre intervenciones basadas en mindfulness encuentra beneficios posibles para el estrés y algunos síntomas de ansiedad o depresión, con resultados variables según la práctica, la persona y la comparación utilizada. No permite prometer cambios cerebrales concretos, una eficacia universal ni un plazo fijo. Las imágenes de neurociencia no convierten por sí solas una práctica en tratamiento suficiente.
 </p>
 
-<blockquote>
-  <p>"El mindfulness no es sobre vaciar la mente. Es sobre cambiar tu relación con lo que ocurre en ella. No se trata de no pensar. Se trata de no dejar que los pensamientos te arrastren."</p>
-  <cite>— Jon Kabat-Zinn, creador del programa MBSR (Reducción del Estrés Basada en Mindfulness)</cite>
-</blockquote>
+<h2>Prácticas que pueden formar parte de un entrenamiento</h2>
 
-<h2>La neurociencia del mindfulness: lo que ocurre en tu cerebro</h2>
+<h3>Atención a la respiración</h3>
 
 <p>
-  Durante décadas, el mindfulness fue considerado una práctica espiritual sin respaldo científico. Hoy, gracias a los avances en neuroimagen, sabemos que la práctica regular de mindfulness produce cambios estructurales y funcionales mensurables en el cerebro. Estudios realizados en la Universidad de Harvard, la Universidad de Oxford y el Max Planck Institute han documentado los siguientes efectos:
+  Puedes observar durante un minuto el movimiento natural de la respiración, sin forzarla ni intentar alcanzar un ritmo determinado. Si concentrarte en respirar aumenta la angustia, deja los ojos abiertos, orienta la atención a los pies y a los objetos de la habitación, o interrumpe el ejercicio.
 </p>
 
-<h3>Cambios estructurales (neuroplasticidad)</h3>
-
-<ul>
-  <li><strong>Engrosamiento de la corteza prefrontal:</strong> la zona del cerebro responsable de la atención, la toma de decisiones y la regulación emocional aumenta de densidad gris tras ocho semanas de práctica regular.</li>
-  <li><strong>Reducción del volumen de la amígdala:</strong> el centro de alarma del cerebro, responsable del miedo y la ansiedad, disminuye de tamaño con la práctica sostenida de mindfulness.</li>
-  <li><strong>Fortalecimiento del hipocampo:</strong> estructura clave para la memoria y el aprendizaje, que se ve potenciada por la práctica meditativa.</li>
-  <li><strong>Aumento de la conectividad en la ínsula:</strong> región cerebral implicada en la conciencia interoceptiva, es decir, la capacidad de percibir las señales de tu cuerpo.</li>
-</ul>
-
-<h3>Cambios funcionales (cómo opera el cerebro)</h3>
-
-<ul>
-  <li><strong>Disminución de la actividad en la red por defecto:</strong> el sistema cerebral responsable del "monólogo interior" incesante, del viaje mental al pasado y al futuro, se modera durante y después de la práctica.</li>
-  <li><strong>Mayor flexibilidad atencional:</strong> capacidad para desenganchar la atención de un estímulo perturbador y dirigirla voluntariamente hacia otro.</li>
-  <li><strong>Mejor regulación del sistema nervioso autónomo:</strong> equilibrio entre la activación simpática (estrés) y la parasimpática (relajación).</li>
-</ul>
+<h3>Observación de pensamientos</h3>
 
 <p>
-  En términos prácticos: entrenar la atención puede ayudar a reconocer antes las señales de estrés, responder con menos impulsividad y recuperar margen para decidir. No es una solución aislada, pero puede ser una herramienta útil.
+  En ACT se habla de <strong>defusión cognitiva</strong> para describir la posibilidad de observar un pensamiento como un evento mental, no como una orden o una verdad absoluta. Se puede practicar nombrándolo —"estoy teniendo el pensamiento de que..."— y volviendo a la actividad elegida, sin pelearse con la mente.
 </p>
 
-<h2>Regulación emocional: la habilidad que nadie nos enseñó</h2>
+<h3>Escaneo corporal</h3>
 
 <p>
-  Durante toda nuestra educación formal aprendemos matemáticas, historia, biología, lengua. Pero nadie nos enseña a gestionar nuestras emociones. Llegamos a la edad adulta con un sistema nervioso evolutivamente diseñado para sobrevivir en la sabana africana, intentando navegar reuniones de trabajo, exámenes de oposición, rupturas sentimentales y notificaciones constantes en el móvil.
+  Consiste en recorrer la atención por distintas zonas del cuerpo y describir sensaciones como presión, calor, tensión o cosquilleo. No es necesario encontrar una causa ni cambiar lo que se siente. Puede mejorar la conciencia corporal, aunque para algunas personas atender al cuerpo resulta demasiado intenso al principio.
 </p>
 
+<h3>Pausa STOP</h3>
+
 <p>
-  La regulación emocional no significa suprimir lo que sientes. Significa <strong>modular la intensidad, la duración y la expresión de tus emociones</strong> de forma que te sirvan en lugar de paralizarte. Es la diferencia entre sentir ira y actuar desde ella, o entre sentir ansiedad y dejar que determine tus decisiones.
+  Como ejercicio de pausa, puedes detenerte, hacer una respiración cómoda, observar qué sientes y qué necesitas, y elegir el siguiente paso. No garantiza que desaparezca la emoción ni sustituye un plan de seguridad o una intervención profesional cuando hay riesgo.
 </p>
 
-<h2>Las cinco técnicas de regulación emocional que enseño en mi consulta</h2>
+<h3>Autocompasión</h3>
 
 <p>
-  Cada persona necesita un repertorio personalizado. No existe una técnica universal. En mi práctica profesional, evalúo tu perfil emocional, tu historia y tu contexto vital para diseñar un plan de entrenamiento a medida. Estas son las cinco técnicas centrales:
+  Las prácticas de autocompasión invitan a reconocer el sufrimiento, recordar que no es una experiencia exclusivamente personal y responder con amabilidad en lugar de añadir autocrítica. No significan justificar cualquier conducta ni renunciar a reparar lo que sea necesario.
 </p>
 
-<h3>1. Respiración diafragmática consciente (la base de todo)</h3>
+<h2>¿Cuándo puede ser útil practicar mindfulness?</h2>
 
 <p>
-  La respiración es el único sistema autónomo del cuerpo que puedes controlar voluntariamente. Y es la puerta de entrada a la regulación del sistema nervioso. La respiración diafragmática —lenta, profunda, con exhalación prolongada— activa el nervio vago, el principal componente del sistema parasimpático, y envía señales de seguridad a tu cerebro.
+  Puede encajar como apoyo para observar la reactividad, mejorar la relación con el estrés o acompañar objetivos terapéuticos concretos. Las prácticas se pueden adaptar a la vida diaria con ejercicios breves, atención durante una actividad o meditación guiada; la duración y la frecuencia deben ser sostenibles, no una prueba de voluntad.
 </p>
 
 <p>
-  En la consulta te enseño la técnica paso a paso: postura, ritmo (4-7-8 o 5-5-5), focalización de la atención en las sensaciones corporales, y manejo de la resistencia inicial. Muchas personas descubren que han estado respirando de forma invertida durante años —torácica, rápida, superficial— lo que mantiene su sistema de alarma permanentemente activado.
+  Si tienes ansiedad intensa, trauma, disociación, depresión, dificultades relacionadas con la alimentación o una crisis reciente, conviene comentarlo con un profesional antes de practicar de forma intensiva. La meditación suele tolerarse bien, pero algunas personas experimentan más ansiedad, tristeza, recuerdos intrusivos o desconexión. Si el malestar aumenta, detén la práctica y busca orientación.
 </p>
-
-<h3>2. Observación de pensamientos como tráfico (defusión cognitiva)</h3>
-
-<p>
-  Una de las causas principales del sufrimiento emocional no son los pensamientos en sí, sino nuestra relación con ellos. Cuando te identificas con cada pensamiento —"soy un fracaso", "no puedo con esto", "todo va mal"— sufres. La defusión cognitiva te enseña a ver los pensamientos como <strong>eventos mentales</strong>, no como verdades absolutas.
-</p>
-
-<p>
-  Utilizo metáforas y ejercicios prácticos: observar los pensamientos como coches que pasan por una autopista, como hojas que fluyen en un río, como palabras escritas en una pantalla. El objetivo no es eliminar el pensamiento negativo. Es reducir su impacto para que deje de dictar tu comportamiento.
-</p>
-
-<h3>3. Escaneo corporal (conciencia interoceptiva)</h3>
-
-<p>
-  Las emociones no son solo mentales. Son experiencias corporales. La ansiedad se siente como nudo en el estómago. La tristeza, como peso en el pecho. La ira, como calor en la cara. El escaneo corporal es una técnica sistemática para recorrer el cuerpo con la atención, identificar dónde se aloja cada emoción, y aprender a "habitar" esas sensaciones sin huir de ellas.
-</p>
-
-<p>
-  En nuestra ciudad, donde el ritmo de vida universitario y laboral es intenso, muchas personas viven desconectadas de su cuerpo. Han aprendido a ignorar las señales de hambre, fatiga, tensión y malestar. El escaneo corporal reconstruye ese puente mente-cuerpo que es fundamental para la salud emocional.
-</p>
-
-<h3>4. Técnica STOP (interrupción de reacciones automáticas)</h3>
-
-<p>
-  Es una técnica de emergencia emocional, útil cuando sientes que vas a reaccionar de forma impulsiva: gritar, mandar un mensaje de texto que luego lamentarás, evitar una situación importante, o caer en un ataque de pánico. La sigla representa:
-</p>
-
-<ul>
-  <li><strong>S — Stop (Detente):</strong> interrumpe la reacción automática.</li>
-  <li><strong>T — Take a breath (Respira):</strong> tres respiraciones conscientes.</li>
-  <li><strong>O — Observe (Observa):</strong> ¿qué siento? ¿qué pienso? ¿qué necesito?</li>
-  <li><strong>P — Proceed (Procede):</strong> actúa desde la elección consciente, no desde el impulso.</li>
-</ul>
-
-<p>
-  Parece simple, pero requiere entrenamiento. En la consulta practicamos con situaciones reales de tu vida para que la técnica se convierta en un reflejo disponible cuando más lo necesitas.
-</p>
-
-<h3>5. Meditación de autocompasión (cuidado hacia uno mismo)</h3>
-
-<p>
-  Muchas personas —estudiantes, opositores, profesionales de la sanidad, cuidadores— son excepcionalmente exigentes consigo mismos. Se hablan con una crueldad que nunca emplearían con un amigo. La meditación de autocompasión, basada en el trabajo de Kristin Neff, entrena tres componentes:
-</p>
-
-<ul>
-  <li><strong>Bondad hacia uno mismo:</strong> tratarte con la misma amabilidad con la que tratarías a alguien a quien quieres.</li>
-  <li><strong>Humanidad común:</strong> reconocer que el sufrimiento es parte de la experiencia humana, no una falla personal.</li>
-  <li><strong>Atención plena:</strong> observar el dolor sin exagerarlo ni suprimirlo.</li>
-</ul>
-
-<p>
-  La investigación sobre autocompasión la relaciona con menor ansiedad, menor autocrítica y más resiliencia emocional. No es autoindulgencia: es una forma de responder al dolor sin añadir más juicio.
-</p>
-
-<blockquote>
-  <p>Un objetivo habitual del entrenamiento no es eliminar la ansiedad, sino reconocer sus señales, aplicar una técnica concreta y poder actuar sin quedar bloqueado por la intensidad del síntoma.</p>
-  <cite>— Objetivo terapéutico frecuente en regulación emocional</cite>
-</blockquote>
-
-<h2>Mindfulness adaptado a la vida real</h2>
-
-<p>
-  Uno de los errores más frecuentes es intentar aplicar el mindfulness como si fuéramos monjes en una cueva. Pero tienes una vida ocupada. Tienes clases, trabajos, familias, compromisos, tráfico, colas en el supermercado, notificaciones de trabajo a las diez de la noche. Por eso, en mi consulta, adapto cada técnica a tu contexto real:
-</p>
-
-<ul>
-  <li><strong>Mindfulness en el transporte:</strong> prácticas de atención plena para hacer en el autobús, el tren o mientras caminas por el centro histórico.</li>
-  <li><strong>Micro-prácticas de 3 minutos:</strong> para usar entre clase y clase, antes de una reunión, o en un descanso del trabajo.</li>
-  <li><strong>Mindfulness en la alimentación:</strong> especialmente útil para personas con relación conflictiva con la comida o estrés alimentario.</li>
-  <li><strong>Prácticas para el insomnio:</strong> técnicas de relajación progresiva y atención al cuerpo para usar antes de dormir.</li>
-  <li><strong>Mindfulness en relaciones:</strong> escucha activa, gestión de conflictos, comunicación consciente.</li>
-</ul>
 
 <h2>¿Cuánto tiempo hace falta para notar cambios?</h2>
 
 <p>
-  Los estudios científicos indican que los primeros cambios significativos aparecen tras <strong>ocho semanas</strong> de práctica regular (20-30 minutos diarios). Pero en mi experiencia profesional, muchas personas notan mejorías antes: mejor sueño desde la primera semana, menor reactividad emocional desde la tercera, mayor claridad mental desde la quinta.
+  No existe un plazo universal ni una cantidad de minutos que garantice resultados. La respuesta depende del objetivo, el contexto, la práctica y otros factores. La regularidad puede ser más útil que hacer sesiones muy largas de manera ocasional, pero una práctica breve no debe convertirse en una obligación más ni retrasar la consulta cuando el malestar interfiere en tu vida.
+</p>
+
+<h2>Mindfulness dentro de un proceso psicológico</h2>
+
+<p>
+  El mindfulness puede combinarse con TCC, ACT, TFE, IFS, EMDR u otros enfoques cuando tiene sentido para la persona. No todas las técnicas sirven para todos los problemas: una evaluación permite escoger si conviene entrenar atención, trabajar pensamientos y conductas, procesar emociones, abordar una experiencia traumática o priorizar seguridad y apoyo.
 </p>
 
 <p>
-  La clave no es la duración de cada sesión, sino la <strong>regularidad</strong>. Es mejor practicar diez minutos todos los días que una hora una vez por semana. El cerebro se moldea por la repetición, no por la intensidad esporádica.
-</p>
-
-<h2>Cuándo el mindfulness no es suficiente (y qué hacer entonces)</h2>
-
-<p>
-  El mindfulness puede ser una herramienta útil, pero no es una panacea. No suele ser suficiente como única intervención cuando existe un trastorno activo severo, un trauma no procesado o un duelo complicado. En esos casos, se integra dentro de un tratamiento más amplio que puede incluir Terapia Cognitivo Conductual, EMDR u otros enfoques terapéuticos.
+  Si buscas aprender herramientas de regulación emocional en Ciudad Real y no sabes por dónde empezar, puedes solicitar una primera sesión para valorar qué práctica, si alguna, encaja con tus objetivos.
 </p>
 
 <p>
-  También existen contraindicaciones temporales. Durante una crisis aguda de ansiedad o depresión, la meditación puede intensificar el malestar. Por eso es fundamental que el entrenamiento en mindfulness sea guiado por un profesional que pueda adaptar la intensidad, identificar contraindicaciones y ofrecer alternativas cuando sea necesario.
-</p>
-
-<h2>Empieza hoy: un minuto de atención plena</h2>
-
-<p>
-  Si has llegado hasta aquí, probablemente algo dentro de ti está buscando una forma diferente de relacionarte con tus emociones. No necesitas un retiro de siete días. No necesitas una esterilla especial. Solo necesitas un minuto. Ahora mismo.
-</p>
-
-<p>
-  Siéntate erguido pero relajado. Cierra los ojos o baja la mirada. Respira tres veces, un poco más lento de lo habitual. Y presta atención a la sensación del aire entrando y saliendo de tus fosas nasales. No intentes cambiar la respiración. Solo obsérvala. Cuando tu mente se vaya —y se irá—, simplemente nota hacia dónde fue, y vuelve suavemente a la respiración. Eso es todo. Eso es mindfulness.
-</p>
-
-<p>
-  Si quieres aprender a regular tus emociones con herramientas basadas en evidencia, puedes solicitar una primera sesión. Valoraremos qué necesitas, qué has probado hasta ahora y qué técnicas pueden encajar con tu vida diaria.
-</p>
-
-<p>
-  <a href="/blog/emdr-ciudad-real">
-    Si sospechas que tu dificultad emocional tiene raíces en un trauma o experiencia del pasado, en este artículo explico cómo la terapia EMDR puede ayudarte a reprocesar esos recuerdos.
+  <a href="/blog/ansiedad-ciudad-real">
+    Si tu principal dificultad es la preocupación, la tensión o el insomnio, puedes leer también cómo reconocer la ansiedad y cuándo pedir ayuda.
   </a>
 </p>
+    
     `
   },
 
@@ -691,18 +459,18 @@ export const articles: BlogArticle[] = [
   // ════════════════════════════════════════════════════
   {
     slug: 'ansiedad-ciudad-real',
-    title: 'Ansiedad: reconocerla y pedir ayuda',
-    metaTitle: 'Ansiedad y terapia individual | Psicóloga en Ciudad Real',
-    metaDescription: 'Señales frecuentes de ansiedad, cuándo pedir ayuda psicológica y cómo se trabaja en terapia individual presencial u online.',
+    title: 'Ansiedad: señales y cuándo pedir ayuda',
+    metaTitle: 'Ansiedad en Ciudad Real | Señales y ayuda psicológica',
+    metaDescription: 'Señales frecuentes de ansiedad, cuándo conviene consultar y cómo puede valorarse y trabajarse en terapia psicológica.',
     category: 'ansiedad',
     categoryLabel: 'Ansiedad',
     date: '24 de abril de 2025',
     dateISO: '2025-04-24',
-    modifiedISO: '2026-08-01',
-    readTime: '10 min',
+    modifiedISO: '2026-09-11',
+    readTime: '6 min',
     excerpt: 'Señales frecuentes de ansiedad, criterios para pedir ayuda y cómo puede abordarse en un proceso de terapia individual.',
     imageAlt: 'Campo abierto al amanecer, imagen asociada a reconocer y afrontar la ansiedad',
-    keywords: ['psicóloga en Ciudad Real', 'ansiedad Ciudad Real', 'ayuda psicológica Ciudad Real'],
+    keywords: ['síntomas de ansiedad', 'ayuda psicológica para la ansiedad', 'terapia para la ansiedad en Ciudad Real', 'preocupación constante'],
     sources: [
       {
         title: 'Trastornos de ansiedad: síntomas, factores y tratamiento',
@@ -712,70 +480,89 @@ export const articles: BlogArticle[] = [
     ],
     content: `
 <p class="lead">
-  Una duda frecuente en consulta es distinguir entre ansiedad, agotamiento y una etapa exigente. La persona puede llevar meses durmiendo mal, con el estómago revuelto antes de compromisos importantes y una sensación permanente de urgencia. Desde fuera, todo parece normal; por dentro, el malestar empieza a ocupar demasiado.
+  La ansiedad es una respuesta de alerta que puede ser útil ante una amenaza, una incertidumbre o una exigencia. Se convierte en un problema que conviene valorar cuando es muy intensa, persiste, aparece sin que puedas entenderla o empieza a limitar el sueño, las relaciones, el trabajo, los estudios o las decisiones cotidianas.
 </p>
 
 <p>
-  Si algo de esto resuena contigo, conviene saber que la ansiedad no siempre aparece como una crisis evidente. A veces se instala poco a poco, como un ruido de fondo que al principio apenas notas y que termina por agotarte. Pedir ayuda psicológica puede ser una forma de entender qué la mantiene y qué necesitas cambiar.
+  No hace falta tener ataques de pánico para pedir ayuda. La ansiedad también puede presentarse como preocupación constante, tensión, irritabilidad, cansancio, molestias digestivas, dificultad para concentrarse o evitación. Estos signos no permiten hacer un diagnóstico por internet, pero sí pueden indicar que merece la pena consultar.
 </p>
 
-<h2>¿Qué es la ansiedad y por qué cuesta tanto reconocerla?</h2>
+<h2>¿Qué es la ansiedad?</h2>
 
 <p>
-  La ansiedad es una respuesta biológica diseñada para protegerte. Cuando tu cerebro detecta una amenaza, activa una alarma que prepara tu cuerpo para huir o enfrentarte. Ese mecanismo te ha mantenido vivo. El problema empieza cuando esa alarma se queda encendida sin motivo real, como un detector de humo que suena cada vez que enciendes la tostadora.
-</p>
-
-<p>
-  En consulta veo cómo esta confusión retrasa la búsqueda de ayuda durante meses, a veces años. Muchas personas atribuyen su malestar al trabajo, al cansancio, a dormir poco o a una etapa exigente. A veces es cierto; otras, el sistema de alarma se ha quedado activado y necesita intervención.
-</p>
-
-<h2>Señales concretas de que la ansiedad gobierna tu día a día</h2>
-
-<p>
-  No hace falta tener un ataque de pánico para estar ansioso. De hecho, la mayoría de las personas que trato no han tenido uno. Su ansiedad es más silenciosa, más traicionera. Estas son las señales que suelo escuchar en mi consulta y que quizás te resulten demasiado familiares.
-</p>
-
-<h3>Tu cuerpo está enviando mensajes que ignoras</h3>
-
-<p>
-  La tensión en mandíbula y hombros que llevas notando desde hace meses. El dolor de estómago que aparece antes de cualquier compromiso importante. Las palpitaciones que atribuyes al café, aunque ya solo bebas una taza al día. El insomnio que empieza a las tres de la mañana con una lista mental de tareas pendientes. Estos síntomas no son normales, aunque los hayas normalizado. Son señales de que tu sistema nervioso está sobrecargado.
-</p>
-
-<h3>Tu mente no descansa</h3>
-
-<p>
-  Te cuesta concentrarte en una sola tarea. Saltas de una pestaña a otra sin terminar nada. Anticipas problemas que aún no existen. Te despiertas con una sensación de urgencia que no sabes de dónde viene. Te cuesta decidir algo tan sencillo como qué cenar o qué camisa ponerte. Y cuando por fin consigues relajarte, aparece una preocupación nueva que te devuelve al punto de partida.
-</p>
-
-<h2>¿Cuándo es el momento de buscar ayuda psicológica?</h2>
-
-<p>
-  Esta pregunta tiene una respuesta más sencilla de lo que parece: cuando el malestar interfiere en tu calidad de vida. No hace falta que estés en crisis ni que todo se haya derrumbado. Pedir ayuda a tiempo puede evitar que el problema se cronifique.
-</p>
-
-<h3>La regla de los seis meses</h3>
-
-<p>
-  Un criterio práctico que suelo compartir es el siguiente: si los síntomas llevan más de seis meses sin mejorar, es momento de consultar. Seis meses de insomnio. Seis meses de irritabilidad constante. Seis meses de evitar situaciones sociales por miedo a sentirte mal. Seis meses son mucho tiempo para vivir por debajo de tu potencial.
-</p>
-
-<h2>Cómo trabajamos la ansiedad desde la terapia</h2>
-
-<p>
-  El tratamiento de la ansiedad no consiste en eliminarla. Eso sería imposible e incluso contraproducente, porque la ansiedad tiene una función: protegerte del peligro. Lo que buscamos en terapia es que deje de activarse cuando no hay amenaza real. Que el detector de humo vuelva a funcionar correctamente.
+  La ansiedad combina cambios físicos, pensamientos, emociones y conductas de preparación ante una amenaza posible. Puede aumentar la frecuencia cardiaca, la tensión muscular y la atención a señales de peligro. En una situación concreta puede ser una respuesta proporcionada; en otras, se mantiene aunque el peligro haya pasado o anticipa escenarios que quizá no ocurran.
 </p>
 
 <p>
-  El proceso suele empezar por identificar tus detonantes específicos. No todos tenemos los mismos. Para una persona, la ansiedad aparece en situaciones sociales. Para otra, ante la incertidumbre laboral. Para otra, con cualquier cambio en su rutina. Una vez identificamos qué activa tu alarma, trabajamos en dos frentes: por un lado, técnicas de regulación emocional que te permitan bajar la intensidad cuando aparece; por otro, exploración de los patrones de pensamiento que mantienen el ciclo activo.
+  La metáfora de una alarma puede ayudar a entenderlo, siempre que no se use para concluir que la amenaza es imaginaria. Una valoración tiene en cuenta el contexto: no es lo mismo una preocupación ante una situación insegura que un ciclo de miedo y evitación que se activa en contextos cotidianos.
+</p>
+
+<h2>Señales frecuentes de ansiedad</h2>
+
+<h3>En el cuerpo</h3>
+
+<ul>
+  <li>Tensión muscular, temblor, sudoración o sensación de opresión.</li>
+  <li>Palpitaciones, respiración rápida, mareo o molestias digestivas.</li>
+  <li>Dificultad para conciliar o mantener el sueño y cansancio durante el día.</li>
+</ul>
+
+<h3>En la mente y la conducta</h3>
+
+<ul>
+  <li>Preocupación difícil de controlar, anticipación de problemas o necesidad constante de comprobar.</li>
+  <li>Problemas de atención, sensación de urgencia o dificultad para tomar decisiones.</li>
+  <li>Evitación de lugares, conversaciones, tareas o sensaciones corporales por miedo a sentirse mal.</li>
+  <li>Irritabilidad, inquietud o reducción de actividades importantes.</li>
+</ul>
+
+<p>
+  Una misma señal puede tener causas psicológicas, médicas, farmacológicas o relacionadas con el consumo de sustancias. Por eso, si los síntomas son nuevos, intensos o persistentes, conviene valorar también la salud física y no asumir que todo es ansiedad.
+</p>
+
+<h2>¿Cuándo es buen momento para consultar?</h2>
+
+<p>
+  No hay una regla de seis meses ni un umbral de sufrimiento que debas alcanzar. Puedes pedir ayuda cuando notas que la ansiedad te hace organizar tu vida alrededor de la evitación, te impide descansar o cumplir tus responsabilidades, afecta a tus relaciones, o te cuesta recuperar tu funcionamiento habitual. Consultar pronto no obliga a iniciar un tratamiento largo: permite entender qué ocurre y decidir con información.
 </p>
 
 <p>
-  El objetivo no es que nunca más sientas ansiedad. El objetivo es que, cuando aparezca, puedas reconocerla, regularla y actuar con más margen de elección.
+  Si tienes dolor torácico nuevo, desmayo, dificultad respiratoria intensa u otro síntoma físico agudo, busca atención médica urgente. Si aparecen ideas de hacerte daño o no puedes mantenerte a salvo, contacta con el 112 o acude a urgencias.
+</p>
+
+<h2>¿Cómo puede trabajarse la ansiedad en terapia?</h2>
+
+<p>
+  El primer paso es una evaluación compartida: qué síntomas aparecen, en qué situaciones, desde cuándo, qué haces para manejarlos, qué los mantiene y qué apoyos tienes. También se revisan objetivos y, cuando es necesario, se recomienda una valoración médica.
 </p>
 
 <p>
-  Si sientes que la ansiedad está interfiriendo en tu vida diaria, puedes solicitar una primera sesión para evaluar qué ocurre y qué tipo de trabajo terapéutico encaja contigo.
+  Según el caso, pueden trabajarse la relación entre pensamientos, emociones y conductas desde la <strong>Terapia Cognitivo-Conductual (TCC)</strong>; la flexibilidad psicológica, los valores y la relación con la experiencia desde la <strong>Terapia de Aceptación y Compromiso (ACT)</strong>; o aspectos emocionales y relacionales desde la <strong>Terapia Focalizada en las Emociones (TFE)</strong>. El <strong>IFS</strong> puede utilizarse como un marco para explorar distintas partes o tendencias internas, sin entenderlas como diagnósticos ni como entidades literales. Si existe un trauma concreto, se valora si EMDR u otro tratamiento centrado en trauma es apropiado.
 </p>
+
+<p>
+  El objetivo no es no sentir ansiedad nunca. Es comprender su función, reducir la interferencia y poder actuar con más margen de elección. Algunas personas necesitan aprender habilidades y modificar patrones; otras necesitan abordar una pérdida, una experiencia traumática, una situación actual difícil o una combinación de factores.
+</p>
+
+<h2>Qué puedes hacer mientras buscas orientación</h2>
+
+<ul>
+  <li>Observar cuándo aparece la ansiedad y qué ocurre justo antes, sin usar el registro para vigilarte constantemente.</li>
+  <li>Mantener, en la medida posible, sueño, alimentación, movimiento y contacto social básicos.</li>
+  <li>Reducir la evitación de manera gradual y segura, sin forzarte ni exponerte a situaciones de riesgo.</li>
+  <li>Probar una pausa breve o una práctica de atención plena si te resulta reguladora; si aumenta el malestar, detenerla.</li>
+</ul>
+
+<p>
+  Si la ansiedad está condicionando tu vida, puedes solicitar una primera sesión de orientación psicológica en Ciudad Real para valorar qué necesitas y qué enfoque puede encajar contigo.
+</p>
+
+<p>
+  <a href="/blog/mindfulness-regulacion-ciudad-real">
+    Si buscas ejercicios de atención y regulación, aquí puedes leer qué puede aportar el mindfulness y cuáles son sus límites.
+  </a>
+</p>
+    
     `
   },
 
@@ -784,18 +571,18 @@ export const articles: BlogArticle[] = [
   // ════════════════════════════════════════════════════
   {
     slug: 'primera-consulta-ciudad-real',
-    title: 'Tu primera consulta de terapia',
-    metaTitle: 'Terapia psicológica Ciudad Real | Primera consulta',
-    metaDescription: 'Qué ocurre en una primera sesión de terapia, qué puedes contar y cómo se define un primer objetivo terapéutico.',
+    title: 'Primera consulta de terapia psicológica: qué esperar',
+    metaTitle: 'Primera consulta psicológica en Ciudad Real | Qué esperar',
+    metaDescription: 'Qué ocurre en una primera consulta psicológica, qué puedes contar, qué preguntas hacer y cómo se acuerdan los siguientes pasos.',
     category: 'terapia',
     categoryLabel: 'Terapia',
     date: '24 de abril de 2025',
     dateISO: '2025-04-24',
-    modifiedISO: '2026-08-01',
-    readTime: '9 min',
+    modifiedISO: '2026-09-11',
+    readTime: '7 min',
     excerpt: 'Qué puedes esperar en una primera sesión: motivo de consulta, dudas frecuentes, objetivos iniciales y siguientes pasos.',
     imageAlt: 'Camino entre un paisaje natural, imagen asociada al inicio de la terapia',
-    keywords: ['terapia psicológica Ciudad Real', 'primera consulta psicólogo Ciudad Real', 'cómo es ir al psicólogo'],
+    keywords: ['primera consulta psicológica', 'cómo es ir al psicólogo', 'terapia psicológica en Ciudad Real', 'empezar terapia'],
     sources: [
       {
         title: 'Código Deontológico del Psicólogo',
@@ -810,74 +597,98 @@ export const articles: BlogArticle[] = [
     ],
     content: `
 <p class="lead">
-  La puerta de mi consulta se abre casi siempre con la misma mezcla de emociones. Algunas personas llegan con los ojos enrojecidos de haber llorado en el coche. Otras con una sonrisa nerviosa que intenta disimular el temblor de las manos. Hay quien entra hablando sin parar para no dejar lugar al silencio, y quien apenas puede articular palabra. Todas estas formas de llegar son válidas. Todas son bienvenidas. Y todas comparten algo: alguien ha decidido que ya no quiere seguir así.
+  En una primera consulta de terapia psicológica se intenta comprender qué te trae, cómo está afectando a tu vida y qué tipo de ayuda puede tener sentido. No necesitas llegar con un diagnóstico, una explicación cerrada ni la capacidad de contarlo todo en una hora.
 </p>
 
 <p>
-  Si estás leyendo esto, probablemente estés dándole vueltas a la idea de empezar una <strong>terapia psicológica</strong>. Tal vez tengas miedo a lo desconocido, te cueste pedir ayuda o no sepas qué ocurre en una primera consulta. Aquí tienes una explicación sencilla del proceso.
+  La primera sesión también sirve para conocer el encuadre de trabajo, resolver dudas y valorar si existe un buen punto de partida para continuar. Esta información es general: la organización concreta, la modalidad y las condiciones de la consulta se acuerdan al reservar.
 </p>
 
-<h2>Desmontando los miedos más comunes antes de la primera sesión</h2>
+<h2>¿Qué ocurre en una primera sesión?</h2>
+
+<h3>1. Motivo de consulta y contexto</h3>
 
 <p>
-  "Me van a juzgar". "Voy a tener que contar mi vida entera en una hora". "Me dirán que estoy loco". "No voy a saber qué decir". "Es demasiado caro y no servirá de nada". Estas frases las he escuchado cientos de veces. Son el eco de una cultura que aún estigmatiza cuidar la mente, como si hablar de lo que nos duele fuera un lujo o una debilidad.
-</p>
-
-<p>
-  En consulta no hay juicios ni diagnósticos precipitados. La terapia que practico es conversacional, activa y colaborativa: trabajamos con información profesional, objetivos compartidos y revisiones periódicas.
-</p>
-
-<h2>¿Cómo es ir al psicólogo? Tu primera consulta paso a paso</h2>
-
-<p>
-  Todas las sesiones duran 60 minutos. No es un interrogatorio. Es una conversación. Y como toda conversación que merece la pena, empieza por lo básico: quién eres, qué te ha traído aquí y qué esperas del proceso.
-</p>
-
-<h3>Antes de entrar: qué llevar y qué dejar</h3>
-
-<p>
-  No necesitas traer nada material, salvo ganas de ser honesto contigo mismo. Sí te pido que dejes fuera de la consulta la presión de tener que "hacerlo bien". No existe una forma correcta de hacer terapia. No tienes que ser el paciente perfecto. Puedes llorar, puedes enfadarte, puedes quedarte en silencio, puedes decir "no lo sé" veinte veces. Todo eso es información valiosa. Todo eso es parte del proceso.
-</p>
-
-<h3>Durante la sesión: qué vamos a hacer juntos</h3>
-
-<p>
-  La primera consulta suele dividirse en tres partes. En la primera, me cuentas qué te ha traído aquí. No busco que me des todos los detalles de tu infancia en sesenta minutos. Solo necesito entender el panorama general: qué te molesta, desde cuándo, cómo afecta a tu vida y qué has probado hasta ahora.
+  Puedes explicar qué te preocupa, desde cuándo, en qué situaciones aparece y qué impacto tiene en el sueño, el cuerpo, las relaciones, el trabajo o los estudios. También puede ser útil comentar qué has probado, qué te ha ayudado aunque sea un poco y qué esperas de la terapia.
 </p>
 
 <p>
-  En la segunda parte, te explico cómo trabajo y respondemos a tus dudas. Muchas personas llegan con ideas distorsionadas sobre la terapia, fruto de películas o comentarios de terceros. Aclarar desde el principio qué puedes esperar y qué no, elimina una buena parte de la tensión.
+  No es necesario contar toda tu historia desde el principio. La evaluación se construye de forma gradual y se prioriza la información relevante para tu seguridad y para los objetivos que acordemos.
+</p>
+
+<h3>2. Cómo trabajaremos y qué puedes esperar</h3>
+
+<p>
+  Se explica el modo de trabajo, la frecuencia orientativa, la comunicación entre sesiones si la hubiera y cómo se revisará el proceso. También puedes preguntar por la confidencialidad, sus límites legales y de seguridad, la protección de tus datos, los honorarios o la posibilidad de adaptar el ritmo.
 </p>
 
 <p>
-  En la tercera parte, empezamos a esbozar juntos un plan. No es un contrato rígido. Es una brújula que nos orienta. Definimos objetivos realistas y alcanzables, y acordamos por dónde queremos empezar a caminar.
+  Una consulta psicológica debe ser un espacio respetuoso, pero eso no significa que se pueda prometer ausencia de incomodidad: hablar de algunos temas puede resultar difícil. Puedes pedir una pausa, decir que no quieres responder algo todavía o señalar que una propuesta no te encaja.
 </p>
 
-<h3>Después de la primera consulta: qué ocurre en los días siguientes</h3>
+<h3>3. Objetivos iniciales y siguientes pasos</h3>
 
 <p>
-  Es normal sentirse algo agotado después de la primera sesión. Hablar de lo que duele requiere energía, incluso en un contexto terapéutico. También es normal sentir alivio, confusión o una mezcla de ambas cosas. Algunas personas escriben al día siguiente con preguntas que se les han ocurrido. Otras necesitan unos días para digerir lo conversado. Todo está bien.
+  Con la información disponible se pueden formular objetivos iniciales y decidir qué conviene explorar primero. No es un contrato rígido ni una promesa de resultados. A medida que se comprende mejor el problema, los objetivos y las herramientas pueden ajustarse.
 </p>
 
-<h2>¿Qué terapia psicológica se adapta a ti?</h2>
+<h2>¿Hay que saber qué terapia necesitas?</h2>
 
 <p>
-  No todas las terapias son iguales, ni todos los psicólogos trabajamos de la misma manera. En mi caso, combino herramientas de la terapia cognitivo-conductual con enfoques humanistas y técnicas de regulación del sistema nervioso. Esto significa que trabajamos tanto en lo que piensas como en lo que sientes, y también en cómo tu cuerpo almacena el estrés. Es un enfoque integral porque los seres humanos somos integrales.
+  No. La elección del enfoque depende del motivo de consulta, la evaluación, la evidencia disponible, tus preferencias, los recursos actuales y la formación del profesional. En función del caso pueden integrarse diferentes marcos, sin convertirlos en etiquetas para la persona.
+</p>
+
+<ul>
+  <li><strong>Terapia Cognitivo-Conductual (TCC):</strong> trabaja la relación entre pensamientos, emociones y conductas, y puede incluir aprendizaje de habilidades y cambios graduales.</li>
+  <li><strong>Terapia de Aceptación y Compromiso (ACT):</strong> busca aumentar la flexibilidad psicológica y actuar de acuerdo con valores, sin hacer depender la vida de eliminar todo malestar.</li>
+  <li><strong>Terapia Focalizada en las Emociones (TFE):</strong> presta atención a cómo se experimentan, expresan y transforman las emociones dentro de una relación terapéutica segura.</li>
+  <li><strong>Terapia de Sistemas de la Familia Interna (IFS):</strong> utiliza el lenguaje de las "partes" como un marco experiencial para explorar tendencias internas, conflictos y recursos; no implica que existan personalidades separadas ni permite autodiagnosticarse.</li>
+  <li><strong>EMDR:</strong> es un abordaje estructurado que puede valorarse especialmente cuando hay recuerdos traumáticos o síntomas relacionados, después de revisar su idoneidad y preparación.</li>
+</ul>
+
+<p>
+  Estos enfoques no son intercambiables ni tienen la misma evidencia para todas las dificultades. Una buena práctica consiste en explicar por qué se propone una intervención, qué alternativas existen y cómo se comprobará si está siendo útil.
+</p>
+
+<h2>¿Cuánto dura la terapia?</h2>
+
+<p>
+  No existe una duración universal. Depende del problema, su intensidad y duración, las circunstancias actuales, los objetivos, los recursos y la respuesta al tratamiento. Algunas consultas se centran en una dificultad concreta; otras requieren un proceso más prolongado. Desconfía de las promesas de resultados garantizados o de plazos cerrados para cualquier persona.
 </p>
 
 <p>
-  La duración del proceso varía según cada persona. Algunos problemas específicos, como un episodio de ansiedad aguda o una fobia concreta, pueden mejorar significativamente en pocas semanas. Otras cuestiones, como los patrones relacionales repetitivos o la autoestima dañada desde la infancia, requieren más tiempo. Mi compromiso es ser honesta contigo sobre qué esperar, para que no inviertas tu tiempo ni tu dinero en promesas irreales.
+  El progreso se revisa con indicadores concretos y con tu experiencia: qué ha cambiado, qué sigue interfiriendo y si el plan continúa teniendo sentido. Si no notas avances o el enfoque no te encaja, es legítimo hablarlo y valorar ajustes, una derivación u otra opinión profesional.
 </p>
 
-<h2>La decisión de cuidarte empieza con un solo paso</h2>
+<h2>¿Qué puedes preparar antes de ir?</h2>
+
+<ul>
+  <li>Una frase sencilla sobre qué te ha llevado a pedir ayuda.</li>
+  <li>Desde cuándo ocurre y en qué áreas de tu vida notas más impacto.</li>
+  <li>Tratamientos, medicación o apoyos que estés utilizando, si procede.</li>
+  <li>Preguntas sobre el método de trabajo, la privacidad, la frecuencia y los objetivos.</li>
+</ul>
 
 <p>
-  He perdido la cuenta de las veces que alguien me ha dicho: "Ojalá hubiera venido antes". No porque mi trabajo sea milagroso, sino porque sufrimos innecesariamente durante años creyendo que debemos resolverlo todo solos. Pedir ayuda no es admitir derrota. Es reconocer que tu bienestar merece inversión, tiempo y atención.
+  No tienes que presentarte de una forma concreta ni tener claro qué decir. La colaboración se construye entre ambas partes y puedes decidir, con la información suficiente, si quieres continuar.
+</p>
+
+<h2>Dar el primer paso sin promesas irreales</h2>
+
+<p>
+  Pedir una primera consulta no significa que estés obligado a iniciar un proceso ni que hayas fallado por necesitar apoyo. Significa abrir un espacio para entender qué ocurre y qué opciones existen.
 </p>
 
 <p>
-  Si llevas tiempo pensando en buscar una <strong>terapia psicológica</strong>, puedes empezar por una primera sesión de evaluación. No hace falta tenerlo todo claro: basta con explicar qué te preocupa, desde cuándo y cómo afecta a tu vida.
+  Si estás buscando terapia psicológica en Ciudad Real, puedes solicitar una primera sesión y explicar qué te preocupa. A partir de ahí se valorará contigo el siguiente paso más adecuado.
 </p>
+
+<p>
+  <a href="/blog/ansiedad-ciudad-real">
+    Si tu motivo principal es la preocupación, la tensión o el insomnio, puedes consultar también esta guía sobre ansiedad.
+  </a>
+</p>
+    
     `
   },
 
@@ -886,18 +697,18 @@ export const articles: BlogArticle[] = [
   // ════════════════════════════════════════════════════
   {
     slug: 'autoestima-ciudad-real',
-    title: 'Autoestima: reconstruir tu relación contigo mismo',
-    metaTitle: 'Autoestima y terapia individual | Psicóloga en Ciudad Real',
-    metaDescription: 'Cómo se forma la autoestima, qué señales indican que está dañada y cómo puede trabajarse en terapia individual.',
+    title: 'Autoestima: cómo trabajar la relación contigo',
+    metaTitle: 'Autoestima en Ciudad Real | Cómo trabajarla en terapia',
+    metaDescription: 'Qué es la autoestima, qué señales pueden indicar una relación difícil contigo y cómo puede trabajarse en terapia.',
     category: 'autoestima',
     categoryLabel: 'Autoestima',
     date: '24 de abril de 2025',
     dateISO: '2025-04-24',
-    modifiedISO: '2026-08-01',
-    readTime: '11 min',
+    modifiedISO: '2026-09-11',
+    readTime: '6 min',
     excerpt: 'Qué es la autoestima, cómo se manifiesta cuando está dañada y qué se trabaja en terapia para construir una relación más justa contigo.',
     imageAlt: 'Flores silvestres con luz suave, imagen asociada al cuidado de la autoestima',
-    keywords: ['psicóloga Ciudad Real autoestima', 'bienestar emocional Ciudad Real', 'terapia autoestima Ciudad Real'],
+    keywords: ['autoestima y autocrítica', 'terapia para la autoestima', 'trabajar la autoestima en Ciudad Real', 'perfeccionismo y autoestima'],
     sources: [
       {
         title: 'Definición de autoestima',
@@ -907,68 +718,90 @@ export const articles: BlogArticle[] = [
     ],
     content: `
 <p class="lead">
-  Hace unos meses, una persona de veintiocho años se sentó frente a mí en mi consulta y dijo algo que resume lo que escucho con demasiada frecuencia: "Sé que debería quererme más, pero no sé cómo". Llevaba años repitiéndose frases que había leído en libros de autoayuda y publicaciones motivacionales. Se esforzaba por pensar positivo. Se obligaba a mirarse al espejo y decirse que era válida. Pero por las mañanas, cuando sonaba el despertador, seguía sintiendo el mismo vacío. El mismo peso. La misma sensación de no ser suficiente.
+  La autoestima no es sentirse seguro todo el tiempo ni aprobar cada aspecto de ti. Tiene que ver con la valoración y el trato que te das, especialmente cuando cometes un error, recibes una crítica o atraviesas una etapa difícil. Puede cambiar a lo largo de la vida y trabajarse sin recurrir a afirmaciones que no resultan creíbles.
 </p>
 
 <p>
-  Si esto te resulta familiar, conviene saber algo importante: la autoestima no se construye con frases bonitas. No se recupera solo con fuerza de voluntad ni con positivismo tóxico. En terapia trabajamos las creencias, experiencias y patrones que sostienen una relación dañina contigo mismo.
+  Si la autocrítica, la comparación o el miedo a equivocarte están limitando tus relaciones, tus estudios, tu trabajo o tus decisiones, una valoración profesional puede ayudar a comprender qué mantiene ese patrón y qué objetivos serían útiles.
 </p>
 
-<h2>Qué es la autoestima real, más allá del positivismo tóxico</h2>
+<h2>¿Qué es la autoestima?</h2>
 
 <p>
-  Durante años hemos asociado la autoestima con la confianza extrovertida, con la seguridad deslumbrante de quienes parecen no dudar nunca. Pero la autoestima real no es eso. No es gritar tus logros en redes sociales. No es forzarte a sonreír cuando por dentro todo se derrumba. No es ignorar tus defectos para enfocarte solo en lo positivo.
-</p>
-
-<p>
-  La autoestima real es la capacidad de reconocerte como una persona completa, con luces y sombras, con aciertos y errores, con fortalezas y vulnerabilidades. Es poder mirarte y decir: "No soy perfecta, pero merezco respeto". Es poder fallar sin que eso signifique que eres un fracaso. Es poder decir que no sin sentirte culpable el resto del día.
-</p>
-
-<h2>Cómo afecta la autoestima a tu vida cotidiana</h2>
-
-<p>
-  La baja autoestima no es un problema abstracto. Tiene consecuencias muy concretas en tu día a día, aunque a veces cueste conectar los puntos. Te explico cómo se manifiesta en las tres áreas donde más duele.
-</p>
-
-<h3>En tus relaciones personales</h3>
-
-<p>
-  Cuando no te sientes valioso, toleras trato que no mereces. Aceptas desplantes. Justificas comportamientos hirientes. Te quedas en relaciones que te hacen pequeño porque en el fondo crees que no encontrarás nada mejor. O, al contrario, te aíslas por miedo a que descubran quién eres realmente.
-</p>
-
-<h3>En tu trabajo o estudios</h3>
-
-<p>
-  La autoestima dañada se disfraza de perfeccionismo. Pasas horas revisando un correo simple. No pides ese ascenso porque "aún no estoy preparada". Aceptas proyectos que no te corresponden porque no sabes decir que no. Te comparas constantemente con compañeros y siempre sales perdiendo.
-</p>
-
-<h3>En tu cuerpo y tu bienestar físico</h3>
-
-<p>
-  Lo que pasa en tu mente no se queda en tu mente. La baja autoestima se manifiesta en dolores de cabeza crónicos, en trastornos del sueño, en alimentación desordenada, en agotamiento constante. Cuando no te sientes merecedor de cuidado, dejas de cuidarte.
-</p>
-
-<h2>Terapia para la autoestima: cómo reconstruyes lo que te hicieron creer</h2>
-
-<p>
-  La mayoría de las creencias negativas sobre uno mismo no las eliges tú. Las aprendiste. Las absorbiste de comentarios de padres, de maestros, de compañeros de clase, de ex parejas, de jefes, de publicidad. Mensajes repetidos durante años que se instalan en lo más profundo y empiezan a funcionar como verdades absolutas.
+  La autoestima incluye la forma en que interpretas tus cualidades, límites y experiencias, así como el valor que te concedes como persona. No equivale a arrogancia, optimismo constante ni confianza en todas las situaciones. Puedes sentir inseguridad y, al mismo tiempo, tratarte con respeto y actuar de acuerdo con tus necesidades.
 </p>
 
 <p>
-  En terapia, el primer paso es identificar esas creencias. Muchas veces están tan integradas en tu forma de pensar que ni siquiera las reconoces como opiniones. Las confundes con hechos. Mi trabajo consiste en ayudarte a separar lo que es real de lo que te han contado sobre ti mismo.
+  No hay una única causa de una autoestima baja. Pueden influir críticas repetidas, rechazo, violencia, comparación, dificultades de aprendizaje, cambios vitales, problemas de salud, relaciones actuales o una forma muy exigente de evaluar los propios errores. Una explicación clínica debe tener en cuenta la historia concreta, no reducirlo todo a la infancia.
+</p>
+
+<h2>Señales de una relación difícil contigo</h2>
+
+<ul>
+  <li>Autocrítica intensa ante errores pequeños o dificultad para reconocer logros sin restarles importancia.</li>
+  <li>Comparación constante, vergüenza o sensación de no estar a la altura.</li>
+  <li>Perfeccionismo, postergación o evitación de oportunidades por miedo a fallar.</li>
+  <li>Dificultad para poner límites, pedir lo que necesitas o aceptar un cumplido.</li>
+  <li>Dependencia de la aprobación externa o temor persistente a ser rechazado.</li>
+  <li>Aislamiento, indecisión o conductas que te alejan de actividades valiosas.</li>
+</ul>
+
+<p>
+  Estas señales también pueden aparecer en ansiedad, depresión, trauma, problemas relacionales u otras situaciones. No permiten concluir por sí solas que tengas un problema de autoestima ni sustituyen una evaluación.
+</p>
+
+<h2>Autoestima, perfeccionismo y límites</h2>
+
+<p>
+  A veces el perfeccionismo funciona como una estrategia para evitar la crítica o sentir control; otras veces responde a exigencias reales del entorno. Del mismo modo, decir que sí a todo puede proteger temporalmente de un conflicto, aunque termine generando agotamiento o resentimiento. Explorar la función de estas conductas ayuda más que etiquetarlas como un defecto.
 </p>
 
 <p>
-  El segundo paso es cuestionar esas creencias con evidencia. No con frases motivacionales vacías, sino con datos reales de tu propia vida. Cuando analizamos juntos tu historial, casi siempre descubrimos que las pruebas que sostienen esas creencias negativas son selectivas, distorsionadas o directamente inexistentes. Y que, en cambio, hay montones de evidencia de tu valía que has descartado sistemáticamente.
+  Trabajar los límites no consiste en dejar de tener en cuenta a los demás. Consiste en poder expresar preferencias, necesidades y un no sin asumir automáticamente que eso te convierte en una mala persona. La respuesta del entorno no siempre será positiva, y la terapia no puede garantizar que los demás cambien.
+</p>
+
+<h2>¿Cómo puede trabajarse la autoestima en terapia?</h2>
+
+<h3>Identificar la autocrítica y sus efectos</h3>
+
+<p>
+  Se observa qué te dices, en qué situaciones aparece, qué emoción genera y qué haces después. Diferenciar una evaluación concreta —"esta tarea no salió como quería"— de una conclusión global —"soy un fracaso"— permite revisar el patrón sin negar los errores reales.
+</p>
+
+<h3>Revisar creencias con información equilibrada</h3>
+
+<p>
+  Desde la TCC se pueden examinar las pruebas a favor y en contra de una interpretación, detectar sesgos de atención y ensayar conductas nuevas. El objetivo no es fabricar una imagen positiva, sino construir una valoración más precisa, flexible y completa.
+</p>
+
+<h3>Practicar un trato menos punitivo</h3>
+
+<p>
+  La autocompasión no significa conformarse ni evitar responsabilidades. Consiste en responder a la dificultad con comprensión, humanidad y disposición a reparar. Para algunas personas, este trabajo se integra con ACT, TFE u otros enfoques que ayudan a relacionarse de otra manera con emociones exigentes.
+</p>
+
+<h3>Tomar decisiones y actuar con más autonomía</h3>
+
+<p>
+  La autoestima no se fortalece solo pensando distinto. También se construye mediante experiencias repetidas de pedir, elegir, poner límites, tolerar la desaprobación y comprobar qué ocurre cuando actúas en línea con tus valores. Estos pasos se ajustan al ritmo y a la seguridad de cada persona.
+</p>
+
+<h2>Cuándo pedir ayuda</h2>
+
+<p>
+  Puede ser buen momento para consultar si la autocrítica, la vergüenza o el miedo al rechazo llevan tiempo condicionando tus decisiones, si afectan a tus relaciones o si se acompañan de tristeza intensa, ansiedad, aislamiento o conductas de riesgo. No necesitas esperar a sentirte "preparado" ni demostrar que el problema es suficientemente grave.
 </p>
 
 <p>
-  El tercer paso es construir una narrativa más justa y completa sobre quién eres. No una narrativa inflada ni artificial. Una narrativa realista, basada en hechos, que te permita reconocer tus fortalezas sin arrogancia y tus debilidades sin autodesprecio. Eso es lo que hace una <strong>terapia para la autoestima</strong> de verdad: no convertirte en alguien que no eres, sino ayudarte a dejar de ser quien te obligaron a ser.
+  Si buscas trabajar tu relación contigo en Ciudad Real, puedes solicitar una primera sesión para valorar qué está ocurriendo y qué objetivos tendrían sentido. El proceso debe ser colaborativo y revisable, no una promesa de convertirte en otra persona.
 </p>
 
 <p>
-  Si sientes que la autocrítica está condicionando tu vida, puedes solicitar una primera sesión. Revisaremos qué ocurre, desde cuándo y qué objetivos tendría sentido trabajar.
+  <a href="/blog/primera-consulta-ciudad-real">
+    Si tienes dudas sobre cómo empezar, puedes leer qué esperar de una primera consulta de terapia psicológica.
+  </a>
 </p>
+    
     `
   },
 ];

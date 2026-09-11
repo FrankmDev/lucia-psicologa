@@ -100,6 +100,20 @@ for (const file of htmlFiles) {
   for (const property of ['og:title', 'og:description', 'og:url', 'og:image']) {
     if (!html.includes(`property="${property}"`)) issues.push(`${route}: falta ${property}`);
   }
+  if (!html.includes('name="twitter:card"')) {
+    issues.push(`${route}: falta twitter:card`);
+  }
+  if (!/<html\b[^>]*\slang="/.test(html)) {
+    issues.push(`${route}: el elemento html carece de atributo lang`);
+  }
+  if (!html.includes('name="viewport"')) {
+    issues.push(`${route}: falta el meta viewport`);
+  }
+
+  for (const match of html.matchAll(/(?:href|src|action|poster)="(http:\/\/[^"]+)"/g)) {
+    if (match[1].startsWith('http://www.w3.org/')) continue;
+    issues.push(`${route}: recurso o enlace inseguro (http://): ${match[1]}`);
+  }
 
   if (!html.includes(`rel="icon" type="image/png" href="${expectedFavicon}" sizes="512x512"`)) {
     issues.push(`${route}: falta el favicon de marca PNG de 512x512`);

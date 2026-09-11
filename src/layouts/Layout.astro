@@ -45,6 +45,8 @@ const {
 const siteURL = Astro.site || SITE.url;
 const canonicalPath = normalizePath(canonical || Astro.url.pathname);
 const canonicalURL = new URL(canonicalPath, `${siteURL}/`).href;
+const htmlLanguage = SITE.locale.split('-')[0];
+const openGraphLocale = SITE.locale.replace('-', '_');
 const generatedDefaultImage = await getImage({
   src: defaultSocialImage,
   width: 1200,
@@ -88,7 +90,7 @@ const bingVerification = import.meta.env.PUBLIC_BING_SITE_VERIFICATION;
 ---
 
 <!DOCTYPE html>
-<html lang="es">
+<html lang={htmlLanguage}>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -97,7 +99,8 @@ const bingVerification = import.meta.env.PUBLIC_BING_SITE_VERIFICATION;
   <meta name="robots" content={robotsContent} />
   <meta name="googlebot" content={robotsContent} />
   <link rel="canonical" href={canonicalURL} />
-  <link rel="alternate" hreflang="es-ES" href={canonicalURL} />
+  <link rel="alternate" hreflang={SITE.locale} href={canonicalURL} />
+  <link rel="alternate" hreflang="x-default" href={canonicalURL} />
   <link rel="sitemap" type="application/xml" href={`${SITE.url}/sitemap.xml`} />
   <link rel="alternate" type="application/rss+xml" title="Blog de Lucía Millán Psicología" href={`${SITE.url}/rss.xml`} />
   {preconnectUnsplash && <link rel="preconnect" href="https://images.unsplash.com" crossorigin="anonymous" />}
@@ -110,7 +113,7 @@ const bingVerification = import.meta.env.PUBLIC_BING_SITE_VERIFICATION;
   <meta property="og:type" content={type} />
   <meta property="og:url" content={canonicalURL} />
   <meta property="og:site_name" content={SITE.businessName} />
-  <meta property="og:locale" content="es_ES" />
+  <meta property="og:locale" content={openGraphLocale} />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
@@ -125,8 +128,6 @@ const bingVerification = import.meta.env.PUBLIC_BING_SITE_VERIFICATION;
   <meta name="twitter:image:alt" content={imageAlt} />
   <meta property="og:image" content={imageURL} />
   <meta name="twitter:image" content={imageURL} />
-  <meta name="geo.region" content="ES-CM" />
-  <meta name="geo.placename" content="Ciudad Real" />
   <meta name="theme-color" content="#faf8f3" />
   <Font cssVariable="--font-cormorant-garamond" />
   <Font cssVariable="--font-dm-sans" />
