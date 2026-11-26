@@ -32,6 +32,15 @@ const pageDescriptions = new Map();
 const internalLinkTargets = new Set();
 const expectedFavicon = '/favicon.png';
 const expectedAppleTouchIcon = '/apple-touch-icon.png';
+const expectedPersonImage = 'https://luciamillanpsicologia.es/images/lucia-millan.avif';
+const expectedBlogSlugs = [
+  'emdr-ciudad-real',
+  'duelo-perdida-ciudad-real',
+  'mindfulness-regulacion-ciudad-real',
+  'ansiedad-ciudad-real',
+  'primera-consulta-ciudad-real',
+  'autoestima-ciudad-real',
+];
 
 function decodeHtml(value) {
   return value
@@ -109,6 +118,12 @@ for (const file of htmlFiles) {
   if (!html.includes('name="viewport"')) {
     issues.push(`${route}: falta el meta viewport`);
   }
+  if (!html.includes('<a class="skip-link" href="#main-content">Saltar al contenido</a>')) {
+    issues.push(`${route}: falta el enlace para saltar al contenido`);
+  }
+  if (!html.includes('id="main-content"') || !html.includes('tabindex="-1"')) {
+    issues.push(`${route}: el contenido principal no tiene un destino enfocable para el skip link`);
+  }
 
   for (const match of html.matchAll(/(?:href|src|action|poster)="(http:\/\/[^"]+)"/g)) {
     if (match[1].startsWith('http://www.w3.org/')) continue;
@@ -134,6 +149,9 @@ for (const file of htmlFiles) {
         for (const node of data['@graph']) {
           const types = Array.isArray(node['@type']) ? node['@type'] : [node['@type']];
           types.filter(Boolean).forEach((type) => schemaTypes.add(type));
+          if (types.includes('Person') && node.image !== expectedPersonImage) {
+            issues.push(`${route}: Person debe utilizar la imagen de autora estable`);
+          }
         }
       }
     } catch {
@@ -152,6 +170,14 @@ for (const file of htmlFiles) {
   }
   if (route === '/blog' && !schemaTypes.has('ItemList')) {
     issues.push(`${route}: falta schema ItemList`);
+  }
+  if (route === '/') {
+    if (/<form\b/i.test(html)) {
+      issues.push('La portada no debe presentar un formulario sin endpoint revisado');
+    }
+    if (!html.includes('href="https://wa.me/34722535914') || !html.includes('href="mailto:luciamillanpsico@gmail.com"')) {
+      issues.push('La portada debe ofrecer enlaces directos de WhatsApp y email');
+    }
   }
   if ((route === '/blog' || route.startsWith('/blog/') || ['/aviso-legal', '/privacidad', '/cookies'].includes(route)) && !schemaTypes.has('BreadcrumbList')) {
     issues.push(`${route}: falta schema BreadcrumbList`);
@@ -226,6 +252,9 @@ for (const [canonical, page] of canonicalRoutes) {
 }
 
 const sitemapPath = path.join(distDirectory, 'sitemap.xml');
+if (!fs.existsSync(path.join(distDirectory, 'images', 'lucia-millan.avif'))) {
+  issues.push('No se ha copiado la imagen estable de autora para JSON-LD');
+}
 if (!fs.existsSync(sitemapPath)) {
   issues.push('No se ha generado sitemap.xml');
 } else {
@@ -237,6 +266,16 @@ if (!fs.existsSync(sitemapPath)) {
       .filter(([, page]) => page.isIndexable)
       .map(([canonical]) => canonical),
   );
+  for (const slug of expectedBlogSlugs) {
+    const url = `https://luciamillanpsicologia.es/blog/${slug}`;
+    if (!sitemapUrls.has(url)) issues.push(`sitemap.xml: falta conservar el artículo ${url}`);
+  }
+  if ([...sitemapUrls].some((url) => new URL(url).pathname.startsWith('/servicios/'))) {
+    issues.push('sitemap.xml: no debe incluir rutas de servicio pendientes de aprobación');
+  }
+  if (fs.existsSync(path.join(distDirectory, 'servicios'))) {
+    issues.push('El build no debe generar páginas de servicio pendientes de aprobación');
+  }
 
   for (const url of expectedUrls) {
     if (!sitemapUrls.has(url)) issues.push(`sitemap.xml: falta URL indexable ${url}`);

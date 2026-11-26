@@ -1,0 +1,516 @@
+---
+import { Image } from 'astro:assets';
+import Footer from '../components/Footer.astro';
+import Navigation from '../components/Navigation.astro';
+import { ACTIONS } from '../data/conversion';
+import { SITE } from '../data/site';
+import Layout from '../layouts/Layout.astro';
+import { SCHEMA_IDS } from '../lib/seo';
+import portraitImage from '../assets/about.avif';
+
+const contactQuestions = [
+  {
+    question: '¿Qué ocurre después de solicitar una cita?',
+    answer:
+      'Si reservas en Doctoralia, recibirás la confirmación y los avisos de esa plataforma. Si escribes o llamas directamente, podrás consultar disponibilidad y resolver dudas organizativas.',
+  },
+  {
+    question: '¿Cuánto cuesta la consulta?',
+    answer:
+      'Consulta en Doctoralia el importe vigente para el tipo de sesión y modalidad que te interesan. Si algo no está claro, pregunta antes de reservar para confirmar la tarifa aplicable.',
+  },
+  {
+    question: '¿Puedo cambiar o cancelar una cita?',
+    answer:
+      'Si reservas en Doctoralia, revisa las condiciones que aparecen antes de confirmar. Para una cita acordada directamente, consulta las condiciones al contactar.',
+  },
+  {
+    question: '¿Cómo funciona la terapia online?',
+    answer:
+      'La sesión se realiza por videollamada. Si reservas desde Doctoralia, allí encontrarás las instrucciones para acceder; también puedes preguntar cualquier duda práctica antes de la cita.',
+  },
+  {
+    question: '¿Cómo se protege mi privacidad?',
+    answer:
+      'No hace falta compartir detalles de salud para consultar disponibilidad. WhatsApp, email y Doctoralia son servicios externos con sus propias políticas; puedes leer cómo se trata la información de esta web en la política de privacidad.',
+  },
+];
+---
+
+<Layout
+  title="Pedir cita con una psicóloga en Ciudad Real y online | Lucía Millán"
+  description="Consulta disponibilidad o reserva una cita con Lucía Millán, psicóloga general sanitaria colegiada en Ciudad Real. Terapia individual para adultos, presencial y online."
+  pageType="ContactPage"
+  pageSchema={{
+    about: { '@id': SCHEMA_IDS.person },
+  }}
+>
+  <Navigation />
+
+  <main id="main-content" class="contact-page" tabindex="-1">
+    <section class="contact-intro" aria-labelledby="contact-title">
+      <div class="contact-intro__inner">
+        <Image
+          src={portraitImage}
+          alt="Lucía Millán Jiménez, psicóloga general sanitaria"
+          widths={[96, 160]}
+          sizes="80px"
+          format="avif"
+          width={160}
+          height={160}
+          loading="eager"
+          decoding="async"
+          class="contact-portrait"
+        />
+        <p class="contact-eyebrow">Lucía Millán Jiménez · Psicología general sanitaria</p>
+        <h1 id="contact-title">Consulta disponibilidad o reserva una cita.</h1>
+        <p class="contact-lead">
+          Terapia individual para adultos, presencial en Ciudad Real y online. Puedes reservar directamente o preguntar primero lo que necesites saber.
+        </p>
+
+        <div class="contact-primary-actions" aria-label="Opciones para pedir cita">
+          <a class="contact-primary-action" href={ACTIONS.booking.href} target="_blank" rel="noopener noreferrer">
+            {ACTIONS.booking.label}
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a class="contact-secondary-action" href={ACTIONS.whatsapp.href} target="_blank" rel="noopener noreferrer">
+            {ACTIONS.whatsapp.label}
+          </a>
+        </div>
+
+        <p class="contact-credential">
+          Psicóloga general sanitaria · Colegiada {SITE.license}
+          <a href={ACTIONS.professionalRegister.href} target="_blank" rel="noopener noreferrer">
+            Consultar directorio del COPCLM
+          </a>
+        </p>
+      </div>
+    </section>
+
+    <div class="contact-content">
+      <section class="contact-practical" aria-labelledby="practical-title">
+        <div class="contact-practical__intro">
+          <h2 id="practical-title">Información práctica</h2>
+          <p>Para que puedas comprobar si el formato y la consulta encajan con lo que buscas.</p>
+        </div>
+
+        <dl class="contact-facts">
+          <div>
+            <dt>Atención</dt>
+            <dd>Terapia individual para personas adultas</dd>
+          </div>
+          <div>
+            <dt>Modalidad</dt>
+            <dd>Presencial en Ciudad Real o por videollamada</dd>
+          </div>
+          <div>
+            <dt>Duración</dt>
+            <dd>60 minutos por sesión individual</dd>
+          </div>
+          <div>
+            <dt>Dirección</dt>
+            <dd>
+              <a href={ACTIONS.directions.href} target="_blank" rel="noopener noreferrer">
+                {SITE.address.display} · Ver en Google Maps
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="contact-channels" aria-labelledby="channels-title">
+        <div>
+          <h2 id="channels-title">¿Prefieres preguntar antes?</h2>
+          <p>No necesitas explicar en detalle el motivo de consulta para hacer una pregunta práctica.</p>
+        </div>
+        <div class="contact-channel-links">
+          <a href={ACTIONS.phone.href}>{ACTIONS.phone.label}</a>
+          <a href={ACTIONS.email.href}>{ACTIONS.email.label}</a>
+          <a href={ACTIONS.reviews.href} target="_blank" rel="noopener noreferrer">{ACTIONS.reviews.label}</a>
+        </div>
+      </section>
+
+      <section class="contact-pricing" id="tarifas" aria-labelledby="pricing-title">
+        <h2 id="pricing-title">Tarifas</h2>
+        <p>
+          Consulta en Doctoralia el precio vigente del tipo de sesión y modalidad que te interesan. Si tienes dudas, puedes confirmarlo antes de reservar.
+        </p>
+        <a href={ACTIONS.booking.href} target="_blank" rel="noopener noreferrer">Ver servicios y precios en Doctoralia</a>
+      </section>
+
+      <section class="contact-faq" aria-labelledby="contact-faq-title">
+        <h2 id="contact-faq-title">Dudas antes de reservar</h2>
+        <div class="contact-faq__list">
+          {contactQuestions.map((item) => (
+            <details>
+              <summary>{item.question}</summary>
+              <p>{item.answer}</p>
+            </details>
+          ))}
+        </div>
+        <p class="first-session-link">
+          <a href={ACTIONS.firstSession.href}>{ACTIONS.firstSession.label}</a>
+        </p>
+      </section>
+
+      <p class="contact-privacy-note">
+        Evita enviar información clínica por email o WhatsApp. Para emergencias o riesgo inmediato, llama al 112 o acude a urgencias.
+        Consulta la <a href="/privacidad">política de privacidad</a>.
+      </p>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .contact-page {
+    min-height: 100dvh;
+    padding: clamp(7rem, 11vw, 9rem) var(--content-padding-x) 5rem;
+    background:
+      radial-gradient(ellipse at 14% 0%, rgba(223, 228, 216, 0.32), transparent 36%),
+      linear-gradient(180deg, var(--color-surface-white), var(--color-surface));
+  }
+
+  .contact-intro {
+    max-width: 54rem;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .contact-portrait {
+    width: 5rem;
+    height: 5rem;
+    margin: 0 auto 1rem;
+    border: 1px solid var(--color-line-accent);
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 35%;
+  }
+
+  .contact-eyebrow {
+    margin: 0;
+    color: var(--color-accent-deep);
+    font-size: var(--type-meta);
+    font-weight: 500;
+    letter-spacing: 0.12em;
+  }
+
+  .contact-intro h1 {
+    max-width: 48rem;
+    margin: 0.8rem auto 1rem;
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-size: var(--type-section-title);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  .contact-lead {
+    max-width: 43rem;
+    margin: 0 auto;
+    color: var(--color-text-secondary);
+    font-size: var(--type-lead);
+    line-height: 1.7;
+    text-wrap: pretty;
+  }
+
+  .contact-primary-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 1.6rem 0 0;
+  }
+
+  .contact-primary-action,
+  .contact-secondary-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3rem;
+    padding: 0.8rem 1.2rem;
+    border: 1px solid var(--color-accent-deep);
+    border-radius: 999px;
+    font-size: var(--type-caption);
+    font-weight: 500;
+    line-height: 1.35;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+  }
+
+  .contact-primary-action {
+    background: var(--color-accent-deep);
+    color: var(--color-surface-white);
+  }
+
+  .contact-secondary-action {
+    background: transparent;
+    color: var(--color-accent-deep);
+  }
+
+  .contact-primary-action:hover,
+  .contact-secondary-action:hover {
+    transform: translateY(-1px);
+  }
+
+  .contact-primary-action:hover {
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+  }
+
+  .contact-secondary-action:hover {
+    background: rgba(111, 125, 103, 0.08);
+  }
+
+  .contact-credential {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.8rem;
+    margin: 1rem 0 0;
+    color: var(--color-text-secondary);
+    font-size: var(--type-caption);
+  }
+
+  .contact-credential a,
+  .contact-content a {
+    color: var(--color-accent-deep);
+    text-decoration: underline;
+    text-decoration-color: rgba(86, 100, 90, 0.34);
+    text-underline-offset: 0.22em;
+  }
+
+  .contact-content {
+    width: min(100%, 58rem);
+    margin: clamp(3.5rem, 7vw, 5.5rem) auto 0;
+  }
+
+  .contact-practical {
+    display: grid;
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    padding: 1.5rem 0;
+    border-block: 1px solid var(--color-line);
+  }
+
+  .contact-content h2 {
+    margin: 0;
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-size: var(--type-panel-title);
+    font-weight: 400;
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+
+  .contact-practical__intro p,
+  .contact-channels p,
+  .contact-pricing p {
+    margin: 0.6rem 0 0;
+    color: var(--color-text-secondary);
+    font-size: var(--type-body-sm);
+    line-height: 1.65;
+    text-wrap: pretty;
+  }
+
+  .contact-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 2rem;
+    margin: 0;
+  }
+
+  .contact-facts div {
+    min-width: 0;
+  }
+
+  .contact-facts dt {
+    margin-bottom: 0.25rem;
+    color: var(--color-accent-deep);
+    font-size: var(--type-meta);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+  }
+
+  .contact-facts dd {
+    margin: 0;
+    color: var(--color-text-primary);
+    font-size: var(--type-body-sm);
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+
+  .contact-channels {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.6rem 0;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .contact-channel-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+  }
+
+  .contact-channel-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-size: var(--type-body-sm);
+  }
+
+  .contact-pricing {
+    display: grid;
+    grid-template-columns: minmax(0, 0.6fr) minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    padding: 1.7rem 0;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .contact-pricing p {
+    margin: 0;
+  }
+
+  .contact-pricing > a {
+    font-size: var(--type-body-sm);
+    white-space: nowrap;
+  }
+
+  .contact-faq {
+    padding-top: 2rem;
+  }
+
+  .contact-faq__list {
+    margin-top: 1rem;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .contact-faq details {
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .contact-faq summary {
+    min-height: 3.25rem;
+    padding: 1rem 2rem 1rem 0;
+    color: var(--color-ink);
+    font-size: var(--type-body);
+    font-weight: 500;
+    line-height: 1.45;
+    cursor: pointer;
+  }
+
+  .contact-faq details[open] summary {
+    color: var(--color-accent-deep);
+  }
+
+  .contact-faq details p {
+    max-width: 68ch;
+    margin: 0;
+    padding: 0 0 1rem;
+    color: var(--color-text-secondary);
+    font-size: var(--type-body-sm);
+    line-height: 1.7;
+    text-wrap: pretty;
+  }
+
+  .first-session-link {
+    margin: 1rem 0 0;
+    font-size: var(--type-body-sm);
+  }
+
+  .contact-privacy-note {
+    max-width: 68ch;
+    margin: 2rem 0 0;
+    color: var(--color-text-muted);
+    font-size: var(--type-caption);
+    line-height: 1.65;
+  }
+
+  .contact-page :focus-visible {
+    outline: 2px solid var(--color-accent-deep);
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 720px) {
+    .contact-page {
+      padding-top: 6.4rem;
+      padding-bottom: 3.5rem;
+    }
+
+    .contact-intro h1 {
+      font-size: var(--type-section-title-sm);
+    }
+
+    .contact-lead {
+      font-size: var(--type-body);
+    }
+
+    .contact-primary-actions {
+      flex-direction: column;
+    }
+
+    .contact-primary-action,
+    .contact-secondary-action {
+      width: 100%;
+    }
+
+    .contact-credential {
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .contact-practical {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    .contact-channels {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .contact-channel-links {
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .contact-pricing {
+      grid-template-columns: 1fr;
+      gap: 0.55rem;
+    }
+
+    .contact-pricing > a {
+      white-space: normal;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .contact-facts {
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .contact-primary-action,
+    .contact-secondary-action {
+      transition: none;
+    }
+
+    .contact-primary-action:hover,
+    .contact-secondary-action:hover {
+      transform: none;
+    }
+  }
+</style>

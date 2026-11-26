@@ -2,7 +2,7 @@ export const FAQS = [
   {
     category: 'Duración',
     question: '¿Cuánto dura una sesión?',
-    answer: 'Todas las sesiones individuales duran 60 minutos.',
+    answer: 'Las sesiones individuales duran 60 minutos.',
   },
   {
     category: 'Modalidad',
@@ -12,27 +12,37 @@ export const FAQS = [
   {
     category: 'Primera sesión',
     question: '¿Qué ocurre en la primera sesión?',
-    answer: 'Revisamos el motivo de consulta, desde cuándo ocurre, cómo afecta a tu vida y qué esperas de la terapia. También resolvemos dudas, valoramos qué enfoque puede encajar mejor y definimos un primer objetivo.',
+    answer: 'Hablamos de lo que te trae a consulta, de tus dudas y de lo que te gustaría obtener del proceso. No tienes que contarlo todo ni llegar con una explicación cerrada; acordamos un primer paso contigo.',
+  },
+  {
+    category: 'Primera sesión',
+    question: '¿Y si nunca he ido a terapia?',
+    answer: 'No necesitas experiencia previa. Puedes empezar por decir qué te ha hecho plantearte consultar, aunque todavía no sepas cómo explicarlo.',
+  },
+  {
+    category: 'Primera sesión',
+    question: '¿Tengo que saber exactamente qué me pasa?',
+    answer: 'No. Podemos empezar por aquello que te preocupa o que notas en tu día a día y explorarlo con calma en consulta.',
   },
   {
     category: 'Enfoque',
     question: '¿Siempre se trabaja con la misma terapia?',
-    answer: 'No. Integro terapia cognitivo conductual (TCC), terapia de aceptación y compromiso (ACT), terapia focalizada en emociones (TFE), sistema de familia interna (IFS) y EMDR según tu problemática, tus recursos y el momento del proceso. La idea es adaptar la intervención a ti, no encajarte en una técnica cerrada.',
+    answer: 'El enfoque es integrador. Las herramientas y los objetivos se valoran según lo que te ocurre, tus necesidades y el momento del proceso.',
   },
   {
     category: 'EMDR',
-    question: '¿El EMDR sirve para cualquier caso?',
-    answer: 'No siempre. Primero evaluamos tu historia, tu estabilidad actual y tus recursos de regulación. Si EMDR no es lo más adecuado en ese momento, trabajamos con otro enfoque o preparamos el proceso antes de iniciar el reprocesamiento.',
+    question: '¿El EMDR es adecuado para cualquier persona?',
+    answer: 'No necesariamente. La idoneidad y el momento de utilizarlo se valoran de forma individual. Lucía cuenta con formación básica en EMDR Nivel I.',
   },
   {
     category: 'Frecuencia',
     question: '¿Con qué frecuencia se acude?',
-    answer: 'Lo habitual es empezar con una sesión semanal. Después podemos ajustar la frecuencia según la evolución y tus circunstancias.',
+    answer: 'La frecuencia se acuerda según tus circunstancias y los objetivos del proceso, y puede revisarse con el tiempo.',
   },
   {
     category: 'Contacto',
     question: '¿Cómo puedo pedir cita?',
-    answer: 'Puedes escribir desde el formulario de contacto, por email o por teléfono. Te respondo para orientarte, resolver dudas iniciales y valorar un primer hueco.',
+    answer: 'Puedes consultar el calendario y reservar en Doctoralia, o contactar por WhatsApp, teléfono o email si prefieres preguntar antes.',
   },
   {
     category: 'Urgencias',

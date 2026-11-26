@@ -1,12 +1,13 @@
 ---
+import { getCollection } from 'astro:content';
 import GrainOverlay from './ui/GrainOverlay.astro';
 import FloatOrb from './ui/FloatOrb.astro';
 import Container from './ui/Container.astro';
 import AmbientLight from './ui/AmbientLight.astro';
 import PageNumber from './ui/PageNumber.astro';
-import { getArticleImage, getArticleImageSrcSet, getLatestArticles } from '../data/blog';
+import { formatArticleDate, getArticleImage, getArticleImageSrcSet, getLatestArticles } from '../data/blog';
 
-const articles = getLatestArticles(3);
+const articles = getLatestArticles(await getCollection('blog'), 3);
 ---
 
 <section id="blog" class="blog-section section--parchment" aria-labelledby="blog-section-heading" data-blog-section>
@@ -29,13 +30,13 @@ const articles = getLatestArticles(3);
     <div class="blog-grid stagger-children">
       {articles.map((article, i) => (
         <article class="blog-card reveal-up" style={`--card-accent: ${i === 0 ? 'var(--sage)' : i === 1 ? 'var(--gold)' : 'var(--earth-light)'}; transition-delay: ${i * 120}ms`}>
-          <a href={`/blog/${article.slug}`} class="blog-card__link" aria-label={`Leer artículo: ${article.title}`}>
+          <a href={`/blog/${article.id}`} class="blog-card__link" aria-label={`Leer artículo: ${article.data.title}`}>
             <figure class="blog-card__media">
               <img
-                src={getArticleImage(article.slug, 800, 600)}
-                srcset={getArticleImageSrcSet(article.slug, [480, 800, 1200])}
+                src={getArticleImage(article.id, 800, 600)}
+                srcset={getArticleImageSrcSet(article.id, [480, 800, 1200])}
                 sizes="(max-width: 960px) 90vw, 30vw"
-                alt={article.imageAlt}
+                alt={article.data.imageAlt}
                 width="1200"
                 height="900"
                 loading="lazy"
@@ -48,14 +49,14 @@ const articles = getLatestArticles(3);
 
             <div class="blog-card__body">
               <div class="blog-card__top">
-                <span class="blog-card__category">{article.categoryLabel}</span>
+                <span class="blog-card__category">{article.data.categoryLabel}</span>
                 <span class="blog-card__divider" aria-hidden="true"></span>
-                <span class="blog-card__read">{article.readTime}</span>
+                <span class="blog-card__read">{article.data.readTime}</span>
               </div>
-              <h3 class="blog-card__title">{article.title}</h3>
-              <p class="blog-card__excerpt">{article.excerpt}</p>
+              <h3 class="blog-card__title">{article.data.title}</h3>
+              <p class="blog-card__excerpt">{article.data.excerpt}</p>
               <div class="blog-card__footer">
-                <time datetime={article.dateISO}>{article.date}</time>
+                <time datetime={article.data.dateISO}>{formatArticleDate(article.data.dateISO)}</time>
                 <span class="blog-card__arrow" aria-hidden="true">
                   <span class="arrow-line"></span>
                   <svg width="14" height="14" viewBox="0 0 14 14" fill="none">

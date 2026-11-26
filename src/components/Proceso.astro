@@ -4,17 +4,18 @@ import Container from './ui/Container.astro';
 import AmbientLight from './ui/AmbientLight.astro';
 import FloatOrb from './ui/FloatOrb.astro';
 import PageNumber from './ui/PageNumber.astro';
+import { ACTIONS } from '../data/conversion';
 
 const steps = [
   {
     num: '01',
     title: 'Primer contacto',
-    text: 'Me cuentas qué te preocupa, desde cuándo ocurre y qué modalidad prefieres.',
+    text: 'Me cuentas brevemente qué necesitas consultar y qué modalidad te interesa.',
   },
   {
     num: '02',
     title: 'Primera sesión',
-    text: 'Ordenamos el motivo de consulta y definimos un primer objetivo realista. La sesión dura 60 minutos.',
+    text: 'Ordenamos el motivo de consulta y definimos un primer objetivo realista.',
   },
   {
     num: '03',
@@ -66,8 +67,8 @@ const steps = [
 
       <div class="process-close reveal-up" data-delay="480">
         <p>Si tienes dudas sobre el enfoque, la modalidad o si EMDR puede encajar en tu caso, puedes plantearlo en el primer mensaje.</p>
-        <a href="#contacto" class="process-link">
-          <span>Solicitar orientación inicial</span>
+        <a href={ACTIONS.practicalQuestions.href} class="process-link">
+          <span>{ACTIONS.practicalQuestions.label}</span>
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>

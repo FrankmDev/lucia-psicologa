@@ -6,16 +6,17 @@ import Container from './ui/Container.astro';
 import AmbientLight from './ui/AmbientLight.astro';
 import Button from './ui/Button.astro';
 import CuandoPesa from './CuandoPesa.astro';
+import { ACTIONS } from '../data/conversion';
 
 const enfoques = [
   {
     label: 'TCC',
     title: 'Terapia Cognitivo-Conductual (TCC)',
-    tagline: 'Desactivar tus reacciones automáticas y aprender nuevas formas de actuar ante las dificultades del día a día.',
+    tagline: 'Comprender tus reacciones y explorar otras formas de responder a las dificultades del día a día.',
     consiste:
       'Es una terapia profundamente práctica y de colaboración. Funciona como un entrenamiento: analizamos el "bucle" o circuito cerrado que se crea entre lo que piensas, lo que sientes y lo que terminas haciendo (por ejemplo: pensar "voy a fallar" → sentir ansiedad → evitar hacer la tarea).',
     ayuda:
-      'Aprenderás a cuestionar y flexibilizar esos pensamientos, y a adquirir herramientas y estrategias concretas para gestionar el día a día, reducir la ansiedad y romper círculos viciosos.',
+      'Según tus objetivos, el trabajo puede incluir revisar pensamientos, ensayar respuestas distintas y explorar estrategias para el día a día.',
     color: '111, 125, 103',
     icon: 'M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z',
   },
@@ -33,7 +34,7 @@ const enfoques = [
   {
     label: 'TFE',
     title: 'Terapia Focalizada en las Emociones (TFE)',
-    tagline: 'Utiliza tus emociones como una brújula para entender tus necesidades y sanar tus relaciones.',
+    tagline: 'Explora tus emociones para comprender necesidades y patrones relacionales.',
     consiste:
       'Se basa en la idea de que las emociones no son el problema, sino la clave del cambio. En lugar de analizarlas intelectualmente, nos sumergimos en ellas en un espacio seguro para entender qué nos están queriendo decir.',
     ayuda:
@@ -44,22 +45,22 @@ const enfoques = [
   {
     label: 'IFS',
     title: 'Terapia de los Sistemas de la Familia Interna (IFS)',
-    tagline: 'Hacer las paces con todas tus "partes" internas para recuperar el equilibrio y la autocompasión.',
+    tagline: 'Explorar distintas tendencias internas con curiosidad y autocompasión.',
     consiste:
-      '¿Alguna vez has sentido que "una parte de mí quiere hacer esto, pero otra parte siente pánico"? IFS entiende que nuestra mente está formada por diferentes "partes" (como la autoexigente, la miedosa o la que busca protegerse).',
+      'IFS utiliza el lenguaje de las "partes" como un marco para explorar tendencias internas —por ejemplo, la autoexigencia o la búsqueda de protección—, no como diagnósticos ni como entidades literales.',
     ayuda:
-      'En lugar de "pelear" contra los aspectos de ti que no te gustan, aprenderás a escucharlos con curiosidad y compasión. Al entender por qué actúan así y sanar sus heridas, tu "Yo central" (más sabio, calmado y adulto) toma las riendas de tu vida con armonía.',
+      'Este marco puede ayudar a observar esas tendencias con curiosidad y comprender qué función cumplen. Su utilidad y encaje se valoran según cada persona.',
     color: '122, 138, 138',
     icon: 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z',
   },
   {
     label: 'EMDR',
     title: 'EMDR (Desensibilización y Reprocesamiento por Movimientos Oculares)',
-    tagline: 'Ayuda a tu cerebro a archivar y sanar recuerdos dolorosos o traumáticos que se quedaron "atascados".',
+    tagline: 'Abordaje estructurado que puede valorarse tras una evaluación individual.',
     consiste:
-      'Cuando vivimos experiencias muy difíciles (desde pequeños traumas cotidianos hasta eventos graves), a veces el cerebro no puede procesar esa información y el recuerdo se queda "bloqueado" con toda su carga de dolor, ansiedad o miedo. EMDR utiliza la estimulación bilateral (como movimientos oculares guiados) para activar el sistema natural de procesamiento del cerebro.',
+      'EMDR combina la atención a recuerdos o situaciones objetivo con estimulación bilateral —por ejemplo, movimientos oculares guiados— dentro de un protocolo estructurado. Su mecanismo exacto sigue siendo objeto de investigación.',
     ayuda:
-      'Permite que el cerebro "reprocese" ese recuerdo. No vas a olvidar lo que pasó, pero la carga emocional dolorosa desaparecerá: el recuerdo dejará de doler en el presente y pasará a ser simplemente parte de tu historia.',
+      'La idoneidad, el momento y el ritmo se valoran de forma individual. No todas las personas ni todas las dificultades requieren EMDR, y no puede garantizarse un resultado concreto.',
     color: '168, 138, 122',
     icon: 'M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0',
   },
@@ -119,7 +120,6 @@ const servicesImageSrcSet = [640, 960, 1200, 1800]
             </p>
 
             <ul class="services-pills" aria-label="Claves del acompañamiento">
-              <li>Sesiones de 60 minutos</li>
               <li>Presencial y online</li>
               <li>Enfoque integrador</li>
               <li>Trauma y EMDR</li>
@@ -127,8 +127,8 @@ const servicesImageSrcSet = [640, 960, 1200, 1800]
           </div>
 
           <footer class="services-hero__foot">
-            <Button href="#contacto" variant="solid" class="services-button">
-              Solicitar primera sesión
+            <Button href={ACTIONS.availability.href} variant="solid" class="services-button">
+              {ACTIONS.availability.label}
             </Button>
 
             <nav class="services-hero__nav" aria-label="Enlaces relacionados">
@@ -205,8 +205,8 @@ const servicesImageSrcSet = [640, 960, 1200, 1800]
         <p>
           Si necesitas combinar enfoques o ajustar el formato, lo hacemos con flexibilidad. La prioridad es que el proceso sea seguro, comprensible y ajustado a tu caso.
         </p>
-        <a href="#contacto" class="services-outro__cta">
-          <span>Solicitar primera sesión</span>
+        <a href={ACTIONS.therapyOptions.href} class="services-outro__cta">
+          <span>{ACTIONS.therapyOptions.label}</span>
           <span class="services-outro__arrow" aria-hidden="true">→</span>
         </a>
       </footer>

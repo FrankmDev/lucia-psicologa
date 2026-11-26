@@ -1,11 +1,12 @@
 ---
+import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
-import { getArticleImage, getArticleImageSrcSet, getSortedArticles } from '../data/blog';
+import { formatArticleDate, getArticleImage, getArticleImageSrcSet, getSortedArticles } from '../data/blog';
 import { buildBreadcrumbSchema, absoluteUrl } from '../lib/seo';
 
-const sortedArticles = getSortedArticles();
+const sortedArticles = getSortedArticles(await getCollection('blog'));
 const articleListSchema = {
     '@type': 'ItemList',
     '@id': `${absoluteUrl('/blog')}#articulos`,
@@ -14,8 +15,8 @@ const articleListSchema = {
     itemListElement: sortedArticles.map((article, index) => ({
       '@type': 'ListItem',
       position: index + 1,
-      url: absoluteUrl(`/blog/${article.slug}`),
-      name: article.title,
+      url: absoluteUrl(`/blog/${article.id}`),
+      name: article.data.title,
     })),
 };
 const blogUrl = absoluteUrl('/blog');
@@ -38,7 +39,7 @@ const breadcrumbSchema = buildBreadcrumbSchema(blogUrl, [
 >
   <Navigation />
 
-  <main class="blog-page">
+  <main id="main-content" class="blog-page" tabindex="-1">
     <!-- Header -->
     <header class="blog-page__header">
       <div class="blog-page__eyebrow-wrap reveal">
@@ -61,14 +62,14 @@ const breadcrumbSchema = buildBreadcrumbSchema(blogUrl, [
       <div class="blog-grid">
         {sortedArticles.map((article, i) => (
           <article class="blog-grid-card" style={`transition-delay: ${i * 80}ms`}>
-            <a href={`/blog/${article.slug}`} class="blog-grid-card__link">
+            <a href={`/blog/${article.id}`} class="blog-grid-card__link">
               <!-- Image -->
               <figure class="blog-grid-card__media">
                 <img
-                  src={getArticleImage(article.slug, 800, 600)}
-                  srcset={getArticleImageSrcSet(article.slug, [480, 800, 1200])}
+                  src={getArticleImage(article.id, 800, 600)}
+                  srcset={getArticleImageSrcSet(article.id, [480, 800, 1200])}
                   sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 350px"
-                  alt={article.imageAlt}
+                  alt={article.data.imageAlt}
                   width="1200"
                   height="900"
                   loading={i === 0 ? 'eager' : 'lazy'}
@@ -86,18 +87,18 @@ const breadcrumbSchema = buildBreadcrumbSchema(blogUrl, [
               <div class="blog-grid-card__body">
                 <!-- Top: category + read time -->
                 <div class="blog-grid-card__top">
-                  <span class="blog-grid-card__category">{article.categoryLabel}</span>
-                  <span class="blog-grid-card__read">{article.readTime}</span>
+                  <span class="blog-grid-card__category">{article.data.categoryLabel}</span>
+                  <span class="blog-grid-card__read">{article.data.readTime}</span>
                 </div>
 
-                <h2 class="blog-grid-card__title">{article.title}</h2>
-                <p class="blog-grid-card__excerpt">{article.excerpt}</p>
+                <h2 class="blog-grid-card__title">{article.data.title}</h2>
+                <p class="blog-grid-card__excerpt">{article.data.excerpt}</p>
               </div>
 
               <!-- Footer -->
               <div class="blog-grid-card__footer">
-                <time datetime={article.dateISO} class="blog-grid-card__date">
-                  {article.date}
+                <time datetime={article.data.dateISO} class="blog-grid-card__date">
+                  {formatArticleDate(article.data.dateISO)}
                 </time>
                 <span class="blog-grid-card__arrow" aria-hidden="true">
                   <svg width="16" height="16" viewBox="0 0 16 16" fill="none">

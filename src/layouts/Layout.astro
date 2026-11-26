@@ -136,6 +136,7 @@ const bingVerification = import.meta.env.PUBLIC_BING_SITE_VERIFICATION;
   <script is:inline type="application/ld+json" set:html={JSON.stringify(schemaGraph)} />
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Saltar al contenido</a>
   <div class="page-grain" aria-hidden="true"></div>
   <slot />
 
@@ -180,20 +181,6 @@ const bingVerification = import.meta.env.PUBLIC_BING_SITE_VERIFICATION;
       }, { passive: true });
       updateParallax();
     }
-
-    // Smooth anchors
-    document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach(a => {
-      a.addEventListener('click', (e) => {
-        const href = a.getAttribute('href');
-        if (!href || href === '#') return;
-        const target = document.querySelector(href);
-        if (target) {
-          e.preventDefault();
-          const top = target.getBoundingClientRect().top + window.scrollY - 20;
-          window.scrollTo({ top, behavior: reduceMotion ? 'auto' : 'smooth' });
-        }
-      });
-    });
 
     // ===== SPOTLIGHT CURSOR =====
     const allowPointerEffects = !window.matchMedia('(pointer: coarse), (prefers-reduced-motion: reduce)').matches;

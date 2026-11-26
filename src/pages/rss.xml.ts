@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { getCollection } from 'astro:content';
 import { getSortedArticles } from '../data/blog';
 import { SITE } from '../data/site';
 
@@ -15,24 +16,24 @@ function toRssDate(dateISO: string): string {
   return new Date(`${dateISO}T00:00:00Z`).toUTCString();
 }
 
-export const GET: APIRoute = () => {
-  const sortedArticles = getSortedArticles();
+export const GET: APIRoute = async () => {
+  const sortedArticles = getSortedArticles(await getCollection('blog'));
   const items = sortedArticles.map((article) => {
-    const url = `${SITE.url}/blog/${article.slug}`;
+    const url = `${SITE.url}/blog/${article.id}`;
 
     return `    <item>
-      <title>${escapeXml(article.title)}</title>
+      <title>${escapeXml(article.data.title)}</title>
       <link>${escapeXml(url)}</link>
       <guid isPermaLink="true">${escapeXml(url)}</guid>
-      <description>${escapeXml(article.excerpt)}</description>
-      <category>${escapeXml(article.categoryLabel)}</category>
+      <description>${escapeXml(article.data.excerpt)}</description>
+      <category>${escapeXml(article.data.categoryLabel)}</category>
       <dc:creator>${escapeXml(SITE.name)}</dc:creator>
-      <pubDate>${toRssDate(article.dateISO)}</pubDate>
+      <pubDate>${toRssDate(article.data.dateISO)}</pubDate>
     </item>`;
   });
   const latestModifiedISO = sortedArticles.reduce(
-    (latest, article) => (article.modifiedISO > latest ? article.modifiedISO : latest),
-    sortedArticles[0]?.modifiedISO || '',
+    (latest, article) => (article.data.modifiedISO > latest ? article.data.modifiedISO : latest),
+    sortedArticles[0]?.data.modifiedISO || '',
   );
   const lastBuildDate = latestModifiedISO
     ? `    <lastBuildDate>${toRssDate(latestModifiedISO)}</lastBuildDate>`

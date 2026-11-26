@@ -1,4 +1,5 @@
 ---
+import { getCollection, render } from 'astro:content';
 import type { GetStaticPaths } from 'astro';
 import Layout from '../../layouts/Layout.astro';
 import Navigation from '../../components/Navigation.astro';
@@ -10,43 +11,50 @@ import FloatOrb from '../../components/ui/FloatOrb.astro';
 import InkBlob from '../../components/ui/InkBlob.astro';
 import BotanicalSVG from '../../components/ui/BotanicalSVG.astro';
 import Container from '../../components/ui/Container.astro';
-import { articles, getArticleImage, getArticleImageSrcSet, getRelatedArticles } from '../../data/blog';
+import { getArticleImage, getArticleImageSrcSet, getRelatedArticles, type BlogArticle } from '../../data/blog';
 import { SITE } from '../../data/site';
+import { ACTIONS } from '../../data/conversion';
 import { absoluteUrl, buildBreadcrumbSchema, SCHEMA_IDS } from '../../lib/seo';
 
-export const getStaticPaths = (() => articles.map(article => ({
-    params: { slug: article.slug },
+export const getStaticPaths = (async () => {
+  const articles = await getCollection('blog');
+  return articles.map((article) => ({
+    params: { slug: article.id },
     props: { article },
-  }))) satisfies GetStaticPaths;
+  }));
+}) satisfies GetStaticPaths;
 
 const { article } = Astro.props;
-const linkedArticleSlugs = [...article.content.matchAll(/href="\/blog\/([^"/?#]+)/g)]
-  .map(([, slug]) => slug)
-  .filter((slug) => slug !== article.slug);
+const articles = await getCollection('blog');
+const articleData = article.data;
+const articleSlug = article.id;
+const { Content } = await render(article);
 const related = [...new Set([
-  ...linkedArticleSlugs,
-  ...getRelatedArticles(article.slug, 4).map((relatedArticle) => relatedArticle.slug),
+  ...articleData.relatedSlugs,
+  ...getRelatedArticles(articles, articleSlug, 4).map((relatedArticle) => relatedArticle.id),
 ])]
-  .map((slug) => articles.find((candidate) => candidate.slug === slug))
-  .filter((candidate): candidate is (typeof articles)[number] => Boolean(candidate))
+  .map((slug) => articles.find((candidate) => candidate.id === slug))
+  .filter((candidate): candidate is BlogArticle => Boolean(candidate))
   .slice(0, 2);
 
-const formattedDate = new Date(article.dateISO).toLocaleDateString('es-ES', {
+const formattedDate = new Date(`${articleData.dateISO}T00:00:00Z`).toLocaleDateString('es-ES', {
   year: 'numeric',
   month: 'long',
   day: 'numeric',
+  timeZone: 'UTC',
 });
-const formattedModifiedDate = new Date(article.modifiedISO).toLocaleDateString('es-ES', {
+const formattedModifiedDate = new Date(`${articleData.modifiedISO}T00:00:00Z`).toLocaleDateString('es-ES', {
   year: 'numeric',
   month: 'long',
   day: 'numeric',
+  timeZone: 'UTC',
 });
 
-const heroImage = getArticleImage(article.slug, 1800, 1200);
-const pullQuote = article.excerpt;
-const articleURL = absoluteUrl(`/blog/${article.slug}`);
+const heroImage = getArticleImage(articleSlug, 1800, 1200);
+const pullQuote = articleData.excerpt;
+const articleURL = absoluteUrl(`/blog/${articleSlug}`);
 const articleId = `${articleURL}#articulo`;
-const wordCount = article.content
+const wordCount = (article.body ?? '')
   .replace(/<[^>]+>/g, ' ')
   .replace(/\s+/g, ' ')
   .trim()
@@ -56,15 +64,15 @@ const articleSchema = [
   {
     '@type': 'BlogPosting',
     '@id': articleId,
-    headline: article.title,
-    description: article.metaDescription,
+    headline: articleData.title,
+    description: articleData.metaDescription,
     image: [
-      getArticleImage(article.slug, 1200, 1200),
-      getArticleImage(article.slug, 1200, 900),
-      getArticleImage(article.slug, 1200, 675),
+      getArticleImage(articleSlug, 1200, 1200),
+      getArticleImage(articleSlug, 1200, 900),
+      getArticleImage(articleSlug, 1200, 675),
     ],
-    datePublished: article.dateISO,
-    dateModified: article.modifiedISO,
+    datePublished: articleData.dateISO,
+    dateModified: articleData.modifiedISO,
     author: { '@id': SCHEMA_IDS.person },
     publisher: { '@id': SCHEMA_IDS.practice },
     mainEntityOfPage: {
@@ -72,33 +80,33 @@ const articleSchema = [
       '@id': `${articleURL}#webpage`,
     },
     url: articleURL,
-    about: { '@type': 'Thing', name: article.categoryLabel },
+    about: { '@type': 'Thing', name: articleData.categoryLabel },
     inLanguage: SITE.locale,
-    articleSection: article.categoryLabel,
+    articleSection: articleData.categoryLabel,
     wordCount,
     isAccessibleForFree: true,
-    keywords: article.keywords.join(', '),
-    citation: article.sources.map((source) => source.url),
+    keywords: articleData.keywords.join(', '),
+    citation: articleData.sources.map((source) => source.url),
   },
   buildBreadcrumbSchema(articleURL, [
     { name: 'Inicio', path: '/' },
     { name: 'Blog', path: '/blog' },
-    { name: article.title, path: `/blog/${article.slug}` },
+    { name: articleData.title, path: `/blog/${articleSlug}` },
   ]),
 ];
 ---
 
 <Layout
-  title={article.metaTitle}
-  description={article.metaDescription}
+  title={articleData.metaTitle}
+  description={articleData.metaDescription}
   image={heroImage}
-  imageAlt={article.imageAlt}
+  imageAlt={articleData.imageAlt}
   imageWidth={1800}
   imageHeight={1200}
   type="article"
-  publishedTime={article.dateISO}
-  modifiedTime={article.modifiedISO}
-  section={article.categoryLabel}
+  publishedTime={articleData.dateISO}
+  modifiedTime={articleData.modifiedISO}
+  section={articleData.categoryLabel}
   pageSchema={{
     mainEntity: { '@id': articleId },
     breadcrumb: { '@id': `${articleURL}#breadcrumb` },
@@ -108,7 +116,7 @@ const articleSchema = [
 >
   <Navigation />
 
-  <main class="article-page" data-article-page>
+  <main id="main-content" class="article-page" data-article-page tabindex="-1">
     <GrainOverlay opacity={0.024} />
     <AmbientLight color="rgba(196,170,148,0.06)" />
     <DustParticles count={10} color="rgba(196,170,148,0.13)" />
@@ -126,25 +134,25 @@ const articleSchema = [
             <span aria-hidden="true">/</span>
             <a href="/blog">Blog</a>
             <span aria-hidden="true">/</span>
-            <span aria-current="page">{article.title}</span>
+            <span aria-current="page">{articleData.title}</span>
           </nav>
 
           <div class="article-hero__meta">
-            <span>{article.categoryLabel}</span>
+            <span>{articleData.categoryLabel}</span>
             <span aria-hidden="true">/</span>
-            <span>Publicado <time datetime={article.dateISO}>{formattedDate}</time></span>
+            <span>Publicado <time datetime={articleData.dateISO}>{formattedDate}</time></span>
             <span aria-hidden="true">/</span>
-            <span>Actualizado <time datetime={article.modifiedISO}>{formattedModifiedDate}</time></span>
+            <span>Actualizado <time datetime={articleData.modifiedISO}>{formattedModifiedDate}</time></span>
             <span aria-hidden="true">/</span>
-            <span>{article.readTime}</span>
+            <span>{articleData.readTime}</span>
           </div>
 
-          <h1 id="article-title" class="article-title">{article.title}</h1>
-          <p class="article-deck">{article.metaDescription}</p>
+          <h1 id="article-title" class="article-title">{articleData.title}</h1>
+          <p class="article-deck">{articleData.metaDescription}</p>
 
           <div class="article-actions">
-            <a href="/#contacto" class="article-btn article-btn--solid">
-              <span>Solicitar primera sesión</span>
+            <a href={ACTIONS.contact.href} class="article-btn article-btn--solid">
+              <span>{ACTIONS.contact.label}</span>
               <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
@@ -157,17 +165,17 @@ const articleSchema = [
 
         <figure class="article-hero__media" data-article-image>
           <img
-            src={getArticleImage(article.slug, 1200, 800)}
-            srcset={getArticleImageSrcSet(article.slug, [720, 1120, 1600, 1800], 3 / 2)}
+            src={getArticleImage(articleSlug, 1200, 800)}
+            srcset={getArticleImageSrcSet(articleSlug, [720, 1120, 1600, 1800], 3 / 2)}
             sizes="(max-width: 640px) 90vw, 1120px"
-            alt={article.imageAlt}
+            alt={articleData.imageAlt}
             width="1800"
             height="1200"
             loading="eager"
             decoding="async"
             fetchpriority="high"
           />
-          <figcaption>{article.categoryLabel} &middot; Lectura profesional</figcaption>
+          <figcaption>{articleData.categoryLabel} &middot; Lectura profesional</figcaption>
         </figure>
       </header>
 
@@ -183,12 +191,14 @@ const articleSchema = [
                   <a href="/#sobre-mi" rel="author">{SITE.name}</a>
                   <small>Psicóloga general sanitaria · Colegiada {SITE.license}</small>
                 </div>
-                <a href="/#contacto" class="article-aside__link">Solicitar orientación</a>
+                <a href={ACTIONS.contact.href} class="article-aside__link">{ACTIONS.contact.label}</a>
               </div>
             </div>
 
             <div class="article-main">
-              <div class="article-content" data-article-content set:html={article.content} />
+              <div class="article-content" data-article-content>
+                <Content />
+              </div>
 
               <aside class="article-editorial-note" aria-label="Nota sobre este contenido">
                 <strong>Información sanitaria divulgativa.</strong>
@@ -198,7 +208,7 @@ const articleSchema = [
               <section class="article-sources" aria-labelledby="sources-heading">
                 <h2 id="sources-heading">Fuentes y referencias</h2>
                 <ul>
-                  {article.sources.map((source) => (
+                  {articleData.sources.map((source) => (
                     <li>
                       <a href={source.url} target="_blank" rel="noopener noreferrer">
                         <span>{source.title}</span>
@@ -219,10 +229,10 @@ const articleSchema = [
           <div class="article-final-cta__inner">
             <div>
               <h2 id="article-cta-title">Si lo leído encaja con tu situación, podemos valorarlo juntos.</h2>
-              <p>Cuéntame qué te preocupa, desde cuándo ocurre, qué modalidad prefieres y qué necesitas aclarar antes de empezar.</p>
+              <p>Puedes escribir un mensaje breve para consultar la modalidad, la disponibilidad o tus dudas iniciales. No hace falta compartir detalles clínicos.</p>
             </div>
-            <a href="/#contacto" class="article-btn article-btn--solid">
-              <span>Enviar mensaje inicial</span>
+            <a href={ACTIONS.availability.href} class="article-btn article-btn--solid">
+              <span>{ACTIONS.availability.label}</span>
               <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
@@ -242,13 +252,13 @@ const articleSchema = [
 
             <div class="article-related__grid">
               {related.map(relatedArticle => (
-                <a href={`/blog/${relatedArticle.slug}`} class="related-card">
+                <a href={`/blog/${relatedArticle.id}`} class="related-card">
                   <figure>
                     <img
-                      src={getArticleImage(relatedArticle.slug, 800, 600)}
-                      srcset={getArticleImageSrcSet(relatedArticle.slug, [480, 800, 1200])}
+                      src={getArticleImage(relatedArticle.id, 800, 600)}
+                      srcset={getArticleImageSrcSet(relatedArticle.id, [480, 800, 1200])}
                       sizes="(max-width: 640px) 90vw, 390px"
-                      alt={relatedArticle.imageAlt}
+                      alt={relatedArticle.data.imageAlt}
                       width="1200"
                       height="900"
                       loading="lazy"
@@ -256,9 +266,9 @@ const articleSchema = [
                     />
                   </figure>
                   <div>
-                    <span>{relatedArticle.categoryLabel} / {relatedArticle.readTime}</span>
-                    <h3>{relatedArticle.title}</h3>
-                    <p>{relatedArticle.excerpt}</p>
+                    <span>{relatedArticle.data.categoryLabel} / {relatedArticle.data.readTime}</span>
+                    <h3>{relatedArticle.data.title}</h3>
+                    <p>{relatedArticle.data.excerpt}</p>
                   </div>
                 </a>
               ))}

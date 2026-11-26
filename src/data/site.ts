@@ -5,6 +5,7 @@ export const SITE = {
   title: 'Psicóloga en Ciudad Real | Psicología online | Lucía Millán',
   description:
     'Psicóloga general sanitaria en Ciudad Real. Psicología online para adultos en España y terapia individual para ansiedad, trauma, duelo y autoestima.',
+  authorImagePath: '/images/lucia-millan.avif',
   locale: 'es-ES',
   email: 'luciamillanpsico@gmail.com',
   phone: '+34 722535914',
@@ -12,6 +13,8 @@ export const SITE = {
   phoneDisplay: '722 53 59 14',
   whatsappHref: 'https://wa.me/34722535914',
   mapsHref: 'https://www.google.com/maps/search/?api=1&query=Calle+Toledo+8+Ciudad+Real',
+  bookingHref: 'https://www.doctoralia.es/lucia-millan-jimenez/psicologo/ciudad-real',
+  professionalDirectoryHref: 'https://www.copclm.com/busqueda/',
   license: 'CM03673',
   address: {
     streetAddress: 'c/ Toledo, 8, 2° Planta',
@@ -62,6 +65,7 @@ export const SITE = {
 
 export const SITE_ROUTES = [
   { path: '/', lastmod: '2026-09-11' },
+  { path: '/contacto', lastmod: '2026-11-26' },
   { path: '/blog', lastmod: '2026-09-11' },
   { path: '/aviso-legal', lastmod: '2026-08-01' },
   { path: '/privacidad', lastmod: '2026-08-01' },

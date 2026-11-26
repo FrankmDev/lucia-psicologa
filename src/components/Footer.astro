@@ -6,6 +6,7 @@ import InkBlob from './ui/InkBlob.astro';
 import BotanicalSVG from './ui/BotanicalSVG.astro';
 import DustParticles from './ui/DustParticles.astro';
 import { SITE } from '../data/site';
+import { ACTIONS } from '../data/conversion';
 
 const currentYear = new Date().getFullYear();
 const isHomePath = Astro.url.pathname === '/';
@@ -30,23 +31,22 @@ const socialLinks = [
 ];
 
 const extraLinks = [
-  { label: 'Doctoralia', href: SITE.social[2] },
-  { label: 'Google Maps', href: 'https://www.google.com/maps/search/?api=1&query=Luc%C3%ADa+Mill%C3%A1n+Jim%C3%A9nez+Psic%C3%B3loga+Ciudad+Real' },
+  { label: ACTIONS.booking.label, href: ACTIONS.booking.href },
+  { label: ACTIONS.reviews.label, href: ACTIONS.reviews.href },
 ];
 
 const contactItems = [
-  { label: 'Email', value: SITE.email, href: `mailto:${SITE.email}` },
-  { label: 'Teléfono', value: SITE.phoneDisplay, href: `tel:${SITE.phoneHref}` },
-  { label: 'Dirección', value: SITE.address.display, href: SITE.mapsHref },
-  { label: 'Horario', value: 'Lun — Vie, 9:00 — 20:00' },
+  { label: 'Email', value: SITE.email, href: ACTIONS.email.href },
+  { label: 'Teléfono', value: SITE.phoneDisplay, href: ACTIONS.phone.href },
+  { label: 'Dirección', value: SITE.address.display, href: ACTIONS.directions.href },
 ];
 
 const navLinks = [
-  { label: 'Servicios', href: '#servicios' },
-  { label: 'Sobre mí', href: '#sobre-mi' },
-  { label: 'Proceso', href: '#proceso' },
+  { label: 'Servicios', href: '/#servicios' },
+  { label: 'Sobre mí', href: ACTIONS.about.href },
+  { label: 'Primera consulta', href: ACTIONS.firstSession.href },
   { label: 'Blog', href: '/blog' },
-  { label: 'Contacto', href: '#contacto' },
+  { label: 'Contacto', href: ACTIONS.contact.href },
 ];
 ---
 
@@ -81,7 +81,7 @@ const navLinks = [
 
     <!-- Top: identity + tagline -->
     <div class="footer-identity reveal-up" data-delay="100">
-      <a href={isHomePath ? '#inicio' : '/'} class="footer-mark" aria-label="Lucía Millán Jiménez, inicio">
+        <a href={isHomePath ? '#inicio' : '/'} class="footer-mark" aria-label="Lucía Millán Jiménez, inicio">
         <span class="footer-mark__name">Lucía Millán Jiménez</span>
         <span class="footer-mark__role">Psicología general sanitaria · Colegiada {SITE.license} · Ciudad Real</span>
       </a>

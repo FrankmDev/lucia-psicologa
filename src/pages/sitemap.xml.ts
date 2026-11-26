@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
-import { articles } from '../data/blog';
+import { getCollection } from 'astro:content';
+import { getSortedArticles } from '../data/blog';
 import { SITE_ROUTES } from '../data/site';
 import { absoluteUrl } from '../lib/seo';
 
@@ -21,12 +22,13 @@ function urlEntry(path: string, lastmod: string) {
   </url>`;
 }
 
-export const GET: APIRoute = () => {
+export const GET: APIRoute = async () => {
   const staticEntries = SITE_ROUTES.map((route) =>
     urlEntry(route.path, route.lastmod),
   );
-  const articleEntries = articles.map((article) =>
-    urlEntry(`/blog/${article.slug}`, article.modifiedISO),
+  const articles = await getCollection('blog');
+  const articleEntries = getSortedArticles(articles).map((article) =>
+    urlEntry(`/blog/${article.id}`, article.data.modifiedISO),
   );
 
   return new Response(

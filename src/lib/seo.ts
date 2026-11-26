@@ -18,12 +18,13 @@ export function absoluteUrl(pathname: string): string {
 }
 
 export function buildBaseSchema(defaultImage: string): SchemaNode[] {
+  const personImage = new URL(SITE.authorImagePath, `${SITE.url}/`).href;
   const person: SchemaNode = {
     '@type': 'Person',
     '@id': SCHEMA_IDS.person,
     name: SITE.name,
     url: `${SITE.url}/#sobre-mi`,
-    image: defaultImage,
+    image: personImage,
     jobTitle: 'Psicóloga general sanitaria',
     identifier: {
       '@type': 'PropertyValue',

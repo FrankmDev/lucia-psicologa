@@ -5,6 +5,7 @@ import AmbientLight from './ui/AmbientLight.astro';
 import FloatOrb from './ui/FloatOrb.astro';
 import TherapyAspectCard from './ui/TherapyAspectCard.astro';
 import { therapyAspects } from '../data/home-sections';
+import { ACTIONS } from '../data/conversion';
 
 const leftColumn = therapyAspects.slice(0, 3);
 const rightColumn = therapyAspects.slice(3);
@@ -71,7 +72,7 @@ const rightColumn = therapyAspects.slice(3);
               <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
-          <a href="#contacto" class="que-trabajar__alt">Solicitar primera sesión</a>
+          <a href={ACTIONS.practicalQuestions.href} class="que-trabajar__alt">{ACTIONS.practicalQuestions.label}</a>
         </div>
       </footer>
     </div>

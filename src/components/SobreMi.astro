@@ -8,6 +8,7 @@ import AmbientLight from './ui/AmbientLight.astro';
 import FloatOrb from './ui/FloatOrb.astro';
 
 import { SITE } from '../data/site';
+import { ACTIONS } from '../data/conversion';
 import portraitImage from '../assets/about.avif';
 
 const credentials = [
@@ -19,20 +20,20 @@ const credentials = [
 
 const emdrPoints = [
   {
-    title: 'Procesamiento seguro',
-    text: 'Recursos de regulación antes de abordar recuerdos dolorosos.',
+    title: 'Preparación previa',
+    text: 'Valorar recursos de regulación antes de abordar recuerdos difíciles.',
     icon: 'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z',
     badges: ['Estabilización', 'Regulación'],
   },
   {
-    title: 'Trauma y heridas relacionales',
-    text: 'Traumas evidentes o heridas silenciosas, ambas merecen atención.',
+    title: 'Experiencias difíciles',
+    text: 'Valorar el contexto y el momento antes de iniciar el abordaje.',
     icon: 'M13 10V3L4 14h7v7l9-11h-7z',
     badges: ['Trauma', 'TEPT'],
   },
   {
-    title: 'Alivio de síntomas',
-    text: 'Reducir la carga emocional asociada a recuerdos, imágenes y sensaciones.',
+    title: 'Objetivos de trabajo',
+    text: 'Explorar el malestar asociado a recuerdos, imágenes o sensaciones.',
     icon: 'M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z',
     badges: ['Ansiedad', 'Fobias'],
   },
@@ -98,8 +99,8 @@ const emdrPoints = [
           </ul>
 
           <div class="sm-actions">
-            <Button href="#contacto" variant="solid" class="sm-button">
-              Solicitar primera sesión
+            <Button href={ACTIONS.availability.href} variant="solid" class="sm-button">
+              {ACTIONS.availability.label}
             </Button>
             <a href="#servicios" class="sm-link">
               <span>Ver servicios</span>
@@ -113,15 +114,15 @@ const emdrPoints = [
         <div class="sm-emdr__copy">
           <div class="sm-emdr__intro">
             <span class="sm-label">¿Qué es el EMDR?</span>
-            <h3>Reprocesar lo vivido para que ocupe menos.</h3>
+            <h3>Un enfoque que se valora de forma individual.</h3>
             <p>
               Cuento con la formación básica de <strong>EMDR Nivel I</strong>, avalada por la Asociación EMDR España y EMDR Europa, e impartida a través de Imaya Formación.
             </p>
             <p>
-              El EMDR se fundamenta en el modelo <strong>PAI</strong>, o Procesamiento Adaptativo de la Información. Este modelo sostiene que el cerebro tiene una capacidad innata para procesar y sanar las experiencias vividas. Sin embargo, cuando una situación resulta especialmente traumática o estresante, este sistema puede bloquearse y hacer que el recuerdo quede almacenado de forma disfuncional.
+              El modelo <strong>PAI</strong> (Procesamiento Adaptativo de la Información) es un marco teórico propio del EMDR. Orienta el trabajo clínico, pero no equivale a una descripción literal de recuerdos bloqueados en el cerebro.
             </p>
             <p>
-              Este abordaje cuenta con una amplia evidencia científica en el tratamiento de experiencias traumáticas. Ayuda a que los recuerdos difíciles puedan procesarse e integrarse con una menor intensidad emocional, sin necesidad de revivirlos con la misma fuerza.
+              La idoneidad de este abordaje y el momento de utilizarlo se valoran de forma individual. No es una solución universal ni permite anticipar un resultado concreto.
             </p>
           </div>
 

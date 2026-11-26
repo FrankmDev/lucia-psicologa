@@ -16,14 +16,14 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^7.1.6"
+    "astro": "^7.4.13"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.10",
+    "@astrojs/check": "^0.9.12",
     "typescript": "^6.0.3"
   },
   "overrides": {
-    "sharp": "^0.35.0",
-    "svgo": "^4.0.2"
+    "sharp": "^0.35.5",
+    "svgo": "^4.1.0"
   }
 }
