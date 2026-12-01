@@ -20,10 +20,10 @@ const rightColumn = therapyAspects.slice(3);
   <Container maxWidth="1480px" padding="0 var(--content-padding-x)">
     <div class="que-trabajar__shell">
       <header class="que-trabajar__header reveal-blur" data-delay="80">
-        <span class="section-eyebrow">En terapia</span>
-        <h2 id="que-trabajar-title">¿Qué podemos trabajar juntos?</h2>
+        <span class="section-eyebrow">Dentro de la terapia</span>
+        <h2 id="que-trabajar-title">Lo que puedes encontrar en terapia.</h2>
         <p>
-          Poner nombre a lo que te ocurre, comprender de dónde viene y trabajar cambios reales para que el malestar deje de condicionar tu día a día.
+          Un lugar para poner nombre a lo que ocurre, comprender de dónde viene y trabajar cambios que puedas sostener fuera de la consulta.
         </p>
       </header>
 
@@ -62,7 +62,7 @@ const rightColumn = therapyAspects.slice(3);
       <footer class="que-trabajar__close reveal-up" data-delay="520">
         <blockquote class="que-trabajar__quote">
           <p>
-            Empezamos a trabajar en tu bienestar a tu propio ritmo, con una dirección clara y revisando lo que necesitas en cada momento.
+            El ritmo lo marcas tú. Empezamos por lo que necesitas ahora y revisamos juntos cómo va el proceso.
           </p>
         </blockquote>
         <div class="que-trabajar__actions">
@@ -146,16 +146,11 @@ const rightColumn = therapyAspects.slice(3);
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     gap: 0 clamp(1.75rem, 3.5vw, 3rem);
     width: 100%;
-    padding: clamp(1.75rem, 3vw, 2.6rem);
-    border: 1px solid rgba(111, 125, 103, 0.15);
-    border-radius: var(--card-radius);
-    background:
-      linear-gradient(180deg, rgba(255, 253, 248, 0.97), rgba(249, 246, 239, 0.9)),
-      radial-gradient(circle at 6% 4%, rgba(255, 255, 255, 0.8), transparent 32%),
-      radial-gradient(circle at 94% 96%, rgba(223, 228, 216, 0.4), transparent 34%);
-    box-shadow:
-      0 1.5rem 3.2rem rgba(57, 54, 48, 0.055),
-      inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    padding: clamp(0.5rem, 1.2vw, 1rem) 0;
+    border-top: 1px solid rgba(111, 125, 103, 0.16);
+    border-bottom: 1px solid rgba(111, 125, 103, 0.1);
+    background: transparent;
+    box-shadow: none;
     overflow: hidden;
   }
 
@@ -178,7 +173,7 @@ const rightColumn = therapyAspects.slice(3);
     z-index: 1;
     display: grid;
     grid-template-rows: repeat(3, minmax(0, 1fr));
-    gap: clamp(0.95rem, 1.7vw, 1.2rem);
+    gap: 0;
     align-content: stretch;
     min-width: 0;
   }
@@ -220,11 +215,11 @@ const rightColumn = therapyAspects.slice(3);
     justify-content: space-between;
     gap: clamp(1.5rem, 3vw, 2.5rem);
     margin-top: clamp(2rem, 3.5vw, 2.8rem);
-    padding: clamp(1.4rem, 2.5vw, 1.85rem) clamp(1.5rem, 2.8vw, 2rem);
-    border: 1px solid rgba(111, 125, 103, 0.1);
-    border-radius: var(--card-radius-sm);
-    background: rgba(255, 253, 248, 0.65);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    padding: clamp(1.2rem, 2.2vw, 1.65rem) 0;
+    border-top: 1px solid rgba(111, 125, 103, 0.1);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
     flex-wrap: wrap;
   }
 
@@ -240,7 +235,7 @@ const rightColumn = therapyAspects.slice(3);
     margin: 0;
     flex: 1 1 20rem;
     padding-left: 1rem;
-    border-left: 2px solid rgba(111, 125, 103, 0.3);
+    border-left: 1px solid rgba(111, 125, 103, 0.3);
   }
 
   .que-trabajar__quote p {
@@ -308,12 +303,6 @@ const rightColumn = therapyAspects.slice(3);
   .que-trabajar__alt:hover {
     color: var(--color-accent-deep);
     border-color: rgba(111, 125, 103, 0.4);
-  }
-
-  .que-trabajar :global(.qt-card__label),
-  .que-trabajar :global(.qt-card__num) {
-    color: var(--color-ink-soft);
-    color: color-mix(in srgb, rgb(var(--card-hue)) 50%, var(--color-ink));
   }
 
   .que-trabajar__cta svg {

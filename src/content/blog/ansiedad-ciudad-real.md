@@ -1,24 +1,24 @@
 ---
 title: "Ansiedad: señales y cuándo pedir ayuda"
-metaTitle: "Ansiedad en Ciudad Real | Señales y ayuda psicológica"
-metaDescription: "Señales frecuentes de ansiedad, cuándo conviene consultar y cómo puede valorarse y trabajarse en terapia psicológica."
+metaTitle: "Ansiedad en Ciudad Real: señales y cuándo consultar"
+metaDescription: "Señales frecuentes de ansiedad, cuándo conviene consultar y cómo puede trabajarse en terapia psicológica en Ciudad Real."
 category: "ansiedad"
 categoryLabel: "Ansiedad"
 dateISO: "2025-04-24"
-modifiedISO: "2026-09-11"
+modifiedISO: "2026-12-01"
 readTime: "6 min"
-excerpt: "Señales frecuentes de ansiedad, criterios para pedir ayuda y cómo puede abordarse en un proceso de terapia individual."
+excerpt: "Reconocer las señales de la ansiedad, entender qué la mantiene y saber cuándo conviene pedir ayuda."
 imageAlt: "Campo abierto al amanecer, imagen asociada a reconocer y afrontar la ansiedad"
 keywords: ["síntomas de ansiedad","ayuda psicológica para la ansiedad","terapia para la ansiedad en Ciudad Real","preocupación constante"]
 sources:
   - title: "Trastornos de ansiedad: síntomas, factores y tratamiento"
     publisher: "Organización Mundial de la Salud"
     url: "https://www.who.int/es/news-room/fact-sheets/detail/anxiety-disorders"
-relatedSlugs: ["mindfulness-regulacion-ciudad-real"]
+relatedSlugs: ["pensamientos-repetitivos", "mindfulness-regulacion-ciudad-real", "estres-laboral-agotamiento-emocional"]
 ---
 
 <p class="lead">
-  La ansiedad es una respuesta de alerta que puede ser útil ante una amenaza, una incertidumbre o una exigencia. Se convierte en un problema que conviene valorar cuando es muy intensa, persiste, aparece sin que puedas entenderla o empieza a limitar el sueño, las relaciones, el trabajo, los estudios o las decisiones cotidianas.
+  La ansiedad es una respuesta de alerta que puede ser útil ante una amenaza, una incertidumbre o una exigencia. Se convierte en un problema que conviene valorar cuando es muy intensa, persiste, aparece sin que puedas entenderla o empieza a limitar el sueño, las relaciones, el trabajo o las decisiones cotidianas.
 </p>
 
 <p>
@@ -28,11 +28,11 @@ relatedSlugs: ["mindfulness-regulacion-ciudad-real"]
 <h2>¿Qué es la ansiedad?</h2>
 
 <p>
-  La ansiedad combina cambios físicos, pensamientos, emociones y conductas de preparación ante una amenaza posible. Puede aumentar la frecuencia cardiaca, la tensión muscular y la atención a señales de peligro. En una situación concreta puede ser una respuesta proporcionada; en otras, se mantiene aunque el peligro haya pasado o anticipa escenarios que quizá no ocurran.
+  La ansiedad combina cambios físicos, pensamientos, emociones y conductas de preparación ante una amenaza posible. Puede aumentar la frecuencia cardiaca, la tensión muscular y la atención a las señales de peligro. En una situación concreta puede ser una respuesta proporcionada; en otras, se mantiene aunque el peligro haya pasado o anticipa escenarios que quizá no ocurran.
 </p>
 
 <p>
-  La metáfora de una alarma puede ayudar a entenderlo, siempre que no se use para concluir que la amenaza es imaginaria. Una valoración tiene en cuenta el contexto: no es lo mismo una preocupación ante una situación insegura que un ciclo de miedo y evitación que se activa en contextos cotidianos.
+  La metáfora de una alarma ayuda a entenderlo, siempre que no se use para concluir que la amenaza es imaginaria. Una valoración tiene en cuenta el contexto: no es lo mismo una preocupación ante una situación insegura que un ciclo de miedo y evitación que se activa en contextos cotidianos.
 </p>
 
 <h2>Señales frecuentes de ansiedad</h2>
@@ -61,11 +61,11 @@ relatedSlugs: ["mindfulness-regulacion-ciudad-real"]
 <h2>¿Cuándo es buen momento para consultar?</h2>
 
 <p>
-  No hay una regla de seis meses ni un umbral de sufrimiento que debas alcanzar. Puedes pedir ayuda cuando notas que la ansiedad te hace organizar tu vida alrededor de la evitación, te impide descansar o cumplir tus responsabilidades, afecta a tus relaciones, o te cuesta recuperar tu funcionamiento habitual. Consultar pronto no obliga a iniciar un tratamiento largo: permite entender qué ocurre y decidir con información.
+  No hay una regla de seis meses ni un umbral de sufrimiento que debas alcanzar. Puedes pedir ayuda cuando notas que la ansiedad organiza tu vida alrededor de la evitación, te impide descansar o cumplir tus responsabilidades, afecta a tus relaciones o te cuesta recuperar tu funcionamiento habitual. Consultar pronto no obliga a iniciar un tratamiento largo: permite entender qué ocurre y decidir con información.
 </p>
 
 <p>
-  Si tienes dolor torácico nuevo, desmayo, dificultad respiratoria intensa u otro síntoma físico agudo, busca atención médica urgente. Si aparecen ideas de hacerte daño o no puedes mantenerte a salvo, contacta con el 112 o acude a urgencias.
+  Si tienes dolor torácico nuevo, desmayo, dificultad respiratoria intensa u otro síntoma físico agudo, busca atención médica urgente. Si aparecen ideas de hacerte daño o no puedes mantenerte a salvo, llama al 112 o acude a urgencias.
 </p>
 
 <h2>¿Cómo puede trabajarse la ansiedad en terapia?</h2>
@@ -75,7 +75,7 @@ relatedSlugs: ["mindfulness-regulacion-ciudad-real"]
 </p>
 
 <p>
-  Según el caso, pueden trabajarse la relación entre pensamientos, emociones y conductas desde la <strong>Terapia Cognitivo-Conductual (TCC)</strong>; la flexibilidad psicológica, los valores y la relación con la experiencia desde la <strong>Terapia de Aceptación y Compromiso (ACT)</strong>; o aspectos emocionales y relacionales desde la <strong>Terapia Focalizada en las Emociones (TFE)</strong>. El <strong>IFS</strong> puede utilizarse como un marco para explorar distintas partes o tendencias internas, sin entenderlas como diagnósticos ni como entidades literales. Si existe un trauma concreto, se valora si EMDR u otro tratamiento centrado en trauma es apropiado.
+  Según el caso, pueden trabajarse la relación entre pensamientos, emociones y conductas desde la <strong>Terapia Cognitivo-Conductual (TCC)</strong>; la flexibilidad psicológica, los valores y la relación con la experiencia desde la <strong>Terapia de Aceptación y Compromiso (ACT)</strong>; o los aspectos emocionales y relacionales desde la <strong>Terapia Focalizada en las Emociones (TFE)</strong>. El <strong>IFS</strong> puede utilizarse como un marco para explorar distintas partes o tendencias internas, sin entenderlas como diagnósticos ni como entidades literales. Si existe un trauma concreto, se valora si EMDR u otro tratamiento centrado en trauma es apropiado.
 </p>
 
 <p>
@@ -86,10 +86,14 @@ relatedSlugs: ["mindfulness-regulacion-ciudad-real"]
 
 <ul>
   <li>Observar cuándo aparece la ansiedad y qué ocurre justo antes, sin usar el registro para vigilarte constantemente.</li>
-  <li>Mantener, en la medida posible, sueño, alimentación, movimiento y contacto social básicos.</li>
+  <li>Mantener, en la medida de lo posible, sueño, alimentación, movimiento y contacto social básicos.</li>
   <li>Reducir la evitación de manera gradual y segura, sin forzarte ni exponerte a situaciones de riesgo.</li>
   <li>Probar una pausa breve o una práctica de atención plena si te resulta reguladora; si aumenta el malestar, detenerla.</li>
 </ul>
+
+<p>
+  Si la preocupación se queda dando vueltas sin llevarte a una solución, puede ayudarte entender <a href="/blog/pensamientos-repetitivos">por qué cuesta desconectar de los pensamientos repetitivos</a>. Si el malestar está ligado al trabajo, puedes leer sobre <a href="/blog/estres-laboral-agotamiento-emocional">estrés laboral y agotamiento emocional</a>.
+</p>
 
 <p>
   Si la ansiedad está condicionando tu vida, puedes solicitar una primera sesión de orientación psicológica en Ciudad Real para valorar qué necesitas y qué enfoque puede encajar contigo.

@@ -34,7 +34,11 @@ const { href, variant = 'solid', class: className = '' } = Astro.props;
     letter-spacing: 0.25em;
     text-transform: uppercase;
     text-decoration: none;
-    transition: all 0.5s var(--ease-out-expo);
+    transition:
+      background-color 0.5s var(--ease-out-expo),
+      color 0.5s var(--ease-out-expo),
+      transform 0.5s var(--ease-out-expo),
+      box-shadow 0.5s var(--ease-out-expo);
     position: relative;
     overflow: hidden;
     cursor: pointer;
@@ -56,10 +60,10 @@ const { href, variant = 'solid', class: className = '' } = Astro.props;
      SOLID — Earth tone with ink wipe
      ═══════════════════════════════════════════════════════════ */
   .btn--solid {
-    background: var(--earth);
+    /* Deep sage keeps the white label above the 4.5:1 AA threshold. */
+    background: var(--color-accent-deep);
     color: #fff;
     padding: 16px 36px;
-    transition: all 0.5s var(--ease-out-expo);
   }
   .btn--solid::before {
     content: '';

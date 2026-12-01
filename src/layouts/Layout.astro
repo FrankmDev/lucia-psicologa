@@ -21,7 +21,6 @@ interface Props {
   section?: string;
   pageSchema?: Record<string, unknown>;
   schema?: Record<string, unknown> | Record<string, unknown>[];
-  preconnectUnsplash?: boolean;
 }
 
 const {
@@ -40,7 +39,6 @@ const {
   section,
   pageSchema = {},
   schema,
-  preconnectUnsplash = false,
 } = Astro.props;
 const siteURL = Astro.site || SITE.url;
 const canonicalPath = normalizePath(canonical || Astro.url.pathname);
@@ -52,11 +50,20 @@ const generatedDefaultImage = await getImage({
   width: 1200,
   height: 630,
   format: 'jpg',
-  quality: 82,
+  quality: 72,
 });
 const imageURL = new URL(image || generatedDefaultImage.src, `${siteURL}/`).href;
 const socialImageWidth = imageWidth || (image ? undefined : 1200);
 const socialImageHeight = imageHeight || (image ? undefined : 630);
+const socialImageType = imageURL.endsWith('.png')
+  ? 'image/png'
+  : imageURL.endsWith('.webp')
+    ? 'image/webp'
+    : imageURL.endsWith('.avif')
+      ? 'image/avif'
+      : imageURL.endsWith('.jpg') || imageURL.endsWith('.jpeg')
+        ? 'image/jpeg'
+        : undefined;
 const robotsContent = noindex
   ? 'noindex, follow'
   : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
@@ -103,7 +110,6 @@ const bingVerification = import.meta.env.PUBLIC_BING_SITE_VERIFICATION;
   <link rel="alternate" hreflang="x-default" href={canonicalURL} />
   <link rel="sitemap" type="application/xml" href={`${SITE.url}/sitemap.xml`} />
   <link rel="alternate" type="application/rss+xml" title="Blog de Lucía Millán Psicología" href={`${SITE.url}/rss.xml`} />
-  {preconnectUnsplash && <link rel="preconnect" href="https://images.unsplash.com" crossorigin="anonymous" />}
   <meta name="author" content={SITE.name} />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   {googleVerification && <meta name="google-site-verification" content={googleVerification} />}
@@ -117,20 +123,24 @@ const bingVerification = import.meta.env.PUBLIC_BING_SITE_VERIFICATION;
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
+  <meta property="og:image" content={imageURL} />
   <meta property="og:image:secure_url" content={imageURL} />
-  <meta property="og:image:alt" content={imageAlt} />
+  {socialImageType && <meta property="og:image:type" content={socialImageType} />}
   {socialImageWidth && <meta property="og:image:width" content={String(socialImageWidth)} />}
   {socialImageHeight && <meta property="og:image:height" content={String(socialImageHeight)} />}
+  <meta property="og:image:alt" content={imageAlt} />
   {type === 'article' && publishedTime && <meta property="article:published_time" content={publishedTime} />}
   {type === 'article' && modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
   {type === 'article' && section && <meta property="article:section" content={section} />}
   {type === 'article' && <meta property="article:author" content={SITE.name} />}
   <meta name="twitter:image:alt" content={imageAlt} />
-  <meta property="og:image" content={imageURL} />
   <meta name="twitter:image" content={imageURL} />
   <meta name="theme-color" content="#faf8f3" />
-  <Font cssVariable="--font-cormorant-garamond" />
-  <Font cssVariable="--font-dm-sans" />
+  {/* Self-hosted variable fonts. Astro dedupes preloads by file URL and lists
+      each shared file under its first face (300), so filtering by 300 + normal
+      preloads the single variable file per family without loading italic. */}
+  <Font cssVariable="--font-cormorant-garamond" preload={[{ weight: 300, style: 'normal', subset: 'latin' }]} />
+  <Font cssVariable="--font-dm-sans" preload={[{ weight: 300, style: 'normal', subset: 'latin' }]} />
   <link rel="icon" type="image/png" href="/favicon.png" sizes="512x512" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
   <script is:inline type="application/ld+json" set:html={JSON.stringify(schemaGraph)} />
@@ -166,12 +176,16 @@ const bingVerification = import.meta.env.PUBLIC_BING_SITE_VERIFICATION;
     if (parallaxEls.length && !window.matchMedia('(pointer: coarse)').matches && !reduceMotion) {
       let ticking = false;
       function updateParallax() {
-        parallaxEls.forEach(el => {
+        // Read every rect first, then write transforms. Interleaving reads and
+        // writes forced a synchronous layout per divider on every scroll frame.
+        const items = Array.from(parallaxEls).map(el => {
           const speed = parseFloat(el.dataset.parallax || '0.1');
           const rect = el.getBoundingClientRect();
           const elCenter = rect.top + rect.height / 2;
           const windowCenter = window.innerHeight / 2;
-          const distance = (elCenter - windowCenter) * speed;
+          return { el, distance: (elCenter - windowCenter) * speed };
+        });
+        items.forEach(({ el, distance }) => {
           el.style.transform = `translateY(${distance}px)`;
         });
         ticking = false;
@@ -188,14 +202,14 @@ const bingVerification = import.meta.env.PUBLIC_BING_SITE_VERIFICATION;
       const spot = document.createElement('div');
       spot.style.cssText = 'position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden;';
       const glow = document.createElement('div');
-      glow.style.cssText = 'position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);transform:translate(-50%,-50%);pointer-events:none;opacity:0;transition:opacity 0.4s ease;';
+      glow.style.cssText = 'position:absolute;left:0;top:0;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);transform:translate(-50%,-50%);pointer-events:none;opacity:0;transition:opacity 0.4s ease;will-change:transform;';
       spot.appendChild(glow);
       sec.insertBefore(spot, sec.firstChild);
       sec.addEventListener('mousemove', (e) => {
         const pointer = e as MouseEvent;
         const rect = sec.getBoundingClientRect();
-        glow.style.left = (pointer.clientX - rect.left) + 'px';
-        glow.style.top = (pointer.clientY - rect.top) + 'px';
+        // Compose in transform: `left/top` mutated layout on every pointer move.
+        glow.style.transform = `translate(${pointer.clientX - rect.left}px, ${pointer.clientY - rect.top}px) translate(-50%, -50%)`;
         glow.style.opacity = '1';
       });
       sec.addEventListener('mouseleave', () => { glow.style.opacity = '0'; });

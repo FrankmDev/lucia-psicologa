@@ -1,13 +1,13 @@
 ---
 title: "Primera consulta de terapia psicológica: qué esperar"
-metaTitle: "Primera consulta psicológica en Ciudad Real | Qué esperar"
+metaTitle: "Primera consulta psicológica: qué esperar | Ciudad Real"
 metaDescription: "Qué ocurre en una primera consulta psicológica, qué puedes contar, qué preguntas hacer y cómo se acuerdan los siguientes pasos."
 category: "terapia"
 categoryLabel: "Terapia"
 dateISO: "2025-04-24"
-modifiedISO: "2026-09-11"
+modifiedISO: "2026-12-01"
 readTime: "7 min"
-excerpt: "Qué puedes esperar en una primera sesión: motivo de consulta, dudas frecuentes, objetivos iniciales y siguientes pasos."
+excerpt: "Qué puedes esperar en la primera sesión, qué necesitas contar y cómo se acuerdan los primeros objetivos."
 imageAlt: "Camino entre un paisaje natural, imagen asociada al inicio de la terapia"
 keywords: ["primera consulta psicológica","cómo es ir al psicólogo","terapia psicológica en Ciudad Real","empezar terapia"]
 sources:
@@ -17,7 +17,7 @@ sources:
   - title: "Qué ocurre en una primera cita de terapia psicológica"
     publisher: "NHS Talking Therapies"
     url: "https://www.talkworks.dpt.nhs.uk/about-us/what-to-expect-at-your-first-appointment"
-relatedSlugs: ["ansiedad-ciudad-real"]
+relatedSlugs: ["como-saber-si-necesito-ir-al-psicologo", "ansiedad-ciudad-real"]
 ---
 
 <p class="lead">
@@ -66,7 +66,7 @@ relatedSlugs: ["ansiedad-ciudad-real"]
   <li><strong>Terapia Cognitivo-Conductual (TCC):</strong> trabaja la relación entre pensamientos, emociones y conductas, y puede incluir aprendizaje de habilidades y cambios graduales.</li>
   <li><strong>Terapia de Aceptación y Compromiso (ACT):</strong> busca aumentar la flexibilidad psicológica y actuar de acuerdo con valores, sin hacer depender la vida de eliminar todo malestar.</li>
   <li><strong>Terapia Focalizada en las Emociones (TFE):</strong> presta atención a cómo se experimentan, expresan y transforman las emociones dentro de una relación terapéutica segura.</li>
-  <li><strong>Terapia de Sistemas de la Familia Interna (IFS):</strong> utiliza el lenguaje de las "partes" como un marco experiencial para explorar tendencias internas, conflictos y recursos; no implica que existan personalidades separadas ni permite autodiagnosticarse.</li>
+  <li><strong>Terapia de Sistemas de la Familia Interna (IFS):</strong> utiliza el lenguaje de las «partes» como un marco experiencial para explorar tendencias internas, conflictos y recursos; no implica que existan personalidades separadas ni permite autodiagnosticarse.</li>
   <li><strong>EMDR:</strong> es un abordaje estructurado que puede valorarse especialmente cuando hay recuerdos traumáticos o síntomas relacionados, después de revisar su idoneidad y preparación.</li>
 </ul>
 
@@ -110,5 +110,11 @@ relatedSlugs: ["ansiedad-ciudad-real"]
 <p>
   <a href="/blog/ansiedad-ciudad-real">
     Si tu motivo principal es la preocupación, la tensión o el insomnio, puedes consultar también esta guía sobre ansiedad.
+  </a>
+</p>
+
+<p>
+  <a href="/blog/como-saber-si-necesito-ir-al-psicologo">
+    Y si todavía estás decidiendo si consultar, esta guía sobre cuándo ir al psicólogo puede ayudarte a ordenar la duda.
   </a>
 </p>

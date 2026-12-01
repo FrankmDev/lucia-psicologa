@@ -46,7 +46,7 @@ export const GET: APIRoute = async () => {
     <title>${escapeXml(`Blog de ${SITE.businessName}`)}</title>
     <link>${SITE.url}/blog</link>
     <atom:link href="${SITE.url}/rss.xml" rel="self" type="application/rss+xml" />
-    <description>${escapeXml('Artículos de psicología sobre ansiedad, trauma, EMDR, duelo, autoestima y regulación emocional.')}</description>
+    <description>${escapeXml('Artículos de psicología sobre ansiedad, estrés, trauma, duelo, autoestima, límites y regulación emocional.')}</description>
     <language>es-ES</language>
 ${lastBuildDate}
 ${items.join('\n')}

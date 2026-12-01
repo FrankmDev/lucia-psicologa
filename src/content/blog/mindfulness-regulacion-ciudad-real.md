@@ -1,20 +1,20 @@
 ---
 title: "Mindfulness y regulación emocional: usos y límites"
-metaTitle: "Mindfulness en Ciudad Real | Usos y límites"
-metaDescription: "Qué es el mindfulness, cómo puede apoyar la regulación emocional y qué precauciones conviene tener en cuenta."
+metaTitle: "Mindfulness en Ciudad Real: usos y límites"
+metaDescription: "Qué es el mindfulness, cómo puede apoyar la regulación emocional, qué usos tiene y qué límites conviene conocer antes de practicarlo."
 category: "bienestar"
 categoryLabel: "Bienestar"
 dateISO: "2025-05-11"
-modifiedISO: "2026-09-11"
+modifiedISO: "2026-12-01"
 readTime: "6 min"
-excerpt: "Una mirada profesional al mindfulness como herramienta de regulación emocional, con límites, usos y ejemplos prácticos."
+excerpt: "Cómo puede ayudar la atención plena a regular las emociones, qué puede esperarse de ella y cuándo conviene adaptarla."
 imageAlt: "Mar en calma visto desde la orilla, imagen asociada a la atención plena"
 keywords: ["mindfulness y regulación emocional","atención plena","ejercicios de regulación emocional","mindfulness en Ciudad Real"]
 sources:
   - title: "Meditación y mindfulness: eficacia y seguridad"
     publisher: "National Center for Complementary and Integrative Health"
     url: "https://www.nccih.nih.gov/health/meditation-and-mindfulness-effectiveness-and-safety"
-relatedSlugs: ["ansiedad-ciudad-real"]
+relatedSlugs: ["pensamientos-repetitivos", "ansiedad-ciudad-real"]
 ---
 
 <p class="lead">
@@ -32,7 +32,7 @@ relatedSlugs: ["ansiedad-ciudad-real"]
 </p>
 
 <p>
-  La atención plena no pretende eliminar las emociones. Busca ampliar la capacidad de reconocerlas y responder a ellas con algo más de elección. A veces eso reduce el malestar; otras veces permite comprender mejor una necesidad, un límite o una conducta que conviene revisar.
+  La atención plena no pretende eliminar las emociones. Busca ampliar la capacidad de reconocerlas y responder a ellas con algo más de elección. A veces eso reduce el malestar; otras, permite comprender mejor una necesidad, un límite o una conducta que conviene revisar.
 </p>
 
 <h2>¿Qué relación tiene con la regulación emocional?</h2>
@@ -58,7 +58,7 @@ relatedSlugs: ["ansiedad-ciudad-real"]
 <h3>Observación de pensamientos</h3>
 
 <p>
-  En ACT se habla de <strong>defusión cognitiva</strong> para describir la posibilidad de observar un pensamiento como un evento mental, no como una orden o una verdad absoluta. Se puede practicar nombrándolo —"estoy teniendo el pensamiento de que..."— y volviendo a la actividad elegida, sin pelearse con la mente.
+  En ACT se habla de <strong>defusión cognitiva</strong> para describir la posibilidad de observar un pensamiento como un evento mental, no como una orden o una verdad absoluta. Se puede practicar nombrándolo —«estoy teniendo el pensamiento de que…»— y volviendo a la actividad elegida, sin pelearse con la mente. Si el bucle es persistente, puedes leer también sobre <a href="/blog/pensamientos-repetitivos">pensamientos repetitivos y cómo salir de ellos</a>.
 </p>
 
 <h3>Escaneo corporal</h3>

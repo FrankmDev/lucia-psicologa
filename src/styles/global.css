@@ -4,6 +4,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--site-header-height, 4rem) + 1.25rem);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   /* iOS Safari: never let text auto-inflate on orientation change */
@@ -103,7 +104,7 @@ input::placeholder, textarea::placeholder {
   font-weight: 400;
   letter-spacing: 0.3em;
   text-transform: uppercase;
-  color: var(--color-text-faint);
+  color: var(--color-text-muted);
 }
 
 /* ── Unified section eyebrow pattern ──────────────────────── */
@@ -115,7 +116,7 @@ input::placeholder, textarea::placeholder {
   color: var(--color-accent-deep);
   font-size: var(--type-eyebrow);
   font-weight: 500;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
 }
 .section-eyebrow::before,
@@ -123,12 +124,15 @@ input::placeholder, textarea::placeholder {
   content: '';
   width: 2.35rem;
   height: 1px;
-  background: rgba(111, 125, 103, 0.34);
+  background: linear-gradient(90deg, transparent, rgba(111, 125, 103, 0.34));
+}
+.section-eyebrow::after {
+  background: linear-gradient(90deg, rgba(111, 125, 103, 0.34), transparent);
 }
 @media (max-width: 640px) {
   .section-eyebrow {
     gap: 0.55rem;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.17em;
   }
   .section-eyebrow::before,
   .section-eyebrow::after {
@@ -162,46 +166,56 @@ input::placeholder, textarea::placeholder {
   opacity: 1;
   transform: none;
 }
-.reveal.visible { animation: global-reveal 1s var(--ease-out-expo) both; }
+.reveal.visible { animation: global-reveal 1s var(--ease-organic) both; }
 
 .reveal-up {
   opacity: 1;
   transform: none;
 }
-.reveal-up.visible { animation: global-reveal-up 0.85s var(--ease-out-expo) both; }
+.reveal-up.visible { animation: global-reveal-up 0.9s var(--ease-organic) both; }
 
 .reveal-blur {
   opacity: 1;
   filter: none;
   transform: none;
 }
-.reveal-blur.visible { animation: global-reveal-blur 1s var(--ease-out-expo) both; }
+.reveal-blur.visible { animation: global-reveal-blur 0.95s var(--ease-organic) both; }
 
 .reveal-scale {
   opacity: 1;
   transform: none;
 }
-.reveal-scale.visible { animation: global-reveal-scale 1.05s var(--ease-out-expo) both; }
+.reveal-scale.visible { animation: global-reveal-scale 1s var(--ease-organic) both; }
 
 .reveal-scale-x {
   transform: none;
 }
-.reveal-scale-x.visible { animation: global-reveal-scale-x 1.2s var(--ease-out-expo) both; }
+.reveal-scale-x.visible { animation: global-reveal-scale-x 1.2s var(--ease-organic) both; }
+
+/* Real stagger: elements set --motion-delay inline; animation-delay honours it
+   (transition-delay has no effect on keyframe animations). */
+.reveal.visible,
+.reveal-up.visible,
+.reveal-blur.visible,
+.reveal-scale.visible,
+.reveal-scale-x.visible {
+  animation-delay: var(--motion-delay, 0ms);
+}
 
 @keyframes global-reveal {
-  from { opacity: 0; transform: translateY(50px); }
+  from { opacity: 0; transform: translateY(26px); }
   to { opacity: 1; transform: none; }
 }
 @keyframes global-reveal-up {
-  from { opacity: 0; transform: translateY(30px); }
+  from { opacity: 0; transform: translateY(16px); }
   to { opacity: 1; transform: none; }
 }
 @keyframes global-reveal-blur {
-  from { opacity: 0; filter: blur(8px); transform: translateY(20px); }
+  from { opacity: 0; filter: blur(4px); transform: translateY(14px); }
   to { opacity: 1; filter: none; transform: none; }
 }
 @keyframes global-reveal-scale {
-  from { opacity: 0; transform: scale(0.92); }
+  from { opacity: 0; transform: scale(0.965); }
   to { opacity: 1; transform: none; }
 }
 @keyframes global-reveal-scale-x {
@@ -214,15 +228,15 @@ input::placeholder, textarea::placeholder {
   opacity: 1;
   transform: none;
 }
-.stagger-children.visible > * { animation: global-reveal-up 0.8s var(--ease-out-expo) both; }
+.stagger-children.visible > * { animation: global-reveal-up 0.85s var(--ease-organic) both; }
 .stagger-children.visible > *:nth-child(1) { animation-delay: 0ms; }
-.stagger-children.visible > *:nth-child(2) { animation-delay: 90ms; }
-.stagger-children.visible > *:nth-child(3) { animation-delay: 180ms; }
-.stagger-children.visible > *:nth-child(4) { animation-delay: 270ms; }
-.stagger-children.visible > *:nth-child(5) { animation-delay: 360ms; }
-.stagger-children.visible > *:nth-child(6) { animation-delay: 450ms; }
-.stagger-children.visible > *:nth-child(7) { animation-delay: 540ms; }
-.stagger-children.visible > *:nth-child(8) { animation-delay: 630ms; }
+.stagger-children.visible > *:nth-child(2) { animation-delay: 70ms; }
+.stagger-children.visible > *:nth-child(3) { animation-delay: 140ms; }
+.stagger-children.visible > *:nth-child(4) { animation-delay: 210ms; }
+.stagger-children.visible > *:nth-child(5) { animation-delay: 280ms; }
+.stagger-children.visible > *:nth-child(6) { animation-delay: 350ms; }
+.stagger-children.visible > *:nth-child(7) { animation-delay: 420ms; }
+.stagger-children.visible > *:nth-child(8) { animation-delay: 490ms; }
 
 /* ── Scrollbar ────────────────────────────────────────────── */
 ::-webkit-scrollbar { width: 5px; }
@@ -286,6 +300,13 @@ input::placeholder, textarea::placeholder {
 
 /* ── Reduced transparency: drop the fixed grain overlay ───── */
 @media (prefers-reduced-transparency: reduce) {
+  .page-grain {
+    display: none;
+  }
+}
+
+/* ── High contrast / forced colors: keep the type clean ───── */
+@media (prefers-contrast: more), (forced-colors: active) {
   .page-grain {
     display: none;
   }

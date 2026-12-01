@@ -682,7 +682,7 @@ const resolveHref = (href: string) => href.startsWith('/') ? href : (isHome ? hr
   }
   /* Scrolled: ink colors */
   .nav-root.is-visible .nav-link {
-    color: rgba(47, 45, 40, 0.6);
+    color: var(--color-text-muted);
     text-shadow: none;
   }
   .nav-root.is-visible .nav-link:hover,
@@ -744,7 +744,12 @@ const resolveHref = (href: string) => href.startsWith('/') ? href : (isHome ? hr
     text-transform: uppercase;
     color: rgba(245, 240, 232, 0.92);
     text-decoration: none;
-    transition: all 0.5s var(--ease-out-expo);
+    transition:
+      background-color 0.5s var(--ease-out-expo),
+      border-color 0.5s var(--ease-out-expo),
+      color 0.5s var(--ease-out-expo),
+      transform 0.5s var(--ease-out-expo),
+      box-shadow 0.5s var(--ease-out-expo);
     flex-shrink: 0;
     text-shadow: 0 1px 6px rgba(0, 0, 0, 0.12);
     position: relative;
@@ -1207,7 +1212,7 @@ const resolveHref = (href: string) => href.startsWith('/') ? href : (isHome ? hr
     font-weight: 500;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: rgba(47, 45, 40, 0.3);
+    color: var(--color-text-muted);
   }
 
   .services-grid {
@@ -1231,7 +1236,7 @@ const resolveHref = (href: string) => href.startsWith('/') ? href : (isHome ? hr
     font-weight: 500;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: rgba(47, 45, 40, 0.6);
+    color: var(--color-text-muted);
     transition: border-color 0.3s ease, background 0.3s ease, transform 0.3s var(--ease-out-expo), box-shadow 0.3s ease;
     box-shadow: 0 1px 2px rgba(47, 45, 40, 0.04);
   }
@@ -1354,7 +1359,7 @@ const resolveHref = (href: string) => href.startsWith('/') ? href : (isHome ? hr
     letter-spacing: 0.12em;
     text-transform: uppercase;
     text-align: center;
-    color: rgba(47, 45, 40, 0.45);
+    color: var(--color-text-muted);
   }
   .meta-item {
     transition: color 0.3s ease;
@@ -1527,7 +1532,7 @@ const resolveHref = (href: string) => href.startsWith('/') ? href : (isHome ? hr
     .nav-mark:hover .mark-logo { transform: none; }
     .nav-link:hover:not(.active) { transform: none; }
     .nav-root.is-visible .nav-link:hover:not(.active) {
-      color: rgba(47, 45, 40, 0.6);
+      color: var(--color-text-muted);
       transform: none;
     }
     .nav-link:hover:not(.active) .link-track { opacity: 0; }
@@ -1557,7 +1562,7 @@ const resolveHref = (href: string) => href.startsWith('/') ? href : (isHome ? hr
     .service-chip:hover .service-icon { color: rgba(111, 125, 103, 0.5); }
     .overlay-cta:hover { transform: none; box-shadow: 0 4px 18px rgba(86, 100, 90, 0.2); }
     .overlay-cta:hover svg { transform: none; }
-    .meta-item:hover { color: rgba(47, 45, 40, 0.45); }
+    .meta-item:hover { color: var(--color-text-muted); }
   }
 
   /* Preserve the island's breathing room while compensating a desktop scrollbar

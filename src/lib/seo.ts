@@ -36,6 +36,7 @@ export function buildBaseSchema(defaultImage: string): SchemaNode[] {
       { '@type': 'CollegeOrUniversity', name: 'Universidad Internacional de La Rioja', alternateName: 'UNIR' },
     ],
     knowsAbout: SITE.specialties,
+    knowsLanguage: ['es'],
     sameAs: SITE.social,
     worksFor: { '@id': SCHEMA_IDS.practice },
   };
@@ -69,6 +70,7 @@ export function buildBaseSchema(defaultImage: string): SchemaNode[] {
       { '@type': 'AdministrativeArea', name: 'Castilla-La Mancha' },
       { '@type': 'Country', name: 'España' },
     ],
+    hasMap: SITE.mapsHref,
     contactPoint: {
       '@type': 'ContactPoint',
       telephone: SITE.phone,

@@ -5,44 +5,70 @@ export interface EditorialItem {
   description: string;
 }
 
-export interface SituationItem extends EditorialItem {
+export interface InterventionArea extends EditorialItem {
   color: string;
+  href: string;
+  linkLabel: string;
 }
 
-export const situations: SituationItem[] = [
+/**
+ * Ámbitos de intervención respaldados por el contenido profesional ya
+ * existente en la web. Cada entrada apunta a un artículo publicado para que
+ * la persona pueda profundizar antes de decidir si consulta.
+ */
+export const interventionAreas: InterventionArea[] = [
   {
     number: '01',
-    label: 'ALERTA',
-    title: 'Vives en alerta constante.',
+    label: 'Ansiedad',
+    title: 'Cuando la alerta no se apaga.',
     description:
-      'El ruido mental no se apaga, notas tensión en el cuerpo o tienes la sensación de que algo malo puede ocurrir en cualquier momento.',
-    color: '122, 138, 138',
+      'Preocupación constante, tensión, insomnio o esa sensación de que algo malo puede pasar. Podemos entender qué mantiene la alerta y qué recursos pueden ayudarte a regularla.',
+    color: '111, 125, 103',
+    href: '/blog/ansiedad-ciudad-real',
+    linkLabel: 'Leer sobre ansiedad',
   },
   {
     number: '02',
-    label: 'DESÁNIMO',
-    title: 'Te cuesta encontrar la motivación.',
+    label: 'Trauma',
+    title: 'Experiencias que siguen presentes.',
     description:
-      'La apatía, el desinterés o la tristeza hacen que incluso aquello que antes disfrutabas requiera demasiado esfuerzo.',
+      'Recuerdos, imágenes o situaciones que activan una respuesta intensa mucho después. El trabajo con trauma se plantea con preparación, ritmo y seguridad.',
     color: '184, 168, 138',
+    href: '/blog/emdr-ciudad-real',
+    linkLabel: 'Entender el trauma y el EMDR',
   },
   {
     number: '03',
-    label: 'RELACIONES',
-    title: 'Tus relaciones te agotan o te duelen.',
+    label: 'Duelo',
+    title: 'Una ausencia que cambia el día a día.',
     description:
-      'Te cuesta poner límites, temes el rechazo o vuelves a encontrarte en vínculos marcados por el conflicto, la dependencia o la culpa.',
-    color: '138, 154, 137',
+      'Tristeza, rabia, culpa, bloqueo o la sensación de no saber cómo seguir. No hay un calendario único para el duelo; sí un espacio para acompañarlo.',
+    color: '122, 138, 138',
+    href: '/blog/duelo-perdida-ciudad-real',
+    linkLabel: 'Leer sobre el duelo',
   },
   {
     number: '04',
-    label: 'PASADO',
-    title: 'El pasado sigue condicionando tu presente.',
+    label: 'Autoestima',
+    title: 'La relación que tienes contigo.',
     description:
-      'Algunas experiencias regresan en forma de bloqueo, hipervigilancia, culpa o un vacío que no sabes explicar.',
+      'Autocrítica, comparación, miedo a equivocarte o dificultad para reconocer lo que necesitas. Exploramos una relación más justa y menos exigente contigo.',
+    color: '138, 154, 137',
+    href: '/blog/autoestima-ciudad-real',
+    linkLabel: 'Leer sobre autoestima',
+  },
+  {
+    number: '05',
+    label: 'Regulación',
+    title: 'Emociones que desbordan.',
+    description:
+      'Cuando la emoción llega con demasiada intensidad o cuesta volver a la calma. Exploramos herramientas que puedas usar también fuera de sesión.',
     color: '168, 138, 122',
+    href: '/blog/mindfulness-regulacion-ciudad-real',
+    linkLabel: 'Leer sobre regulación emocional',
   },
 ];
+
 
 export interface TherapyAspect extends EditorialItem {
   color: string;
@@ -54,7 +80,7 @@ export const therapyAspects: TherapyAspect[] = [
     label: 'SEGURIDAD',
     title: 'Un espacio libre de juicio.',
     description:
-      'Hablar con libertad, sin miedo al juicio ni a tener que justificar lo que sientes. Un lugar donde puedes expresarte con calma y sentirte escuchada de verdad.',
+      'Hablar con libertad, sin miedo al juicio ni a tener que justificar lo que sientes. Un lugar donde puedes expresarte con calma y sentir que te escuchan de verdad.',
     color: '111, 125, 103',
   },
   {
@@ -70,7 +96,7 @@ export const therapyAspects: TherapyAspect[] = [
     label: 'REGULACIÓN',
     title: 'Herramientas para tus emociones.',
     description:
-      'Incorporar recursos prácticos para calmar la ansiedad y responder distinto a lo que sientes. Herramientas que puedas usar también fuera de sesión.',
+      'Incorporar recursos prácticos para calmar la ansiedad y responder de otra manera a lo que sientes. Herramientas que puedas usar también fuera de sesión.',
     color: '138, 154, 137',
   },
   {

@@ -2,11 +2,13 @@
 import Layout from '../layouts/Layout.astro';
 import Navigation from '../components/Navigation.astro';
 import Hero from '../components/Hero.astro';
+import EnQuePuedoAyudarte from '../components/EnQuePuedoAyudarte.astro';
 import Servicios from '../components/Servicios.astro';
 import SobreMi from '../components/SobreMi.astro';
 import QuePodemosTrabajar from '../components/QuePodemosTrabajar.astro';
 import Proceso from '../components/Proceso.astro';
 import BlogSection from '../components/BlogSection.astro';
+import PrimeraSesion from '../components/PrimeraSesion.astro';
 import FAQ from '../components/FAQ.astro';
 import Contacto from '../components/Contacto.astro';
 import Footer from '../components/Footer.astro';
@@ -38,11 +40,14 @@ const homeSchema = {
     mainEntity: { '@id': `${SITE.url}/#preguntas-frecuentes` },
   }}
   schema={homeSchema}
-  preconnectUnsplash
 >
   <Navigation />
   <main id="main-content" tabindex="-1">
     <Hero />
+
+    <EnQuePuedoAyudarte />
+
+    <SectionDivider variant="wave" fromColor="#f2ede4" toColor="#fffdfa" />
 
     <Servicios />
 
@@ -63,8 +68,13 @@ const homeSchema = {
 
     <BlogSection />
 
-    <!-- Parchment to white-warm -->
-    <SectionDivider variant="valley" fromColor="#f2efe8" toColor="var(--white-warm)" />
+    <!-- Parchment to the practical first-session band -->
+    <SectionDivider variant="wave" fromColor="#f2efe8" toColor="#f7f3ec" />
+
+    <PrimeraSesion />
+
+    <!-- First-session band to white-warm -->
+    <SectionDivider variant="valley" fromColor="#ece6da" toColor="var(--white-warm)" />
 
     <FAQ />
 

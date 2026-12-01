@@ -6,7 +6,7 @@ import Container from '../components/ui/Container.astro';
 ---
 
 <Layout
-  title="Página no encontrada | Lucía Millán Psicología"
+  title="Página no encontrada | Lucía Millán"
   description="La página que buscas no existe o ha cambiado de dirección. Vuelve al inicio o consulta el blog de psicología."
   canonical="/404"
   noindex
@@ -33,13 +33,20 @@ import Container from '../components/ui/Container.astro';
     place-items: center;
     padding: 10rem var(--content-padding-x) 7rem;
     text-align: center;
-    background: var(--parchment);
+    background:
+      radial-gradient(ellipse at 18% 8%, rgba(223, 228, 216, 0.32), transparent 36%),
+      radial-gradient(ellipse at 86% 24%, rgba(184, 168, 138, 0.1), transparent 34%),
+      linear-gradient(180deg, var(--parchment), var(--cream));
   }
   .not-found__code {
-    margin: 0 0 0.5rem;
+    margin: 0 0 0.7rem;
     color: var(--sage-dark);
-    font-size: var(--type-meta);
-    letter-spacing: 0.35em;
+    font-family: var(--font-display);
+    font-size: clamp(2.75rem, 6vw, 6rem);
+    font-weight: 400;
+    line-height: 0.8;
+    letter-spacing: -0.03em;
+    opacity: 0.22;
   }
   h1 {
     margin: 0;
@@ -48,12 +55,15 @@ import Container from '../components/ui/Container.astro';
     font-size: var(--type-page-title);
     font-weight: 400;
     line-height: 1.05;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
   }
   .not-found > :global(.container) > p:not(.not-found__code) {
     max-width: 52ch;
     margin: 1.25rem auto 0;
-    color: var(--ink-soft);
+    color: var(--color-text-secondary);
     line-height: 1.7;
+    text-wrap: pretty;
   }
   .not-found__actions {
     display: flex;
@@ -73,12 +83,31 @@ import Container from '../components/ui/Container.astro';
     font-size: var(--type-meta);
     letter-spacing: 0.12em;
     text-transform: uppercase;
+    transition: transform 0.35s var(--ease-organic), background 0.35s ease, color 0.35s ease;
+  }
+  .not-found__actions a:hover {
+    transform: translateY(-2px);
   }
   .not-found__primary {
     color: var(--white-warm);
     background: var(--sage-dark);
   }
+  .not-found__primary:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+  }
   .not-found__secondary {
     color: var(--sage-dark);
+  }
+  .not-found__secondary:hover {
+    background: rgba(111, 125, 103, 0.08);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .not-found__actions a {
+      transition: none;
+    }
+    .not-found__actions a:hover {
+      transform: none;
+    }
   }
 </style>

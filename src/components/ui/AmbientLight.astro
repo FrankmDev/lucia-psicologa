@@ -20,7 +20,13 @@ const { class: className = '', color = 'rgba(196,170,148,0.06)' } = Astro.props;
     z-index: 1;
     transform: translate3d(var(--light-x, 0), var(--light-y, 0), 0) translate(-50%, -50%);
     transition: transform 0.4s ease-out;
-    will-change: transform;
+  }
+
+  /* Only promote to a compositor layer where the pointer effect actually runs. */
+  @media (hover: hover) and (pointer: fine) {
+    .ambient-light {
+      will-change: transform;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

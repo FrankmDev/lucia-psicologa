@@ -35,15 +35,31 @@ const contactQuestions = [
       'No hace falta compartir detalles de salud para consultar disponibilidad. WhatsApp, email y Doctoralia son servicios externos con sus propias políticas; puedes leer cómo se trata la información de esta web en la política de privacidad.',
   },
 ];
+
+const contactFaqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  '@id': `${SITE.url}/contacto#preguntas-frecuentes`,
+  mainEntity: contactQuestions.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.answer,
+    },
+  })),
+};
 ---
 
 <Layout
-  title="Pedir cita con una psicóloga en Ciudad Real y online | Lucía Millán"
-  description="Consulta disponibilidad o reserva una cita con Lucía Millán, psicóloga general sanitaria colegiada en Ciudad Real. Terapia individual para adultos, presencial y online."
+  title="Cita con psicóloga en Ciudad Real | Lucía Millán"
+  description="Consulta disponibilidad o reserva cita con Lucía Millán, psicóloga general sanitaria colegiada en Ciudad Real. Terapia individual presencial y online."
   pageType="ContactPage"
   pageSchema={{
     about: { '@id': SCHEMA_IDS.person },
+    mainEntity: { '@id': `${SITE.url}/contacto#preguntas-frecuentes` },
   }}
+  schema={contactFaqSchema}
 >
   <Navigation />
 
@@ -63,9 +79,9 @@ const contactQuestions = [
           class="contact-portrait"
         />
         <p class="contact-eyebrow">Lucía Millán Jiménez · Psicología general sanitaria</p>
-        <h1 id="contact-title">Consulta disponibilidad o reserva una cita.</h1>
+        <h1 id="contact-title">Reserva tu primera sesión con una psicóloga en Ciudad Real.</h1>
         <p class="contact-lead">
-          Terapia individual para adultos, presencial en Ciudad Real y online. Puedes reservar directamente o preguntar primero lo que necesites saber.
+          Terapia individual para adultos, presencial en Ciudad Real y online. Puedes reservar directamente o preguntar antes lo que necesites saber.
         </p>
 
         <div class="contact-primary-actions" aria-label="Opciones para pedir cita">
@@ -149,6 +165,8 @@ const contactQuestions = [
           ))}
         </div>
         <p class="first-session-link">
+          <a href="/#tu-primera-sesion">Cómo empezar en tres pasos</a>
+          <span aria-hidden="true">·</span>
           <a href={ACTIONS.firstSession.href}>{ACTIONS.firstSession.label}</a>
         </p>
       </section>

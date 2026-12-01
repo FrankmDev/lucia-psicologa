@@ -16,6 +16,8 @@ const blog = defineCollection({
     excerpt: z.string(),
     imageAlt: z.string(),
     keywords: z.array(z.string()),
+    status: z.enum(['published', 'draft']).default('published'),
+    pendingApprovals: z.array(z.string()).default([]),
     sources: z.array(z.object({
       title: z.string(),
       publisher: z.string(),

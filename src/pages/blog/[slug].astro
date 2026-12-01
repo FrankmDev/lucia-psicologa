@@ -11,13 +11,13 @@ import FloatOrb from '../../components/ui/FloatOrb.astro';
 import InkBlob from '../../components/ui/InkBlob.astro';
 import BotanicalSVG from '../../components/ui/BotanicalSVG.astro';
 import Container from '../../components/ui/Container.astro';
-import { getArticleImage, getArticleImageSrcSet, getRelatedArticles, type BlogArticle } from '../../data/blog';
+import { getArticleImage, getArticleImageSrcSet, getPublishedArticles, getRelatedArticles, type BlogArticle } from '../../data/blog';
 import { SITE } from '../../data/site';
 import { ACTIONS } from '../../data/conversion';
 import { absoluteUrl, buildBreadcrumbSchema, SCHEMA_IDS } from '../../lib/seo';
 
 export const getStaticPaths = (async () => {
-  const articles = await getCollection('blog');
+  const articles = getPublishedArticles(await getCollection('blog'));
   return articles.map((article) => ({
     params: { slug: article.id },
     props: { article },
@@ -25,7 +25,7 @@ export const getStaticPaths = (async () => {
 }) satisfies GetStaticPaths;
 
 const { article } = Astro.props;
-const articles = await getCollection('blog');
+const articles = getPublishedArticles(await getCollection('blog'));
 const articleData = article.data;
 const articleSlug = article.id;
 const { Content } = await render(article);
@@ -35,7 +35,14 @@ const related = [...new Set([
 ])]
   .map((slug) => articles.find((candidate) => candidate.id === slug))
   .filter((candidate): candidate is BlogArticle => Boolean(candidate))
-  .slice(0, 2);
+  .slice(0, 3);
+const relatedCards = await Promise.all(
+  related.map(async (relatedArticle) => ({
+    article: relatedArticle,
+    src: await getArticleImage(relatedArticle.id, 800, 600),
+    srcset: await getArticleImageSrcSet(relatedArticle.id, [480, 800, 1200]),
+  })),
+);
 
 const formattedDate = new Date(`${articleData.dateISO}T00:00:00Z`).toLocaleDateString('es-ES', {
   year: 'numeric',
@@ -50,8 +57,15 @@ const formattedModifiedDate = new Date(`${articleData.modifiedISO}T00:00:00Z`).t
   timeZone: 'UTC',
 });
 
-const heroImage = getArticleImage(articleSlug, 1800, 1200);
-const pullQuote = articleData.excerpt;
+const heroImage = await getArticleImage(articleSlug, 1800, 1200);
+const heroSrcSet = await getArticleImageSrcSet(articleSlug, [720, 1120, 1600, 1800], 3 / 2);
+const ogImage = await getArticleImage(articleSlug, 1200, 630, 'jpg', 72);
+const schemaImages = await Promise.all([
+  getArticleImage(articleSlug, 1200, 1200, 'jpg', 72),
+  getArticleImage(articleSlug, 1200, 900, 'jpg', 72),
+  getArticleImage(articleSlug, 1200, 675, 'jpg', 72),
+]);
+const pullQuote = articleData.metaDescription;
 const articleURL = absoluteUrl(`/blog/${articleSlug}`);
 const articleId = `${articleURL}#articulo`;
 const wordCount = (article.body ?? '')
@@ -66,11 +80,7 @@ const articleSchema = [
     '@id': articleId,
     headline: articleData.title,
     description: articleData.metaDescription,
-    image: [
-      getArticleImage(articleSlug, 1200, 1200),
-      getArticleImage(articleSlug, 1200, 900),
-      getArticleImage(articleSlug, 1200, 675),
-    ],
+    image: schemaImages,
     datePublished: articleData.dateISO,
     dateModified: articleData.modifiedISO,
     author: { '@id': SCHEMA_IDS.person },
@@ -99,10 +109,10 @@ const articleSchema = [
 <Layout
   title={articleData.metaTitle}
   description={articleData.metaDescription}
-  image={heroImage}
+  image={ogImage}
   imageAlt={articleData.imageAlt}
-  imageWidth={1800}
-  imageHeight={1200}
+  imageWidth={1200}
+  imageHeight={630}
   type="article"
   publishedTime={articleData.dateISO}
   modifiedTime={articleData.modifiedISO}
@@ -112,7 +122,6 @@ const articleSchema = [
     breadcrumb: { '@id': `${articleURL}#breadcrumb` },
   }}
   schema={articleSchema}
-  preconnectUnsplash
 >
   <Navigation />
 
@@ -148,7 +157,7 @@ const articleSchema = [
           </div>
 
           <h1 id="article-title" class="article-title">{articleData.title}</h1>
-          <p class="article-deck">{articleData.metaDescription}</p>
+          <p class="article-deck">{articleData.excerpt}</p>
 
           <div class="article-actions">
             <a href={ACTIONS.contact.href} class="article-btn article-btn--solid">
@@ -165,8 +174,8 @@ const articleSchema = [
 
         <figure class="article-hero__media" data-article-image>
           <img
-            src={getArticleImage(articleSlug, 1200, 800)}
-            srcset={getArticleImageSrcSet(articleSlug, [720, 1120, 1600, 1800], 3 / 2)}
+            src={heroImage}
+            srcset={heroSrcSet}
             sizes="(max-width: 640px) 90vw, 1120px"
             alt={articleData.imageAlt}
             width="1800"
@@ -181,7 +190,7 @@ const articleSchema = [
 
       <!-- Reading area -->
       <section class="article-reading">
-        <Container maxWidth="820px">
+        <Container maxWidth="1120px">
           <div class="article-reading__inner">
             <div class="article-aside" aria-label="Resumen del artículo">
               <div class="article-aside__panel">
@@ -218,6 +227,16 @@ const articleSchema = [
                   ))}
                 </ul>
               </section>
+
+              <div class="article-back">
+                <a href="/blog">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                    <path d="M11 7H1m4-4L1 7l4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span>Volver al blog</span>
+                </a>
+                <a href={ACTIONS.contact.href}>{ACTIONS.contact.label}</a>
+              </div>
             </div>
           </div>
         </Container>
@@ -251,12 +270,12 @@ const articleSchema = [
             </div>
 
             <div class="article-related__grid">
-              {related.map(relatedArticle => (
+              {relatedCards.map(({ article: relatedArticle, src, srcset }) => (
                 <a href={`/blog/${relatedArticle.id}`} class="related-card">
                   <figure>
                     <img
-                      src={getArticleImage(relatedArticle.id, 800, 600)}
-                      srcset={getArticleImageSrcSet(relatedArticle.id, [480, 800, 1200])}
+                      src={src}
+                      srcset={srcset}
                       sizes="(max-width: 640px) 90vw, 390px"
                       alt={relatedArticle.data.imageAlt}
                       width="1200"
@@ -344,12 +363,12 @@ const articleSchema = [
     font-weight: 400;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: rgba(122,101,88,0.58);
+    color: var(--color-text-muted);
     margin-bottom: 1.6rem;
   }
 
   .article-breadcrumb a {
-    color: rgba(122,101,88,0.72);
+    color: var(--color-text-secondary);
     transition: color 0.4s ease;
   }
 
@@ -368,13 +387,23 @@ const articleSchema = [
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 0.62rem;
-    margin-bottom: 1.25rem;
+    gap: 0.55rem;
+    margin-bottom: 1.15rem;
     font-size: var(--type-micro);
-    font-weight: 400;
-    letter-spacing: 0.18em;
+    font-weight: 500;
+    letter-spacing: 0.15em;
     text-transform: uppercase;
-    color: var(--taupe);
+    color: var(--color-text-muted);
+  }
+
+  .article-hero__meta span:first-child {
+    color: var(--color-accent-deep);
+  }
+
+  .article-hero__meta span:nth-child(n + 4) {
+    color: var(--color-text-muted);
+    letter-spacing: 0.08em;
+    text-transform: none;
   }
 
   .article-title {
@@ -395,7 +424,7 @@ const articleSchema = [
     font-size: var(--type-lead);
     font-weight: 300;
     line-height: 1.75;
-    color: rgba(61,48,40,0.78);
+    color: var(--color-text-secondary);
   }
 
   .article-actions {
@@ -426,13 +455,14 @@ const articleSchema = [
     background: var(--ink);
     border: 1px solid var(--ink);
     color: var(--white-warm);
-    box-shadow: 0 18px 46px rgba(42,31,26,0.13);
+    box-shadow: var(--shadow-accent);
   }
 
   .article-btn--solid:hover {
     transform: translateY(-3px);
-    background: var(--taupe-dark);
-    border-color: var(--taupe-dark);
+    background: var(--ink-soft);
+    border-color: var(--ink-soft);
+    box-shadow: 0 0.75rem 1.9rem rgba(47,45,40,0.16);
   }
 
   .article-btn--ghost {
@@ -467,7 +497,7 @@ const articleSchema = [
     border-radius: 4px;
     border: 1px solid rgba(196,170,148,0.18);
     background: var(--cream-warm);
-    box-shadow: 0 28px 90px rgba(42,31,26,0.11);
+    box-shadow: 0 1.5rem 4.5rem rgba(42,31,26,0.08);
   }
 
   .article-hero__media img {
@@ -508,11 +538,17 @@ const articleSchema = [
   }
 
   .article-reading__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+    gap: clamp(2.5rem, 6vw, 5.5rem);
+    align-items: start;
     padding: 5rem 0 7rem;
   }
 
   .article-aside {
-    margin-bottom: 4rem;
+    position: sticky;
+    top: calc(var(--site-header-height, 4rem) + 1.8rem);
+    margin-bottom: 0;
   }
 
   .article-aside__panel {
@@ -536,7 +572,7 @@ const articleSchema = [
     gap: 0.15rem;
     margin-top: 1.35rem;
     font-size: var(--type-meta);
-    color: rgba(122,101,88,0.74);
+    color: var(--color-text-muted);
   }
 
   .article-byline > span {
@@ -563,7 +599,7 @@ const articleSchema = [
     font-weight: 400;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: var(--taupe-dark);
+    color: var(--color-accent-deep);
     border-bottom: 1px solid rgba(122,101,88,0.32);
     transition: color 0.4s ease, border-color 0.4s ease;
   }
@@ -576,10 +612,12 @@ const articleSchema = [
   /* ===== ARTICLE CONTENT ===== */
   .article-main {
     min-width: 0;
+    max-width: 46rem;
   }
 
   .article-content {
     min-width: 0;
+    max-width: 72ch;
     font-family: var(--font-body);
     color: var(--ink-soft);
     font-size: var(--type-lead);
@@ -634,13 +672,13 @@ const articleSchema = [
   }
 
   .article-content em {
-    color: var(--taupe-dark);
+    color: var(--color-text-muted);
   }
 
   .article-content a {
-    color: var(--taupe-dark);
+    color: var(--color-accent-deep);
     text-decoration: underline;
-    text-decoration-color: rgba(122,101,88,0.3);
+    text-decoration-color: rgba(111,125,103,0.35);
     text-decoration-thickness: 1px;
     text-underline-offset: 4px;
     transition: color 0.35s ease, text-decoration-color 0.35s ease;
@@ -715,7 +753,7 @@ const articleSchema = [
     font-style: normal;
     font-weight: 400;
     letter-spacing: 0.08em;
-    color: rgba(122,101,88,0.72);
+    color: var(--color-text-muted);
   }
 
   /* Scroll reveal */
@@ -756,7 +794,7 @@ const articleSchema = [
     margin-top: 3.5rem;
     padding: 1.35rem 1.5rem;
     border: 1px solid rgba(196,170,148,0.2);
-    border-left: 3px solid rgba(107,125,106,0.55);
+    border-left: 1px solid rgba(107,125,106,0.55);
     border-radius: 4px;
     background: rgba(255,253,249,0.48);
     color: var(--ink-soft);
@@ -820,8 +858,44 @@ const articleSchema = [
   }
 
   .article-sources small {
-    color: var(--taupe-dark);
+    color: var(--color-text-muted);
     font-size: var(--type-caption);
+  }
+
+  .article-back {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.8rem 1.5rem;
+    margin-top: 2.4rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid rgba(196,170,148,0.2);
+  }
+
+  .article-back a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    color: var(--color-text-secondary);
+    font-size: var(--type-meta);
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: color 0.3s ease, gap 0.35s var(--ease-organic);
+  }
+
+  .article-back a:hover {
+    gap: 0.7rem;
+    color: var(--ink);
+  }
+
+  .article-back a:last-child {
+    text-decoration: underline;
+    text-decoration-color: rgba(122,101,88,0.3);
+    text-underline-offset: 0.22em;
   }
 
   /* ===== FINAL CTA ===== */
@@ -861,7 +935,7 @@ const articleSchema = [
     font-size: var(--type-body);
     font-weight: 300;
     line-height: 1.7;
-    color: rgba(61,48,40,0.72);
+    color: var(--color-text-secondary);
   }
 
   /* ===== RELATED ===== */
@@ -896,7 +970,7 @@ const articleSchema = [
     font-weight: 400;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: var(--taupe-dark);
+    color: var(--color-accent-deep);
     border-bottom: 1px solid rgba(122,101,88,0.32);
     transition: color 0.4s ease, border-color 0.4s ease;
   }
@@ -908,7 +982,7 @@ const articleSchema = [
 
   .article-related__grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.5rem;
   }
 
@@ -976,7 +1050,7 @@ const articleSchema = [
     font-weight: 400;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: rgba(122, 101, 88, 0.55);
+    color: var(--color-text-muted);
   }
 
   .related-card h3 {
@@ -988,7 +1062,7 @@ const articleSchema = [
     line-height: 1.15;
     letter-spacing: -0.02em;
     color: var(--ink);
-    max-width: 14ch;
+    max-width: none;
     transition: transform 0.45s var(--ease-out-expo), color 0.35s ease;
   }
 
@@ -1002,8 +1076,7 @@ const articleSchema = [
     font-size: var(--type-caption);
     font-weight: 300;
     line-height: 1.65;
-    color: var(--ink-soft);
-    opacity: 0.68;
+    color: var(--color-text-muted);
     transition: color 0.35s ease, transform 0.45s var(--ease-out-expo);
   }
 
@@ -1015,6 +1088,20 @@ const articleSchema = [
   @media (max-width: 980px) {
     .article-page {
       padding-top: 7.5rem;
+    }
+
+    .article-reading__inner {
+      grid-template-columns: 1fr;
+      gap: 2.4rem;
+    }
+
+    .article-aside {
+      position: static;
+      margin-bottom: 0;
+    }
+
+    .article-main {
+      max-width: 46rem;
     }
 
     .article-final-cta__inner {
@@ -1151,6 +1238,18 @@ const articleSchema = [
     .article-editorial-note,
     .article-sources a {
       padding: 1rem;
+    }
+
+    .article-back {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-top: 1.8rem;
+    }
+
+    .article-back a {
+      min-height: 2.4rem;
+      font-size: var(--type-micro);
     }
 
     .article-final-cta {

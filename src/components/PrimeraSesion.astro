@@ -1,0 +1,410 @@
+---
+import Container from './ui/Container.astro';
+import GrainOverlay from './ui/GrainOverlay.astro';
+import AmbientLight from './ui/AmbientLight.astro';
+import FloatOrb from './ui/FloatOrb.astro';
+import { ACTIONS } from '../data/conversion';
+
+const steps = [
+  {
+    number: '01',
+    title: 'Consulta la disponibilidad',
+    text: 'Puedes revisar el calendario de Doctoralia o escribir para preguntar por las opciones actuales antes de decidir.',
+  },
+  {
+    number: '02',
+    title: 'Elige fecha y modalidad',
+    text: 'Reserva la cita en Doctoralia y selecciona la modalidad que prefieras: presencial en Ciudad Real u online.',
+  },
+  {
+    number: '03',
+    title: 'Empieza con calma',
+    text: 'En la primera sesión hablamos de lo que te trae y de lo que necesitas. No tienes que contarlo todo ni saber exactamente qué te pasa.',
+  },
+];
+---
+
+<section id="tu-primera-sesion" class="first-session" aria-labelledby="first-session-title">
+  <GrainOverlay opacity={0.012} />
+  <AmbientLight color="rgba(255,255,255,0.2)" />
+  <FloatOrb size={300} top="-16%" right="-6%" color="rgba(141,151,132,0.1)" blur={135} animation="float-1" />
+  <FloatOrb size={200} bottom="4%" left="-6%" color="rgba(216,211,200,0.2)" opacity={0.28} blur={105} animation="float-2" />
+
+  <Container maxWidth="1480px" padding="0 var(--content-padding-x)">
+    <div class="first-session__shell">
+      <header class="first-session__intro reveal-blur" data-delay="80">
+        <span class="section-eyebrow">Tu primera sesión</span>
+        <h2 id="first-session-title">Empezar es más sencillo de lo que parece.</h2>
+        <p>
+          No necesitas tenerlo todo claro ni preparar una explicación perfecta. Solo hace falta dar el primer paso y elegir el formato que te resulte más cómodo.
+        </p>
+
+        <div class="first-session__actions">
+          <a href={ACTIONS.booking.href} class="first-session__cta" target="_blank" rel="noopener noreferrer">
+            <span>{ACTIONS.booking.label}</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+          <a href={ACTIONS.availability.href} class="first-session__alt">
+            <span>{ACTIONS.availability.label}</span>
+            <span class="first-session__alt-line" aria-hidden="true"></span>
+          </a>
+        </div>
+
+        <p class="first-session__note">
+          Si prefieres preguntar antes, puedes hacerlo sin compartir información clínica en el primer mensaje.
+        </p>
+      </header>
+
+      <ol class="first-session__steps" aria-label="Pasos para empezar la terapia">
+        {steps.map((step, index) => (
+          <li class="first-session__step reveal-up" style={`--motion-delay: ${180 + index * 90}ms`}>
+            <span class="first-session__number" aria-hidden="true">{step.number}</span>
+            <div class="first-session__step-body">
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </div>
+            <span class="first-session__step-rule" aria-hidden="true"></span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </Container>
+</section>
+
+<style>
+  .first-session {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: var(--section-py--generous) 0;
+    scroll-margin-top: clamp(4rem, 8vh, 6rem);
+    background:
+      radial-gradient(circle at 12% 10%, rgba(255, 255, 255, 0.9), transparent 30%),
+      radial-gradient(circle at 88% 18%, rgba(223, 228, 216, 0.5), transparent 30%),
+      radial-gradient(circle at 52% 94%, rgba(184, 168, 138, 0.11), transparent 32%),
+      linear-gradient(180deg, #f7f3ec 0%, #f1ece2 56%, #ece6da 100%);
+  }
+
+  .first-session::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(rgba(78, 74, 66, 0.014) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(78, 74, 66, 0.01) 1px, transparent 1px);
+    background-size: 7.5rem 7.5rem;
+    mask-image: radial-gradient(circle at 50% 40%, #000 0%, transparent 72%);
+    opacity: 0.55;
+  }
+
+  .first-session__shell {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(2.5rem, 6vw, 6rem);
+    align-items: center;
+  }
+
+  .first-session__intro {
+    max-width: 35rem;
+  }
+
+  .first-session__intro h2 {
+    max-width: 34rem;
+    margin: 1rem 0 1.1rem;
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-size: var(--type-section-title);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  .first-session__intro > p {
+    max-width: 38rem;
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: var(--type-lead);
+    line-height: 1.78;
+    text-wrap: pretty;
+  }
+
+  .first-session__actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem 1.6rem;
+    margin-top: 1.9rem;
+  }
+
+  .first-session__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    min-height: 3.1rem;
+    padding: 0.85rem 1.45rem;
+    border: 1px solid rgba(86, 100, 90, 0.24);
+    border-radius: 999px;
+    background: var(--grad-accent);
+    color: #fbf8f1;
+    font-size: var(--type-caption);
+    font-weight: 500;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
+    text-decoration: none;
+    box-shadow: var(--shadow-accent);
+    transition: transform 0.45s var(--ease-organic), box-shadow 0.45s ease, background 0.35s ease;
+  }
+
+  .first-session__cta:hover {
+    transform: translateY(-2px);
+    background: var(--grad-accent-hover);
+    box-shadow: var(--shadow-accent-lift);
+  }
+
+  .first-session__cta svg {
+    transition: transform 0.4s var(--ease-organic);
+  }
+
+  .first-session__cta:hover svg {
+    transform: translateX(3px);
+  }
+
+  .first-session__alt {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-height: 2.75rem;
+    color: var(--color-accent-deep);
+    font-size: var(--type-meta);
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  .first-session__alt-line {
+    display: block;
+    width: 2.2rem;
+    height: 1px;
+    background: rgba(111, 125, 103, 0.35);
+    transform-origin: left;
+    transition: transform 0.4s var(--ease-organic), background 0.35s ease;
+  }
+
+  .first-session__alt:hover .first-session__alt-line {
+    transform: scaleX(1.25);
+    background: rgba(111, 125, 103, 0.6);
+  }
+
+  .first-session__note {
+    max-width: 34rem;
+    margin: 1.1rem 0 0;
+    color: var(--color-text-muted);
+    font-size: var(--type-body-sm);
+    line-height: 1.65;
+    text-wrap: pretty;
+  }
+
+  .first-session__steps {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .first-session__steps::before {
+    content: '';
+    position: absolute;
+    top: 0.8rem;
+    bottom: 0.8rem;
+    left: 1.55rem;
+    width: 1px;
+    background: linear-gradient(
+      180deg,
+      transparent,
+      rgba(111, 125, 103, 0.22) 10%,
+      rgba(111, 125, 103, 0.22) 90%,
+      transparent
+    );
+    pointer-events: none;
+  }
+
+  .first-session__step {
+    position: relative;
+    display: grid;
+    grid-template-columns: 3.1rem minmax(0, 1fr);
+    gap: clamp(1rem, 2vw, 1.45rem);
+    align-items: start;
+    padding: clamp(1.1rem, 2vw, 1.5rem) 0;
+  }
+
+  .first-session__step + .first-session__step {
+    border-top: 1px solid rgba(111, 125, 103, 0.11);
+  }
+
+  .first-session__number {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.1rem;
+    height: 3.1rem;
+    border: 1px solid rgba(111, 125, 103, 0.2);
+    border-radius: 50%;
+    background: rgba(250, 247, 240, 0.92);
+    color: var(--color-accent-deep);
+    font-family: var(--font-display);
+    font-size: var(--type-card-title);
+    font-weight: 400;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    transition: transform 0.45s var(--ease-organic), border-color 0.35s ease, color 0.35s ease;
+  }
+
+  .first-session__step:hover .first-session__number {
+    transform: scale(1.05);
+    border-color: rgba(111, 125, 103, 0.38);
+    color: var(--color-ink);
+  }
+
+  .first-session__step-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-top: 0.15rem;
+  }
+
+  .first-session__step-body h3 {
+    margin: 0;
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-size: var(--type-subsection-title);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .first-session__step-body p {
+    max-width: 44ch;
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: var(--type-body-sm);
+    line-height: 1.68;
+    text-wrap: pretty;
+  }
+
+  .first-session__step-rule {
+    position: absolute;
+    right: 0;
+    bottom: -0.5px;
+    width: min(9rem, 38%);
+    height: 1px;
+    background: linear-gradient(90deg, rgba(111, 125, 103, 0.38), transparent);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.6s var(--ease-organic);
+  }
+
+  .first-session__step:hover .first-session__step-rule {
+    transform: scaleX(1);
+  }
+
+  @media (max-width: 1020px) {
+    .first-session__shell {
+      grid-template-columns: 1fr;
+      gap: 2.8rem;
+    }
+
+    .first-session__intro {
+      max-width: 46rem;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .first-session {
+      padding: 4.8rem 0 5.8rem;
+    }
+
+    .first-session__intro h2 {
+      font-size: var(--type-section-title-sm);
+      line-height: 1.02;
+      letter-spacing: -0.025em;
+    }
+
+    .first-session__intro > p {
+      font-size: var(--type-body);
+      line-height: 1.68;
+    }
+
+    .first-session__actions {
+      align-items: stretch;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .first-session__cta {
+      width: 100%;
+      min-height: 3rem;
+      font-size: var(--type-meta);
+      letter-spacing: 0.15em;
+    }
+
+    .first-session__alt {
+      justify-content: center;
+      min-height: 2.6rem;
+    }
+
+    .first-session__steps::before {
+      left: 1.3rem;
+    }
+
+    .first-session__step {
+      grid-template-columns: 2.6rem minmax(0, 1fr);
+      gap: 0.9rem;
+      padding: 1.05rem 0;
+    }
+
+    .first-session__number {
+      width: 2.6rem;
+      height: 2.6rem;
+      font-size: var(--type-body);
+    }
+
+    .first-session__step-body h3 {
+      font-size: var(--type-card-title-lg);
+    }
+
+    .first-session__step-body p {
+      font-size: var(--type-card-body);
+      line-height: 1.6;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .first-session__cta,
+    .first-session__cta svg,
+    .first-session__alt-line,
+    .first-session__number,
+    .first-session__step-rule {
+      transition: none;
+    }
+
+    .first-session__cta:hover,
+    .first-session__step:hover .first-session__number {
+      transform: none;
+    }
+  }
+</style>

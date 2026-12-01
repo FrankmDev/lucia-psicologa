@@ -1,41 +1,82 @@
 import type { CollectionEntry } from 'astro:content';
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
+import emdrImage from '../assets/blog/emdr-ciudad-real.jpg';
+import dueloImage from '../assets/blog/duelo-perdida-ciudad-real.jpg';
+import mindfulnessImage from '../assets/blog/mindfulness-regulacion-ciudad-real.jpg';
+import ansiedadImage from '../assets/blog/ansiedad-ciudad-real.jpg';
+import primeraConsultaImage from '../assets/blog/primera-consulta-ciudad-real.jpg';
+import autoestimaImage from '../assets/blog/autoestima-ciudad-real.jpg';
+import comoSaberImage from '../assets/blog/como-saber-si-necesito-ir-al-psicologo.jpg';
+import estresImage from '../assets/blog/estres-laboral-agotamiento-emocional.jpg';
+import limitesImage from '../assets/blog/limites-sin-culpa.jpg';
+import pensamientosImage from '../assets/blog/pensamientos-repetitivos.jpg';
 
 export type BlogArticle = CollectionEntry<'blog'>;
 
-const articleImageUrls: Record<string, string> = {
-  'emdr-ciudad-real':
-    'https://images.unsplash.com/photo-1448375240586-882707db888b?q=80&auto=format&fit=crop&crop=entropy',
-  'duelo-perdida-ciudad-real':
-    'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?q=80&auto=format&fit=crop&crop=entropy',
-  'mindfulness-regulacion-ciudad-real':
-    'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&auto=format&fit=crop&crop=entropy',
-  'ansiedad-ciudad-real':
-    'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&auto=format&fit=crop&crop=entropy',
-  'primera-consulta-ciudad-real':
-    'https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?q=80&auto=format&fit=crop&crop=entropy',
-  'autoestima-ciudad-real':
-    'https://images.unsplash.com/photo-1490750967868-88aa4486c946?q=80&auto=format&fit=crop&crop=entropy',
+/**
+ * Portadas locales. Se sirven a través del pipeline de imágenes de Astro para
+ * generar AVIF optimizado en build, sin depender de Unsplash en producción.
+ */
+const articleImages: Record<string, ImageMetadata> = {
+  'emdr-ciudad-real': emdrImage,
+  'duelo-perdida-ciudad-real': dueloImage,
+  'mindfulness-regulacion-ciudad-real': mindfulnessImage,
+  'ansiedad-ciudad-real': ansiedadImage,
+  'primera-consulta-ciudad-real': primeraConsultaImage,
+  'autoestima-ciudad-real': autoestimaImage,
+  'como-saber-si-necesito-ir-al-psicologo': comoSaberImage,
+  'estres-laboral-agotamiento-emocional': estresImage,
+  'limites-sin-culpa': limitesImage,
+  'pensamientos-repetitivos': pensamientosImage,
 };
 
-export function getArticleImage(slug: string, width = 1400, height = 980): string {
-  const fallback =
-    'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&auto=format&fit=crop&crop=entropy';
+const fallbackArticleImage = ansiedadImage;
 
-  return `${articleImageUrls[slug] ?? fallback}&w=${width}&h=${height}&fm=webp`;
+export type ArticleImageFormat = 'avif' | 'webp' | 'jpg';
+
+export function isPublishedArticle(article: BlogArticle): boolean {
+  return article.data.status !== 'draft';
 }
 
-export function getArticleImageSrcSet(
+export function getPublishedArticles(articles: readonly BlogArticle[]): BlogArticle[] {
+  return articles.filter(isPublishedArticle);
+}
+
+export async function getArticleImage(
+  slug: string,
+  width = 1400,
+  height = 980,
+  format: ArticleImageFormat = 'avif',
+  quality = 55,
+  position = 'entropy',
+): Promise<string> {
+  const src = articleImages[slug] ?? fallbackArticleImage;
+  const optimized = await getImage({ src, width, height, format, quality, position });
+
+  return optimized.src;
+}
+
+export async function getArticleImageSrcSet(
   slug: string,
   widths: number[],
   aspectRatio = 4 / 3,
-): string {
-  return widths
-    .map((width) => `${getArticleImage(slug, width, Math.round(width / aspectRatio))} ${width}w`)
-    .join(', ');
+  format: ArticleImageFormat = 'avif',
+  quality = 55,
+  position = 'entropy',
+): Promise<string> {
+  return (
+    await Promise.all(
+      widths.map(async (width) => {
+        const height = Math.round(width / aspectRatio);
+        return `${await getArticleImage(slug, width, height, format, quality, position)} ${width}w`;
+      }),
+    )
+  ).join(', ');
 }
 
 export function getSortedArticles(articles: readonly BlogArticle[]): BlogArticle[] {
-  return [...articles].sort(
+  return [...getPublishedArticles(articles)].sort(
     (a, b) => new Date(b.data.dateISO).getTime() - new Date(a.data.dateISO).getTime(),
   );
 }

@@ -1,13 +1,13 @@
 ---
 title: "EMDR y trauma: qué es y cómo se trabaja en terapia"
-metaTitle: "EMDR y trauma en Ciudad Real | Cómo se trabaja"
-metaDescription: "Qué es el EMDR, para qué se utiliza en trauma, cómo se organiza el proceso y por qué la valoración profesional es importante."
+metaTitle: "EMDR y trauma en Ciudad Real: cómo se trabaja"
+metaDescription: "Qué es el EMDR, para qué se utiliza en trauma, cómo se organiza el proceso y por qué la valoración profesional es imprescindible."
 category: "trauma"
 categoryLabel: "Trauma"
 dateISO: "2025-05-11"
-modifiedISO: "2026-09-11"
+modifiedISO: "2026-12-01"
 readTime: "7 min"
-excerpt: "Una explicación profesional y accesible sobre EMDR, trauma, regulación emocional y preparación antes de iniciar el procesamiento."
+excerpt: "Qué es el EMDR, cómo se prepara el trabajo con trauma y por qué la idoneidad se valora siempre caso a caso."
 imageAlt: "Bosque iluminado entre la niebla, imagen asociada al procesamiento del trauma"
 keywords: ["EMDR y trauma","terapia EMDR en Ciudad Real","trastorno de estrés postraumático","reprocesamiento de recuerdos"]
 sources:
@@ -17,11 +17,11 @@ sources:
   - title: "Intervenciones psicológicas para adultos con TEPT"
     publisher: "Organización Mundial de la Salud, mhGAP"
     url: "https://www.who.int/teams/mental-health-and-substance-use/treatment-care/mental-health-gap-action-programme/evidence-centre/conditions-related-to-stress/posttraumatic-stress-disorder-%28ptsd%29--psychological-interventions---adults"
-relatedSlugs: ["duelo-perdida-ciudad-real"]
+relatedSlugs: ["duelo-perdida-ciudad-real", "primera-consulta-ciudad-real"]
 ---
 
 <p class="lead">
-  La terapia EMDR es un abordaje estructurado que puede ser útil, especialmente, cuando una experiencia traumática sigue asociándose a miedo, culpa, indefensión, imágenes intrusivas o una fuerte activación corporal. No todas las personas que viven un acontecimiento difícil desarrollan un trastorno de estrés postraumático (TEPT), y una valoración profesional es necesaria para decidir qué tratamiento encaja.
+  La terapia EMDR es un abordaje estructurado que puede ser útil, especialmente, cuando una experiencia traumática sigue asociada a miedo, culpa, indefensión, imágenes intrusivas o una fuerte activación corporal. No todas las personas que viven un acontecimiento difícil desarrollan un trastorno de estrés postraumático (TEPT), y una valoración profesional es necesaria para decidir qué tratamiento encaja.
 </p>
 
 <p>
@@ -35,17 +35,17 @@ relatedSlugs: ["duelo-perdida-ciudad-real"]
 <h2>¿Qué es la terapia EMDR?</h2>
 
 <p>
-  EMDR son las siglas de <em>Eye Movement Desensitization and Reprocessing</em>, que suele traducirse como desensibilización y reprocesamiento por movimientos oculares. Es una psicoterapia con un protocolo estructurado, desarrollada por Francine Shapiro, que combina la atención a un recuerdo o situación objetivo con estimulación bilateral —por ejemplo, movimientos oculares guiados, sonidos alternos o toques alternos—.
+  EMDR son las siglas de <em>Eye Movement Desensitization and Reprocessing</em>, que suele traducirse como desensibilización y reprocesamiento por movimientos oculares. Es una psicoterapia con un protocolo estructurado, formulada por Francine Shapiro, que combina la atención a un recuerdo o situación objetivo con estimulación bilateral —por ejemplo, movimientos oculares guiados, sonidos alternos o toques alternos—.
 </p>
 
 <p>
-  La estimulación bilateral forma parte del procedimiento, pero su mecanismo exacto sigue siendo objeto de investigación. No es adecuado presentar el EMDR como una técnica que "repara" el cerebro ni atribuirle cambios cerebrales concretos como explicación necesaria de sus efectos.
+  La estimulación bilateral forma parte del procedimiento, pero su mecanismo exacto sigue siendo objeto de investigación. No es adecuado presentar el EMDR como una técnica que «repara» el cerebro ni atribuirle cambios cerebrales concretos como explicación necesaria de sus efectos.
 </p>
 
 <h3>El modelo PAI: qué significa</h3>
 
 <p>
-  El modelo de <strong>Procesamiento Adaptativo de la Información (PAI)</strong> es el marco teórico propio del EMDR. Propone que algunas experiencias pueden quedar almacenadas de una manera que mantiene asociadas emociones, sensaciones, creencias y recuerdos perturbadores. Es un modelo clínico que orienta la intervención; no equivale a una prueba de que exista un "recuerdo congelado" literalmente en el cerebro.
+  El modelo de <strong>Procesamiento Adaptativo de la Información (PAI)</strong> es el marco teórico propio del EMDR. Propone que algunas experiencias pueden quedar almacenadas de una manera que mantiene asociadas emociones, sensaciones, creencias y recuerdos perturbadores. Es un modelo clínico que orienta la intervención; no equivale a una prueba de que exista un «recuerdo congelado» literalmente en el cerebro.
 </p>
 
 <h2>¿Para qué se utiliza el EMDR?</h2>
@@ -86,7 +86,7 @@ relatedSlugs: ["duelo-perdida-ciudad-real"]
 <h3>3–8. Recuerdo objetivo, reprocesamiento, instalación, escaneo, cierre y reevaluación</h3>
 
 <p>
-  Cuando procede, se selecciona un objetivo y se atiende a los aspectos que lo acompañan —imagen, pensamientos, emociones y sensaciones corporales— mientras se aplica la estimulación bilateral. Pueden aparecer asociaciones espontáneas, pero no es necesario interpretar cada imagen ni forzar una narración detallada. El terapeuta acompaña el proceso, comprueba el nivel de activación y ayuda a cerrar la sesión de forma segura.
+  Cuando procede, se selecciona un objetivo y se atiende a los aspectos que lo acompañan —imagen, pensamientos, emociones y sensaciones corporales— mientras se aplica la estimulación bilateral. Pueden aparecer asociaciones espontáneas, pero no es necesario interpretar cada imagen ni forzar una narración detallada. El profesional acompaña el proceso, comprueba el nivel de activación y ayuda a cerrar la sesión de forma segura.
 </p>
 
 <p>
@@ -120,5 +120,11 @@ relatedSlugs: ["duelo-perdida-ciudad-real"]
 <p>
   <a href="/blog/duelo-perdida-ciudad-real">
     Cuando la experiencia difícil está relacionada con una pérdida, puedes leer también cómo se aborda el duelo y cuándo conviene pedir ayuda.
+  </a>
+</p>
+
+<p>
+  <a href="/blog/primera-consulta-ciudad-real">
+    Si nunca has acudido a terapia, esta guía explica qué puedes esperar de una primera consulta.
   </a>
 </p>

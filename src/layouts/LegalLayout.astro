@@ -110,7 +110,7 @@ const breadcrumbSchema = buildBreadcrumbSchema(canonicalURL, [
   .legal-lead {
     max-width: 42ch;
     margin: 0 auto;
-    color: var(--taupe);
+    color: var(--color-text-secondary);
     font-size: var(--type-body);
     line-height: 1.7;
   }
@@ -181,15 +181,15 @@ const breadcrumbSchema = buildBreadcrumbSchema(canonicalURL, [
   }
 
   .legal-article.styled-links :global(.legal-section a) {
-    color: var(--earth);
+    color: var(--color-accent-deep);
     text-decoration: underline;
     text-underline-offset: 3px;
-    text-decoration-color: rgba(107, 125, 106, 0.35);
+    text-decoration-color: rgba(86, 100, 90, 0.35);
     transition: text-decoration-color 0.3s ease;
   }
 
   .legal-article.styled-links :global(.legal-section a:hover) {
-    text-decoration-color: var(--earth);
+    text-decoration-color: var(--color-accent-deep);
   }
 
   @media (max-width: 768px) {

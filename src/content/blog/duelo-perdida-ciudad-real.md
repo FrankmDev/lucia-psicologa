@@ -1,13 +1,13 @@
 ---
 title: "Duelo: cuándo pedir ayuda psicológica"
-metaTitle: "Duelo en Ciudad Real | Cuándo pedir ayuda psicológica"
-metaDescription: "Cómo puede manifestarse el duelo, cuándo conviene consultar y qué puede trabajarse en terapia sin imponer un calendario."
+metaTitle: "Duelo en Ciudad Real: cuándo pedir ayuda psicológica"
+metaDescription: "Cómo se manifiesta el duelo, cuándo conviene pedir ayuda psicológica y qué puede trabajarse en terapia sin imponer un calendario."
 category: "duelo"
 categoryLabel: "Duelo"
 dateISO: "2025-05-11"
-modifiedISO: "2026-09-11"
+modifiedISO: "2026-12-01"
 readTime: "7 min"
-excerpt: "No todo duelo sigue el mismo recorrido. Revisamos señales de sufrimiento persistente y formas de trabajarlo en terapia."
+excerpt: "El duelo no sigue un calendario fijo. Señales de sufrimiento persistente y formas de acompañarlo en terapia."
 imageAlt: "Paisaje de montaña junto a un lago, imagen asociada al proceso de duelo"
 keywords: ["duelo y pérdida","terapia de duelo en Ciudad Real","duelo prolongado","ayuda psicológica por duelo"]
 sources:
@@ -17,7 +17,7 @@ sources:
   - title: "Orientación sobre salud mental tras experiencias traumáticas y pérdidas"
     publisher: "Organización Mundial de la Salud"
     url: "https://www.who.int/news-room/detail/06-08-2013-who-releases-guidance-on-mental-health-care-after-trauma"
-relatedSlugs: ["emdr-ciudad-real"]
+relatedSlugs: ["emdr-ciudad-real", "primera-consulta-ciudad-real"]
 ---
 
 <p class="lead">
@@ -25,7 +25,7 @@ relatedSlugs: ["emdr-ciudad-real"]
 </p>
 
 <p>
-  No existe una manera única ni una secuencia obligatoria de etapas. El objetivo de la terapia no es olvidar a quien ha muerto ni "superar" la pérdida rápidamente, sino acompañar lo que está ocurriendo, recuperar recursos y encontrar una forma posible de seguir viviendo con la ausencia.
+  No existe una manera única ni una secuencia obligatoria de etapas. El objetivo de la terapia no es olvidar a quien ha muerto ni «superar» la pérdida rápidamente, sino acompañar lo que está ocurriendo, recuperar recursos y encontrar una forma posible de seguir viviendo con la ausencia.
 </p>
 
 <p>
@@ -39,7 +39,7 @@ relatedSlugs: ["emdr-ciudad-real"]
 </p>
 
 <p>
-  Además de la muerte de una persona, puede haber duelo tras una pérdida gestacional, la ruptura de una relación, un cambio importante de salud, una migración forzada, la pérdida de un proyecto o la muerte de un animal de compañía. La intensidad depende de muchos factores: el vínculo, las circunstancias, el apoyo disponible, pérdidas anteriores y la situación actual.
+  Además de la muerte de una persona, puede haber duelo tras una pérdida gestacional, la ruptura de una relación, un cambio importante de salud, una migración forzada, la pérdida de un proyecto o la muerte de un animal de compañía. La intensidad depende de muchos factores: el vínculo, las circunstancias, el apoyo disponible, las pérdidas anteriores y la situación actual.
 </p>
 
 <h2>Las fases del duelo no son un recorrido obligatorio</h2>
@@ -55,7 +55,7 @@ relatedSlugs: ["emdr-ciudad-real"]
 <h2>¿Cuándo conviene pedir ayuda psicológica?</h2>
 
 <p>
-  No hace falta esperar un número concreto de meses. Puede ser razonable consultar cuando el malestar es muy intenso, no disminuye o aumenta, impide atender necesidades básicas, deteriora las relaciones o mantiene una evitación que limita mucho la vida. También si la persona no cuenta con apoyo, la pérdida fue especialmente traumática o aparecen consumo problemático, desesperanza o pensamientos de muerte.
+  No hace falta esperar un número concreto de meses. Puede ser razonable consultar cuando el malestar es muy intenso, no disminuye o aumenta, impide atender necesidades básicas, deteriora las relaciones o mantiene una evitación que limita mucho la vida. También si la persona no cuenta con apoyo, si la pérdida fue especialmente traumática o si hay consumo problemático, desesperanza o pensamientos de muerte.
 </p>
 
 <ul>
@@ -109,7 +109,7 @@ relatedSlugs: ["emdr-ciudad-real"]
 <h2>Cuándo buscar apoyo urgente</h2>
 
 <p>
-  Si tienes intención de hacerte daño, no puedes mantenerte a salvo o existe una emergencia, contacta con el 112 o acude a urgencias. Si no hay peligro inmediato pero aparecen pensamientos de muerte, coméntalo cuanto antes con un profesional de salud mental y con alguien de confianza.
+  Si tienes intención de hacerte daño, no puedes mantenerte a salvo o existe una emergencia, llama al 112 o acude a urgencias. Si no hay peligro inmediato pero aparecen pensamientos de muerte, coméntalo cuanto antes con un profesional de salud mental y con alguien de confianza.
 </p>
 
 <p>
@@ -119,5 +119,11 @@ relatedSlugs: ["emdr-ciudad-real"]
 <p>
   <a href="/blog/emdr-ciudad-real">
     Si la pérdida estuvo acompañada de una experiencia traumática, puedes leer también qué es el EMDR y cómo se valora su uso.
+  </a>
+</p>
+
+<p>
+  <a href="/blog/primera-consulta-ciudad-real">
+    Y si nunca has acudido a terapia, aquí puedes ver qué ocurre en una primera consulta y cómo prepararla.
   </a>
 </p>

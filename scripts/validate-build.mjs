@@ -40,6 +40,10 @@ const expectedBlogSlugs = [
   'ansiedad-ciudad-real',
   'primera-consulta-ciudad-real',
   'autoestima-ciudad-real',
+  'como-saber-si-necesito-ir-al-psicologo',
+  'estres-laboral-agotamiento-emocional',
+  'limites-sin-culpa',
+  'pensamientos-repetitivos',
 ];
 
 function decodeHtml(value) {
@@ -58,7 +62,8 @@ function collectMatches(html, expression) {
 for (const file of htmlFiles) {
   const html = fs.readFileSync(file, 'utf8');
   const relativeDirectory = path.relative(distDirectory, path.dirname(file)).split(path.sep).join('/');
-  const route = relativeDirectory ? `/${relativeDirectory}` : '/';
+  const is404 = file === path.join(distDirectory, '404.html');
+  const route = is404 ? '/404' : relativeDirectory ? `/${relativeDirectory}` : '/';
   const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]);
   const duplicateIds = [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
   const titles = collectMatches(html, /<title>([^<]*)<\/title>/g);
@@ -178,6 +183,35 @@ for (const file of htmlFiles) {
     if (!html.includes('href="https://wa.me/34722535914') || !html.includes('href="mailto:luciamillanpsico@gmail.com"')) {
       issues.push('La portada debe ofrecer enlaces directos de WhatsApp y email');
     }
+    if (!html.includes('id="en-que-puedo-ayudarte"')) {
+      issues.push('La portada debe incluir la sección ¿En qué puedo ayudarte?');
+    }
+    if (!html.includes('id="tu-primera-sesion"')) {
+      issues.push('La portada debe incluir la sección Tu primera sesión');
+    }
+    if (!html.includes('Reservar cita en Doctoralia')) {
+      issues.push('La portada debe ofrecer una ruta directa de reserva en Doctoralia');
+    }
+
+    try {
+      const graph = [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
+        .map((match) => JSON.parse(match[1]))
+        .flatMap((data) => (Array.isArray(data['@graph']) ? data['@graph'] : []));
+      const faqNode = graph.find((node) => node['@type'] === 'FAQPage');
+      if (!faqNode || !Array.isArray(faqNode.mainEntity)) {
+        issues.push('La portada debe publicar el schema FAQPage de las preguntas visibles');
+      } else {
+        const questions = faqNode.mainEntity.map((item) => item.name);
+        if (questions.length < 10) {
+          issues.push('La portada debe mantener al menos 10 preguntas frecuentes visibles');
+        }
+        if (new Set(questions).size !== questions.length) {
+          issues.push('Las preguntas frecuentes de la portada contienen duplicados');
+        }
+      }
+    } catch {
+      issues.push('No se pudo validar el schema FAQPage de la portada');
+    }
   }
   if ((route === '/blog' || route.startsWith('/blog/') || ['/aviso-legal', '/privacidad', '/cookies'].includes(route)) && !schemaTypes.has('BreadcrumbList')) {
     issues.push(`${route}: falta schema BreadcrumbList`);
@@ -283,6 +317,7 @@ if (!fs.existsSync(sitemapPath)) {
   for (const url of sitemapUrls) {
     if (!expectedUrls.has(url)) issues.push(`sitemap.xml: URL sin página indexable equivalente ${url}`);
   }
+
   if (sitemapEntries.length !== sitemapUrls.size) {
     issues.push('sitemap.xml: cada URL debe tener una fecha lastmod válida');
   }
@@ -310,6 +345,14 @@ if (!robotsText.includes('User-agent: *') || !robotsText.includes('Allow: /') ||
 }
 if (!fs.existsSync(rssPath) || !fs.readFileSync(rssPath, 'utf8').includes('<rss version="2.0"')) {
   issues.push('No se ha generado un feed RSS válido');
+}
+if (fs.existsSync(rssPath)) {
+  const rssText = fs.readFileSync(rssPath, 'utf8');
+  for (const slug of expectedBlogSlugs) {
+    if (!rssText.includes(`/blog/${slug}`)) {
+      issues.push(`RSS: falta el artículo publicado /blog/${slug}`);
+    }
+  }
 }
 if (!fs.existsSync(llmsPath)) {
   issues.push('No se ha generado llms.txt');
@@ -340,6 +383,13 @@ if (fs.existsSync(appleTouchIconPath)) {
 for (const obsoleteAsset of ['favicon.ico', 'favicon.svg', 'favicon.jpg', 'logo-dark.webp', 'logo-white.webp']) {
   if (fs.existsSync(path.join(distDirectory, obsoleteAsset))) {
     issues.push(`Asset público obsoleto o duplicado: ${obsoleteAsset}`);
+  }
+}
+
+const blogSourceDirectory = path.resolve('src/content/blog');
+for (const slug of expectedBlogSlugs) {
+  if (!fs.existsSync(path.join(blogSourceDirectory, `${slug}.md`))) {
+    issues.push(`Falta el artículo previsto: src/content/blog/${slug}.md`);
   }
 }
 

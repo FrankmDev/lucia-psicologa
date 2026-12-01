@@ -1,6 +1,6 @@
 # Lucía Millán Psicología
 
-> Consulta de psicología general sanitaria de Lucía Millán Jiménez en Ciudad Real, con atención individual presencial y online.
+> Consulta de psicología general sanitaria de Lucía Millán Jiménez en Ciudad Real, con atención individual presencial y online para personas adultas.
 
 Sitio oficial: https://luciamillanpsicologia.es/
 Idioma: español de España
@@ -9,7 +9,7 @@ Idioma: español de España
 
 - Profesional: Lucía Millán Jiménez, psicóloga general sanitaria.
 - Colegiación: CM03673.
-- Atención presencial: c/ Toledo, 8, 2° Planta, 13001 Ciudad Real, España.
+- Atención presencial: c/ Toledo, 8, 2.ª planta, 13001 Ciudad Real, España.
 - Atención online: sesiones individuales para personas adultas en España.
 - Teléfono: +34 722 535 914.
 - Email: luciamillanpsico@gmail.com.
@@ -17,20 +17,31 @@ Idioma: español de España
 
 ## Secciones principales
 
+- [Inicio](https://luciamillanpsicologia.es/)
 - [Servicios y enfoque](https://luciamillanpsicologia.es/#servicios)
+- [Ámbitos de intervención](https://luciamillanpsicologia.es/#en-que-puedo-ayudarte)
 - [Formación y perfil profesional](https://luciamillanpsicologia.es/#sobre-mi)
 - [Proceso terapéutico](https://luciamillanpsicologia.es/#proceso)
+- [Tu primera sesión](https://luciamillanpsicologia.es/#tu-primera-sesion)
 - [Preguntas frecuentes](https://luciamillanpsicologia.es/#preguntas-frecuentes)
 - [Blog de psicología](https://luciamillanpsicologia.es/blog)
-- [Contacto](https://luciamillanpsicologia.es/#contacto)
+- [Contacto y reserva de cita](https://luciamillanpsicologia.es/contacto)
 
-## Temas del blog
+## Artículos del blog
 
-- EMDR y trauma
-- Duelo y pérdida
-- Ansiedad
-- Mindfulness y regulación emocional
-- Primera consulta de terapia
-- Autoestima
+- [Ansiedad: señales y cuándo pedir ayuda](https://luciamillanpsicologia.es/blog/ansiedad-ciudad-real): señales frecuentes, criterios para consultar y abordaje en terapia.
+- [Autoestima: cómo trabajar la relación contigo](https://luciamillanpsicologia.es/blog/autoestima-ciudad-real): autocrítica, perfeccionismo, límites y trabajo terapéutico.
+- [EMDR y trauma: qué es y cómo se trabaja en terapia](https://luciamillanpsicologia.es/blog/emdr-ciudad-real): indicaciones, fases del protocolo y valoración individual.
+- [Duelo: cuándo pedir ayuda psicológica](https://luciamillanpsicologia.es/blog/duelo-perdida-ciudad-real): manifestaciones, duelo prolongado y acompañamiento terapéutico.
+- [Mindfulness y regulación emocional: usos y límites](https://luciamillanpsicologia.es/blog/mindfulness-regulacion-ciudad-real): prácticas, evidencia disponible y precauciones.
+- [Primera consulta de terapia psicológica: qué esperar](https://luciamillanpsicologia.es/blog/primera-consulta-ciudad-real): qué ocurre, qué contar y cómo se acuerdan los objetivos.
+- [¿Cómo saber si necesito ir al psicólogo?](https://luciamillanpsicologia.es/blog/como-saber-si-necesito-ir-al-psicologo): señales, criterios para decidir y elección de profesional.
+- [Estrés laboral y agotamiento emocional](https://luciamillanpsicologia.es/blog/estres-laboral-agotamiento-emocional): diferencias, factores del entorno y cuándo consultar.
+- [Cómo aprender a establecer límites sin sentir culpa](https://luciamillanpsicologia.es/blog/limites-sin-culpa): por qué cuesta, cómo formularlos y qué hacer con la culpa.
+- [Pensamientos repetitivos: por qué cuesta desconectar](https://luciamillanpsicologia.es/blog/pensamientos-repetitivos): rumiación, bucle de ansiedad y estrategias de salida.
 
-Los contenidos del blog son divulgativos y no sustituyen una evaluación, diagnóstico o intervención psicológica individual.
+## Temas
+
+Ansiedad, estrés laboral, agotamiento, trauma, EMDR, duelo, autoestima, límites, pensamientos repetitivos y regulación emocional.
+
+Los contenidos del blog son divulgativos y no sustituyen una evaluación, diagnóstico o intervención psicológica individual. Ante una emergencia o riesgo inmediato, llama al 112 o acude a urgencias.

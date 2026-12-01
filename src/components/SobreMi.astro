@@ -38,8 +38,8 @@ const emdrPoints = [
     badges: ['Ansiedad', 'Fobias'],
   },
   {
-    title: 'Reestructuración cognitiva',
-    text: 'Reinterpretar lo vivido desde nuevas perspectivas, con menor culpa o vergüenza.',
+    title: 'Integración de la experiencia',
+    text: 'Revisar lo vivido desde una perspectiva más adaptativa, con menor culpa o vergüenza.',
     icon: 'M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15',
     badges: ['Integración', 'Perspectiva'],
   },
@@ -47,7 +47,7 @@ const emdrPoints = [
 
 ---
 
-<section id="sobre-mi" class="sobre-mi section--parchment-warm" data-sobremi>
+<section id="sobre-mi" class="sobre-mi section--parchment-warm" data-sobremi aria-labelledby="sobre-mi-heading">
   <GrainOverlay opacity={0.012} />
   <AmbientLight color="rgba(255,255,255,0.28)" />
   <FloatOrb size={420} top="-18%" right="-12%" color="rgba(141,151,132,0.14)" blur={150} animation="float-1" />
@@ -57,9 +57,9 @@ const emdrPoints = [
     <div class="sm-shell">
       <header class="sm-header reveal-blur" data-delay="80">
         <span class="sm-eyebrow">Sobre mí</span>
-        <h2>Un espacio tranquilo para procesar lo que aún pesa.</h2>
+        <h2 id="sobre-mi-heading">Un espacio tranquilo para procesar lo que aún pesa.</h2>
         <p>
-           Acompañamiento psicológico cercano y respetuoso, con formación en EMDR Nivel I. Un espacio para explorar lo que te ocurre con calma, sin prisas ni juicios.
+          Acompañamiento psicológico cercano y respetuoso, con formación en EMDR Nivel I. Aquí puedes explorar lo que te ocurre con calma, sin prisas ni juicios.
         </p>
       </header>
 
@@ -85,11 +85,11 @@ const emdrPoints = [
         <div class="sm-panel__content">
            <h3 class="sm-label">Conoce a Lucía</h3>
           <p class="sm-lead">
-            Soy <strong>Lucía Millán Jiménez</strong>, psicóloga general sanitaria colegiada. Tengo el <strong>Grado de Psicología</strong> en la Universidad de Educación a Distancia (<strong>UNED</strong>) y el <strong>Máster de Psicología General Sanitaria</strong> en la Universidad Internacional de La Rioja (<strong>UNIR</strong>). Atiendo en Ciudad Real y también de forma online.
+            Soy <strong>Lucía Millán Jiménez</strong>, psicóloga general sanitaria colegiada. Tengo el <strong>Grado en Psicología</strong> por la Universidad Nacional de Educación a Distancia (<strong>UNED</strong>) y el <strong>Máster en Psicología General Sanitaria</strong> por la Universidad Internacional de La Rioja (<strong>UNIR</strong>). Atiendo en Ciudad Real y también online.
           </p>
 
           <p>
-             A lo largo de estos años me he ido formando en diferentes enfoques psicológicos porque no existen dos procesos iguales: cada persona y cada situación requieren herramientas distintas, y eso me permite adaptar la intervención a cada problemática de forma individualizada. Mi objetivo es que encuentres un espacio seguro donde hablar de lo que te preocupa y avanzar a tu ritmo.
+            A lo largo de estos años me he formado en distintos enfoques psicológicos porque no hay dos procesos iguales: cada persona y cada situación requieren herramientas diferentes, y eso me permite adaptar la intervención a cada dificultad. Mi objetivo es que encuentres un espacio seguro donde hablar de lo que te preocupa y avanzar a tu ritmo.
           </p>
 
           <ul class="sm-credentials" aria-label="Credenciales y modalidad">
@@ -116,7 +116,7 @@ const emdrPoints = [
             <span class="sm-label">¿Qué es el EMDR?</span>
             <h3>Un enfoque que se valora de forma individual.</h3>
             <p>
-              Cuento con la formación básica de <strong>EMDR Nivel I</strong>, avalada por la Asociación EMDR España y EMDR Europa, e impartida a través de Imaya Formación.
+              Cuento con <strong>formación básica en EMDR Nivel I</strong>, avalada por la Asociación EMDR España y EMDR Europa e impartida a través de Imaya Formación.
             </p>
             <p>
               El modelo <strong>PAI</strong> (Procesamiento Adaptativo de la Información) es un marco teórico propio del EMDR. Orienta el trabajo clínico, pero no equivale a una descripción literal de recuerdos bloqueados en el cerebro.
@@ -150,13 +150,13 @@ const emdrPoints = [
                   <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
                 </svg>
               </span>
-              <span>Duelo y heridas relacionales</span>
+              <span>Duelo y dificultades en los vínculos</span>
             </li>
           </ul>
         </div>
         <div class="sm-emdr__points">
           {emdrPoints.map((point, index) => (
-            <article class={`sm-point reveal-up sm-point--slot-${index + 1}`} style={`transition-delay: ${340 + index * 80}ms`}>
+            <article class={`sm-point reveal-up sm-point--slot-${index + 1}`} style={`--motion-delay: ${340 + index * 80}ms`}>
               <span class="sm-point__index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
               <span class="sm-point__glow" aria-hidden="true"></span>
               <span class="sm-point__icon" aria-hidden="true">
@@ -233,7 +233,7 @@ const emdrPoints = [
     align-items: center;
     justify-content: center;
     gap: 0.78rem;
-    color: var(--color-accent);
+    color: var(--color-accent-deep);
     font-size: var(--type-meta);
     font-weight: 500;
     letter-spacing: 0.24em;
@@ -283,7 +283,7 @@ const emdrPoints = [
       linear-gradient(90deg, rgba(255, 253, 248, 0.72), rgba(255, 253, 248, 0.22) 55%, transparent),
       radial-gradient(circle at 8% 8%, rgba(223, 228, 216, 0.38), transparent 30%);
     border: 1px solid rgba(111, 125, 103, 0.12);
-    box-shadow: 0 1.4rem 3.2rem rgba(57, 54, 48, 0.045);
+    box-shadow: 0 1rem 2.4rem rgba(57, 54, 48, 0.035);
     overflow: hidden;
   }
 
@@ -308,7 +308,7 @@ const emdrPoints = [
     border-radius: 999px 999px 1rem 1rem;
     background: rgba(255, 253, 248, 0.42);
     box-shadow:
-      0 22px 48px rgba(76, 83, 70, 0.12),
+      0 16px 36px rgba(76, 83, 70, 0.09),
       inset 0 1px 0 rgba(255, 255, 255, 0.9);
     overflow: hidden;
     transition: transform 0.6s var(--ease-out-expo), box-shadow 0.6s ease;
@@ -323,7 +323,7 @@ const emdrPoints = [
   .sm-portrait:hover {
     transform: translateY(-0.18rem);
     box-shadow:
-      0 26px 56px rgba(76, 83, 70, 0.14),
+      0 20px 44px rgba(76, 83, 70, 0.11),
       inset 0 1px 0 rgba(255, 255, 255, 0.92);
   }
 
@@ -410,7 +410,7 @@ const emdrPoints = [
   }
 
   .sm-lead strong {
-    color: var(--color-accent);
+    color: var(--color-accent-deep);
     font-weight: 500;
   }
 
@@ -486,7 +486,7 @@ const emdrPoints = [
   }
 
   .sm-link:hover {
-    color: var(--color-accent);
+    color: var(--color-accent-deep);
     letter-spacing: 0.23em;
   }
 
@@ -702,7 +702,7 @@ const emdrPoints = [
     transform: translateY(-3px);
     border-color: rgba(111, 125, 103, 0.2);
     background: rgba(255, 255, 255, 0.82);
-    box-shadow: 0 0.8rem 1.8rem rgba(57, 54, 48, 0.06);
+    box-shadow: 0 0.6rem 1.4rem rgba(57, 54, 48, 0.05);
   }
 
   .sm-point:hover .sm-point__glow {

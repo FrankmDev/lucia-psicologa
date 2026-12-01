@@ -5,8 +5,9 @@ import FloatOrb from './ui/FloatOrb.astro';
 import Container from './ui/Container.astro';
 import AmbientLight from './ui/AmbientLight.astro';
 import Button from './ui/Button.astro';
-import CuandoPesa from './CuandoPesa.astro';
 import { ACTIONS } from '../data/conversion';
+import { getImage } from 'astro:assets';
+import servicesImage from '../assets/services.jpg';
 
 const enfoques = [
   {
@@ -14,7 +15,7 @@ const enfoques = [
     title: 'Terapia Cognitivo-Conductual (TCC)',
     tagline: 'Comprender tus reacciones y explorar otras formas de responder a las dificultades del día a día.',
     consiste:
-      'Es una terapia profundamente práctica y de colaboración. Funciona como un entrenamiento: analizamos el "bucle" o circuito cerrado que se crea entre lo que piensas, lo que sientes y lo que terminas haciendo (por ejemplo: pensar "voy a fallar" → sentir ansiedad → evitar hacer la tarea).',
+      'Es una terapia práctica y colaborativa. Funciona como un entrenamiento: analizamos el circuito que se crea entre lo que piensas, lo que sientes y lo que terminas haciendo (por ejemplo: pensar «voy a fallar» → sentir ansiedad → evitar la tarea).',
     ayuda:
       'Según tus objetivos, el trabajo puede incluir revisar pensamientos, ensayar respuestas distintas y explorar estrategias para el día a día.',
     color: '111, 125, 103',
@@ -25,9 +26,9 @@ const enfoques = [
     title: 'Terapia de Aceptación y Compromiso (ACT)',
     tagline: 'Dejar de luchar contra lo que no puedes controlar y empezar a caminar hacia lo que de verdad te importa.',
     consiste:
-      'A diferencia de otras terapias, aquí no intentamos "eliminar" o "cambiar" los pensamientos o emociones desagradables. Aprendemos a aceptarlos y a hacerles espacio para que dejen de dominarnos.',
+      'A diferencia de los enfoques centrados en eliminar el malestar, aquí no intentamos «borrar» los pensamientos o emociones desagradables. Aprendemos a hacerles espacio para que dejen de dominar tus decisiones.',
     ayuda:
-      'Te ayuda a entrenar la flexibilidad mental y a descubrir cuáles son tus valores reales (lo que de verdad da sentido a tu vida). Así, podrás tomar decisiones y actuar de forma coherente con esos valores, incluso cuando sientas miedo o malestar.',
+      'Te ayuda a entrenar la flexibilidad psicológica y a clarificar tus valores: lo que de verdad da sentido a tu vida. Así puedes actuar de forma coherente con ellos, incluso cuando aparece miedo o malestar.',
     color: '184, 168, 138',
     icon: 'M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 007.92 12.446a9 9 0 11-8.313-12.454z',
   },
@@ -36,20 +37,20 @@ const enfoques = [
     title: 'Terapia Focalizada en las Emociones (TFE)',
     tagline: 'Explora tus emociones para comprender necesidades y patrones relacionales.',
     consiste:
-      'Se basa en la idea de que las emociones no son el problema, sino la clave del cambio. En lugar de analizarlas intelectualmente, nos sumergimos en ellas en un espacio seguro para entender qué nos están queriendo decir.',
+      'Parte de la idea de que las emociones no son el problema, sino una vía de cambio. En lugar de analizarlas solo intelectualmente, se trabajan dentro de un espacio seguro para entender qué necesidad o señal hay detrás.',
     ayuda:
-      'Te ayuda a transformar emociones dolorosas (como la vergüenza o el miedo al abandono) en emociones sanadoras, permitiéndote construir vínculos más seguros, fuertes y conectados con los demás.',
+      'Puede ayudar a transformar emociones dolorosas, como la vergüenza o el miedo al abandono, y a construir vínculos más seguros y conectados. Su ritmo se adapta a lo que puedas sostener en cada momento.',
     color: '138, 154, 137',
     icon: 'M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z',
   },
   {
     label: 'IFS',
-    title: 'Terapia de los Sistemas de la Familia Interna (IFS)',
+    title: 'Terapia de Sistemas de la Familia Interna (IFS)',
     tagline: 'Explorar distintas tendencias internas con curiosidad y autocompasión.',
     consiste:
-      'IFS utiliza el lenguaje de las "partes" como un marco para explorar tendencias internas —por ejemplo, la autoexigencia o la búsqueda de protección—, no como diagnósticos ni como entidades literales.',
+      'IFS utiliza el lenguaje de las «partes» como un marco para explorar tendencias internas —por ejemplo, la autoexigencia o la búsqueda de protección—, no como diagnósticos ni como entidades literales.',
     ayuda:
-      'Este marco puede ayudar a observar esas tendencias con curiosidad y comprender qué función cumplen. Su utilidad y encaje se valoran según cada persona.',
+      'Este marco puede ayudar a observar esas tendencias con curiosidad y comprender qué función cumplen. Su utilidad y su encaje se valoran según cada persona.',
     color: '122, 138, 138',
     icon: 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z',
   },
@@ -66,14 +67,29 @@ const enfoques = [
   },
 ];
 
-const servicesImageBase = 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&auto=format&fit=crop&fm=webp';
-const getServicesImage = (width: number) => `${servicesImageBase}&w=${width}&h=${Math.round(width / 1.5)}`;
-const servicesImageSrcSet = [640, 960, 1200, 1800]
-  .map((width) => `${getServicesImage(width)} ${width}w`)
-  .join(', ');
+const servicesImageWidths = [640, 960, 1200, 1800];
+const servicesImageSrc = (
+  await getImage({ src: servicesImage, width: 1200, height: 800, format: 'avif', quality: 55, position: 'entropy' })
+).src;
+const servicesImageSrcSet = (
+  await Promise.all(
+    servicesImageWidths.map(async (width) => {
+      const height = Math.round(width / 1.5);
+      const { src } = await getImage({
+        src: servicesImage,
+        width,
+        height,
+        format: 'avif',
+        quality: 55,
+        position: 'entropy',
+      });
+      return `${src} ${width}w`;
+    }),
+  )
+).join(', ');
 ---
 
-<section id="servicios" class="servicios section--cream">
+<section id="servicios" class="servicios section--cream" aria-labelledby="servicios-heading">
   <GrainOverlay opacity={0.014} />
   <AmbientLight color="rgba(255,255,255,0.28)" />
   <FloatOrb size={360} top="-12%" right="-8%" color="rgba(141,151,132,0.12)" blur={150} animation="float-1" />
@@ -83,19 +99,19 @@ const servicesImageSrcSet = [640, 960, 1200, 1800]
     <div class="services-shell">
       <header class="services-header reveal-blur" data-delay="80">
         <span class="services-eyebrow">Servicios</span>
-        <h2>Una terapia adaptada a tu historia y a tu presente</h2>
+        <h2 id="servicios-heading">Terapia psicológica individual, adaptada a tu historia</h2>
         <p>
-          Un espacio terapéutico seguro para comprender lo que te pasa, aliviar lo que pesa y volver a conectar contigo.
+          Comprender lo que te pasa, aliviar lo que pesa y volver a conectar contigo.
         </p>
       </header>
 
       <div class="services-hero reveal-scale" data-delay="160">
         <figure class="services-hero__image">
           <img
-            src={getServicesImage(1200)}
+            src={servicesImageSrc}
             srcset={servicesImageSrcSet}
             sizes="(max-width: 1100px) 90vw, 55vw"
-            alt="Paisaje sereno con luz suave y mar en calma"
+            alt="Mar en calma con luz cálida, imagen del ambiente sereno de la consulta"
             width="1800"
             height="1200"
             decoding="async"
@@ -135,19 +151,21 @@ const servicesImageSrcSet = [640, 960, 1200, 1800]
               <a href="#sobre-mi">Conocer a Lucía</a>
               <span class="services-hero__nav-sep" aria-hidden="true">·</span>
               <a href="#enfoques">Ver enfoques</a>
+              <span class="services-hero__nav-sep" aria-hidden="true">·</span>
+              <a href={ACTIONS.booking.href} target="_blank" rel="noopener noreferrer">
+                Reservar en Doctoralia
+              </a>
             </nav>
           </footer>
         </article>
       </div>
-
-      <CuandoPesa />
 
       <section id="enfoques" class="services-methods spotlight-section reveal-up" aria-labelledby="enfoques-title">
         <header class="services-methods__header">
           <span class="services-eyebrow">Enfoques</span>
           <h3 id="enfoques-title">Cinco lentes para entender lo que te ocurre.</h3>
           <p class="services-methods__lede">
-            Cada enfoque aporta una perspectiva única para comprender tu experiencia y construir cambios sostenibles.
+            Cada enfoque aporta una perspectiva distinta. Se combinan según lo que necesites, no según una receta fija.
           </p>
         </header>
         <div class="enfoques-list" role="list" aria-label="Enfoques terapéuticos">
@@ -339,7 +357,7 @@ const servicesImageSrcSet = [640, 960, 1200, 1800]
     position: relative;
     border: 1px solid var(--color-line-accent-soft);
     background: rgba(255, 253, 248, 0.88);
-    box-shadow: 0 1.4rem 3rem rgba(57, 54, 48, 0.06);
+    box-shadow: 0 1rem 2.4rem rgba(57, 54, 48, 0.04);
   }
 
   .services-hero__image {
@@ -576,7 +594,7 @@ const servicesImageSrcSet = [640, 960, 1200, 1800]
 
   .services-methods {
     position: relative;
-    margin-top: clamp(2.6rem, 5vw, 4.2rem);
+    margin-top: clamp(3.4rem, 6vw, 5.4rem);
   }
 
   .services-methods__header {
@@ -899,7 +917,7 @@ const servicesImageSrcSet = [640, 960, 1200, 1800]
   }
   .services-outro__cta:hover {
     gap: 1rem;
-    color: var(--color-accent);
+    color: var(--color-accent-deep);
     border-color: rgba(111, 125, 103, 0.35);
   }
 

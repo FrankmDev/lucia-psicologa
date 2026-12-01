@@ -8,6 +8,13 @@ import PageNumber from './ui/PageNumber.astro';
 import { formatArticleDate, getArticleImage, getArticleImageSrcSet, getLatestArticles } from '../data/blog';
 
 const articles = getLatestArticles(await getCollection('blog'), 3);
+const cards = await Promise.all(
+  articles.map(async (article) => ({
+    article,
+    src: await getArticleImage(article.id, 800, 600),
+    srcset: await getArticleImageSrcSet(article.id, [480, 800, 1200]),
+  })),
+);
 ---
 
 <section id="blog" class="blog-section section--parchment" aria-labelledby="blog-section-heading" data-blog-section>
@@ -23,18 +30,18 @@ const articles = getLatestArticles(await getCollection('blog'), 3);
       <span class="section-eyebrow">Lecturas</span>
       <h2 id="blog-section-heading">Artículos para entender lo que te ocurre con más contexto.</h2>
       <p>
-        Información sobre ansiedad, trauma, EMDR, duelo, autoestima y regulación emocional escrita con criterio profesional y lenguaje claro.
+        Información sobre ansiedad, estrés, trauma, duelo, autoestima, límites y regulación emocional, escrita con criterio profesional y lenguaje claro.
       </p>
     </header>
 
     <div class="blog-grid stagger-children">
-      {articles.map((article, i) => (
-        <article class="blog-card reveal-up" style={`--card-accent: ${i === 0 ? 'var(--sage)' : i === 1 ? 'var(--gold)' : 'var(--earth-light)'}; transition-delay: ${i * 120}ms`}>
+      {cards.map(({ article, src, srcset }, i) => (
+        <article class="blog-card reveal-up" style={`--card-accent: ${i === 0 ? 'var(--sage)' : i === 1 ? 'var(--gold)' : 'var(--earth-light)'}; --motion-delay: ${i * 120}ms`}>
           <a href={`/blog/${article.id}`} class="blog-card__link" aria-label={`Leer artículo: ${article.data.title}`}>
             <figure class="blog-card__media">
               <img
-                src={getArticleImage(article.id, 800, 600)}
-                srcset={getArticleImageSrcSet(article.id, [480, 800, 1200])}
+                src={src}
+                srcset={srcset}
                 sizes="(max-width: 960px) 90vw, 30vw"
                 alt={article.data.imageAlt}
                 width="1200"
@@ -72,7 +79,7 @@ const articles = getLatestArticles(await getCollection('blog'), 3);
 
     <div class="blog-footer reveal-up" data-delay="580">
       <a href="/blog" class="blog-footer__cta">
-        <span>Leer más artículos</span>
+        <span>Ver todos los artículos</span>
         <span class="cta-line" aria-hidden="true"></span>
         <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
           <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
@@ -180,19 +187,21 @@ const articles = getLatestArticles(await getCollection('blog'), 3);
     isolation: isolate;
     overflow: hidden;
     border-radius: var(--card-radius);
-    background: rgba(255, 253, 248, 0.78);
+    background: rgba(255, 253, 248, 0.62);
     border: 1px solid var(--color-line-accent-soft);
-    box-shadow: 0 0.6rem 1.6rem rgba(57, 54, 48, 0.04);
+    box-shadow: none;
     transition:
-      transform 0.5s var(--ease-out-expo),
-      box-shadow 0.5s var(--ease-out-expo),
-      border-color 0.4s ease;
+      transform 0.5s var(--ease-organic),
+      box-shadow 0.5s var(--ease-organic),
+      border-color 0.4s ease,
+      background 0.4s ease;
   }
 
   .blog-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 1.5rem 3rem rgba(57, 54, 48, 0.1);
-    border-color: rgba(111, 125, 103, 0.18);
+    transform: translateY(-5px);
+    background: rgba(255, 253, 248, 0.86);
+    box-shadow: 0 1.2rem 2.4rem rgba(57, 54, 48, 0.065);
+    border-color: rgba(111, 125, 103, 0.2);
   }
 
   .blog-card__link {
